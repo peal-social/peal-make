@@ -1,0 +1,9 @@
+{
+  "name": "getWorkspaceEntitlements",
+  "label": "Get workspace entitlements",
+  "description": "Returns billing tier, X API spend guardrails, and entitlement status for the workspace.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

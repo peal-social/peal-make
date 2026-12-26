@@ -1,0 +1,9 @@
+{
+  "url": "/v1/WorkspaceWebhooks/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, body.endpoints, null), 'id', null, 'createdAt', 'desc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

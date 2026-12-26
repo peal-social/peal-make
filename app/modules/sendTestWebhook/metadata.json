@@ -1,0 +1,8 @@
+{
+  "name": "sendTestWebhook",
+  "label": "Send a test webhook",
+  "description": "Sends a synthetic test webhook delivery to a registered webhook endpoint.",
+  "typeId": 4,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}
