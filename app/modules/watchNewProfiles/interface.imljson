@@ -27,8 +27,7 @@
   {
     "name": "metadata",
     "type": "collection",
-    "label": "Metadata",
-    "spec": []
+    "label": "Metadata"
   },
   {
     "name": "createdAt",

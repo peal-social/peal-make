@@ -280,18 +280,32 @@ function readSectionIfExists(filePath: string): string | null {
   return existsSync(filePath) ? readFileSync(filePath, "utf8") : null;
 }
 
+function canonicalizeJson(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalizeJson(item));
+  }
+  if (typeof value === "object" && value !== null) {
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      out[key] = canonicalizeJson((value as Record<string, unknown>)[key]);
+    }
+    return out;
+  }
+  return value;
+}
+
 function normalizeSectionContent(value: unknown): string {
   if (typeof value === "string") {
     const trimmed = value.trim();
     if (trimmed.length === 0) return "";
     try {
-      return JSON.stringify(JSON.parse(stripJsonComments(trimmed)));
+      return JSON.stringify(canonicalizeJson(JSON.parse(stripJsonComments(trimmed))));
     } catch {
       return trimmed.replace(/\s+/gu, " ");
     }
   }
   if (value === null || value === undefined) return "";
-  return JSON.stringify(value);
+  return JSON.stringify(canonicalizeJson(value));
 }
 
 function assertSectionReadback(label: string, expectedSource: string, readback: unknown): void {
@@ -336,7 +350,7 @@ export async function syncAppWithClient(
   const { name: appName, version: appVersion } = plan.app;
   let sectionsVerified = 0;
 
-  // 1. Ensure private app exists
+  // 1. Ensure private app exists (check public === false BEFORE any write!)
   const existingApps = await make.sdk.apps.list();
   const exists = existingApps.some((a) => a.name === appName && a.version === appVersion);
   if (!exists) {
@@ -350,17 +364,20 @@ export async function syncAppWithClient(
       private: true,
       audience,
     });
+    const verifiedApp = await make.sdk.apps.get(appName, appVersion);
+    if (verifiedApp.public !== false) {
+      throw new Error(`Safety gate: refusing to write to public app "${appName}" v${appVersion}.`);
+    }
   } else {
+    const existingApp = await make.sdk.apps.get(appName, appVersion);
+    if (existingApp.public !== false) {
+      throw new Error(`Safety gate: refusing to write to public app "${appName}" v${appVersion}.`);
+    }
     await make.sdk.apps.update(appName, appVersion, {
       label: plan.app.label,
       description: plan.app.description,
       theme: plan.app.theme,
     });
-  }
-
-  const verifiedApp = await make.sdk.apps.get(appName, appVersion);
-  if (verifiedApp.public !== false) {
-    throw new Error(`Safety gate: refusing to write to public app "${appName}" v${appVersion}.`);
   }
   log(`Verified private app ${appName} v${appVersion} on ${zoneLabel}`);
 

@@ -180,6 +180,7 @@ interface PollingApiDef {
 }
 
 interface EpochDef {
+  readonly qs?: Record<string, unknown>;
   readonly response: {
     readonly limit: number;
     readonly output: {
@@ -695,6 +696,9 @@ describe("Webhooks, Instant Triggers & Polling Triggers (PR #11)", () => {
 
     const epoch = readAppJson<EpochDef>("modules/watchAnalyticsDelta/epoch.imljson");
     expect(epoch).toStrictEqual({
+      qs: {
+        since: "{{undefined}}",
+      },
       response: {
         limit: 200,
         output: {

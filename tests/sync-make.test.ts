@@ -79,6 +79,7 @@ interface MockMakeHarness {
   readonly client: SyncMakeClient;
   readonly phases: SyncPhase[];
   readonly apps: Map<string, StoredApp>;
+  readonly appUpdateCalls: { readonly name: string; readonly version: number; readonly body: UpdateSDKAppBody }[];
   readonly appSections: Map<string, string>;
   readonly iconUploads: number[];
   readonly functions: Map<string, { code?: string; test?: string }>;
@@ -99,6 +100,7 @@ interface MockMakeHarness {
 function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
   const phases: SyncPhase[] = [];
   const apps = new Map<string, StoredApp>();
+  const appUpdateCalls: { readonly name: string; readonly version: number; readonly body: UpdateSDKAppBody }[] = [];
   const appSections = new Map<string, string>();
   const iconUploads: number[] = [];
   const functions = new Map<string, { code?: string; test?: string }>();
@@ -150,6 +152,7 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
         },
         async update(name: string, version: number, body: UpdateSDKAppBody) {
           phases.push("app");
+          appUpdateCalls.push({ name, version, body });
           const stored = apps.get(`${name}@${version}`);
           if (!stored) throw new Error(`App ${name}@${version} not found`);
           if (body.label !== undefined) stored.label = body.label;
@@ -421,6 +424,7 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
     client,
     phases,
     apps,
+    appUpdateCalls,
     appSections,
     iconUploads,
     functions,
@@ -563,11 +567,54 @@ describe("scripts/sync-make.ts full binding & readback sync", () => {
     expect(logs.some((l) => l.includes("[MANUAL CHECKLIST]") && l.includes("43 modules"))).toBe(true);
   });
 
-  it("refuses to write to a public app (safety gate)", async () => {
-    const harness = createMockMakeClient({ appIsPublic: true });
+  it("refuses to write to a public app (safety gate) without calling apps.update on existing public apps", async () => {
+    const newHarness = createMockMakeClient({ appIsPublic: true });
     await expect(
-      syncAppWithClient(REPO_ROOT, harness.client, { log: () => {} }),
+      syncAppWithClient(REPO_ROOT, newHarness.client, { log: () => {} }),
     ).rejects.toThrow(/refusing to write to public app/u);
+
+    const existingPublicHarness = createMockMakeClient();
+    existingPublicHarness.apps.set("peal@1", {
+      name: "peal",
+      version: 1,
+      label: "Peal Live",
+      description: "Live published app",
+      theme: "#000000",
+      public: true,
+    });
+    await expect(
+      syncAppWithClient(REPO_ROOT, existingPublicHarness.client, { log: () => {} }),
+    ).rejects.toThrow(/refusing to write to public app/u);
+    expect(existingPublicHarness.appUpdateCalls).toHaveLength(0);
+    expect(existingPublicHarness.apps.get("peal@1")?.label).toBe("Peal Live");
+    expect(existingPublicHarness.iconUploads).toHaveLength(0);
+  });
+
+  it("canonicalizes object key order on section readback so reordered JSON responses do not fail", async () => {
+    const harness = createMockMakeClient();
+    const originalGetSection = harness.client.sdk.apps.getSection;
+    const reorderedClient: SyncMakeClient = {
+      sdk: {
+        ...harness.client.sdk,
+        apps: {
+          ...harness.client.sdk.apps,
+          async getSection(name, version, section) {
+            const raw = await originalGetSection(name, version, section);
+            if (section === "base" && typeof raw === "string") {
+              const parsed = JSON.parse(raw) as Record<string, unknown>;
+              const reversed: Record<string, unknown> = {};
+              for (const k of Object.keys(parsed).reverse()) {
+                reversed[k] = parsed[k];
+              }
+              return reversed;
+            }
+            return raw;
+          },
+        },
+      },
+    };
+    const result = await syncAppWithClient(REPO_ROOT, reorderedClient, { log: () => {} });
+    expect(result.sectionsVerified).toBeGreaterThanOrEqual(300);
   });
 
   it("fails loudly with clear diagnostics on RPC altConnection, module altConnection/webhook/crud, or section readback mismatches", async () => {
