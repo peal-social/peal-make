@@ -1,0 +1,10 @@
+{
+  "id": "wh_northstar_prod",
+  "url": "https://hooks.northstar.example/peal",
+  "events": [
+    "post.published",
+    "post.failed",
+    "review.decision_recorded"
+  ],
+  "createdAt": "2026-06-15T10:30:00.000Z"
+}

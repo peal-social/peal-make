@@ -1,0 +1,13 @@
+{
+  "id": "prof_northstar_01",
+  "organizationId": "ws_northstar",
+  "externalId": "cust_northstar_hq",
+  "displayName": "Northstar Labs",
+  "timeZone": "America/New_York",
+  "metadata": {
+    "tier": "enterprise",
+    "region": "us-east"
+  },
+  "createdAt": "2027-01-12T09:00:00.000Z",
+  "updatedAt": "2027-01-12T09:00:00.000Z"
+}

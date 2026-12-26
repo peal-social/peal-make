@@ -1,0 +1,44 @@
+[
+  {
+    "name": "endpointId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Webhook endpoint ID",
+    "options": "rpc://rpcListWebhookEndpoints",
+    "required": true,
+    "help": "Select or enter the webhook endpoint ID. Listing endpoints requires an Owner role; Editors can paste or map the ID directly."
+  },
+  {
+    "name": "eventType",
+    "type": "select",
+    "label": "Event type",
+    "default": "post.published",
+    "required": false,
+    "help": "Optional Peal event type to include in the synthetic Standard Webhooks test payload.",
+    "options": [
+      { "label": "Post scheduled (post.scheduled)", "value": "post.scheduled" },
+      { "label": "Post published (post.published)", "value": "post.published" },
+      { "label": "Post failed (post.failed)", "value": "post.failed" },
+      { "label": "Post unconfirmed (post.unconfirmed)", "value": "post.unconfirmed" },
+      { "label": "Post partially published (post.partial)", "value": "post.partial" },
+      { "label": "Post finished (post.finished)", "value": "post.finished" },
+      { "label": "Review batch created (review.batch_created)", "value": "review.batch_created" },
+      { "label": "Review decision recorded (review.decision_recorded)", "value": "review.decision_recorded" },
+      { "label": "Social account connected (social_account.connected)", "value": "social_account.connected" },
+      { "label": "Social account disconnected (social_account.disconnected)", "value": "social_account.disconnected" },
+      { "label": "Social account reconnect required (social_account.reconnect_required)", "value": "social_account.reconnect_required" },
+      { "label": "Connection connected (connection.connected)", "value": "connection.connected" },
+      { "label": "Connection revoked (connection.revoked)", "value": "connection.revoked" },
+      { "label": "Connection reauthorization required (connection.reauth_required)", "value": "connection.reauth_required" },
+      { "label": "Media ready (media.ready)", "value": "media.ready" },
+      { "label": "Ad change proposed (ad_change.proposed)", "value": "ad_change.proposed" },
+      { "label": "Ad change updated (ad_change.updated)", "value": "ad_change.updated" },
+      { "label": "Ad change approved (ad_change.approved)", "value": "ad_change.approved" },
+      { "label": "Ad change verified (ad_change.verified)", "value": "ad_change.verified" },
+      { "label": "Ad change failed (ad_change.failed)", "value": "ad_change.failed" },
+      { "label": "Ad change rejected (ad_change.rejected)", "value": "ad_change.rejected" },
+      { "label": "Ad change rolled back (ad_change.rolled_back)", "value": "ad_change.rolled_back" },
+      { "label": "Analytics synced (analytics.synced)", "value": "analytics.synced" }
+    ]
+  }
+]

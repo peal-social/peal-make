@@ -1,0 +1,27 @@
+{
+  "webhookId": "wh_ws_northstar_whe_northstar_01_post_launch_01_post_finished",
+  "eventId": "evt_whe_northstar_01_post_launch_01_post.finished_1",
+  "type": "post.finished",
+  "timestamp": 1799744400,
+  "occurredAt": "2027-01-12T09:00:00.000Z",
+  "workspaceId": "ws_northstar",
+  "synthetic": false,
+  "data": {
+    "workspaceId": "ws_northstar",
+    "postId": "post_northstar_launch_01",
+    "round": 1,
+    "outcome": "published",
+    "finishedAt": "2027-01-12T09:00:00.000Z",
+    "targets": [
+      {
+        "targetId": "tgt_linkedin_main",
+        "socialAccountId": "conn_northstar_li_01",
+        "platform": "linkedin",
+        "status": "published",
+        "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7000000000000000001",
+        "failureReason": null,
+        "liveVerification": "verifiedPublic"
+      }
+    ]
+  }
+}

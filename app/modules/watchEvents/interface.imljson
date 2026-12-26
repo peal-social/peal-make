@@ -1,0 +1,161 @@
+[
+  {
+    "name": "webhookId",
+    "type": "text",
+    "label": "Webhook ID"
+  },
+  {
+    "name": "eventId",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "timestamp",
+    "type": "uinteger",
+    "label": "Timestamp (Unix seconds)"
+  },
+  {
+    "name": "occurredAt",
+    "type": "date",
+    "label": "Occurred at"
+  },
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "synthetic",
+    "type": "boolean",
+    "label": "Synthetic"
+  },
+  {
+    "name": "data",
+    "type": "collection",
+    "label": "Event data",
+    "spec": [
+      {
+        "name": "workspaceId",
+        "type": "text",
+        "label": "Workspace ID"
+      },
+      {
+        "name": "postId",
+        "type": "text",
+        "label": "Post ID"
+      },
+      {
+        "name": "reviewBatchId",
+        "type": "text",
+        "label": "Review batch ID"
+      },
+      {
+        "name": "socialAccountId",
+        "type": "text",
+        "label": "Social account ID"
+      },
+      {
+        "name": "mediaId",
+        "type": "text",
+        "label": "Media ID"
+      },
+      {
+        "name": "contentType",
+        "type": "text",
+        "label": "Content type"
+      },
+      {
+        "name": "proposalId",
+        "type": "text",
+        "label": "Proposal ID"
+      },
+      {
+        "name": "adAccountId",
+        "type": "text",
+        "label": "Ad account ID"
+      },
+      {
+        "name": "platform",
+        "type": "text",
+        "label": "Platform"
+      },
+      {
+        "name": "network",
+        "type": "text",
+        "label": "Ad network"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "label": "Kind"
+      },
+      {
+        "name": "scope",
+        "type": "text",
+        "label": "Scope"
+      },
+      {
+        "name": "deltaCursor",
+        "type": "text",
+        "label": "Delta cursor"
+      },
+      {
+        "name": "syncedAt",
+        "type": "date",
+        "label": "Synced at"
+      },
+      {
+        "name": "backfillJobId",
+        "type": "text",
+        "label": "Backfill job ID"
+      },
+      {
+        "name": "window",
+        "type": "collection",
+        "label": "Sync window",
+        "spec": [
+          {
+            "name": "since",
+            "type": "date",
+            "label": "Since"
+          },
+          {
+            "name": "until",
+            "type": "date",
+            "label": "Until"
+          }
+        ]
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "externalProfileId",
+        "type": "text",
+        "label": "External profile ID"
+      },
+      {
+        "name": "endpointId",
+        "type": "text",
+        "label": "Endpoint ID"
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "label": "Synthetic"
+      }
+    ]
+  }
+]

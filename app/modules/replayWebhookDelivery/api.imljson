@@ -1,0 +1,8 @@
+{
+  "url": "/v1/webhooks/endpoints/{{parameters.endpointId}}/deliveries/{{parameters.deliveryId}}/replay",
+  "method": "POST",
+  "body": {},
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

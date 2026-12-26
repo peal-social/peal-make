@@ -1,0 +1,8 @@
+{
+  "name": "makeApiCall",
+  "label": "Make an API call",
+  "description": "Sends a custom API call to Peal. You can use this to call endpoints that aren't covered by existing modules.",
+  "typeId": 12,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}
