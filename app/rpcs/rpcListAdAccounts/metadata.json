@@ -1,0 +1,6 @@
+{
+  "name": "rpcListAdAccounts",
+  "label": "List ad accounts",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

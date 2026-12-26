@@ -1,0 +1,6 @@
+{
+  "name": "rpcListPostTargets",
+  "label": "List post targets",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

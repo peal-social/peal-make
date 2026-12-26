@@ -1,0 +1,6 @@
+{
+  "name": "rpcListWebhookEndpoints",
+  "label": "List webhook endpoints",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

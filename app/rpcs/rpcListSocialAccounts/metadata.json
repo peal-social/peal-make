@@ -1,0 +1,6 @@
+{
+  "name": "rpcListSocialAccounts",
+  "label": "List social accounts",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}
