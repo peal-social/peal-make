@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a bug in a Peal Make module, trigger, connection, or sync script.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please search the
+        [open issues](https://github.com/peal-social/peal-make/issues) first.
+
+        **Never include secrets in an issue:** remove Peal API keys, OAuth access or refresh
+        tokens, Make API keys, webhook signing secrets, and any customer data.
+        For security vulnerabilities, follow [SECURITY.md](https://github.com/peal-social/peal-make/blob/main/SECURITY.md) instead.
+  - type: input
+    id: module
+    attributes:
+      label: Module, trigger, or RPC name
+      description: Which Peal Make component is affected?
+      placeholder: "e.g. schedulePost, watchEvents, listProfiles, sync-make.ts"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Peal connection type
+      description: Which connection type were you using in Make?
+      options:
+        - Peal API Key (pealApiKey)
+        - Peal OAuth 2.0 (pealOAuth2)
+        - Both / Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Make scenario behavior
+      description: Describe what happened in your Make scenario, what you expected instead, and how to reproduce it.
+      placeholder: |
+        1. Add the module to a scenario with ...
+        2. Run the scenario ...
+        3. Observed ... instead of ...
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message or bundle output
+      description: Paste the sanitized Make error message, HTTP status, or Peal requestId.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed all API keys, tokens, credentials, and personal data from this report.
+          required: true

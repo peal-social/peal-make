@@ -1,0 +1,40 @@
+name: Feature request
+description: Request a new Peal Make module, trigger, RPC, or capability.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for a new module, trigger, or workflow improvement in `peal-make`?
+        Please search the [open issues](https://github.com/peal-social/peal-make/issues) first.
+  - type: dropdown
+    id: module-type
+    attributes:
+      label: Component type
+      options:
+        - Action module
+        - Search module
+        - Instant trigger (webhook)
+        - Polling trigger
+        - Dynamic field / RPC
+        - Tooling or documentation
+    validations:
+      required: true
+  - type: input
+    id: endpoint
+    attributes:
+      label: Peal API endpoint or resource
+      description: Which Peal v2 API endpoint or domain object does this map to (if known)?
+      placeholder: "e.g. POST /v2/workspaces/{workspaceId}/posts"
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Workflow use case
+      description: Describe the Make scenario you want to build and what is currently missing or difficult.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed inputs, outputs, or behavior
+      description: Any specific fields, filters, or trigger events you need in Make.

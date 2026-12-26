@@ -1,0 +1,345 @@
+# Syncs the private Peal Custom App to Make.com via @makehq/sdk and creates
+# the matching GitHub Release with release notes and deterministic artifacts.
+#
+# Ways to trigger:
+#   1. Push a version tag on main: `git tag v1.0.0 && git push origin v1.0.0`
+#   2. GitHub Actions UI: Actions -> Deploy & Release -> Run workflow (from `main`),
+#      with `dry_run: true` (default) to safely test the full release pipeline.
+#
+# Required GitHub Actions repository secrets for live Make sync (`sync_make: true`):
+#   MAKE_API_KEY  Make API token with Custom Apps write access
+#   MAKE_ZONE     Bare Make zone hostname (e.g. `eu1.make.com` or `us2.make.com`)
+#
+# Safety guarantee:
+#   Live sync strictly enforces `public === false` (private app only). It never
+#   publishes the app publicly or submits Make App Review automatically.
+
+name: Deploy & Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run all gates and sync dry-run without deploying to Make or creating a GitHub Release"
+        required: false
+        type: boolean
+        default: true
+      sync_make:
+        description: "Sync private app to Make.com (requires MAKE_API_KEY and MAKE_ZONE secrets)"
+        required: false
+        type: boolean
+        default: true
+      audience:
+        description: "Make app audience when creating a new private app"
+        required: false
+        type: choice
+        default: global
+        options:
+          - global
+          - regional
+
+permissions: {}
+
+concurrency:
+  group: deploy-make
+  cancel-in-progress: false
+
+env:
+  DO_NOT_TRACK: "1"
+
+jobs:
+  verify-and-sync:
+    name: Verify & Sync to Make
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      dry_run: ${{ steps.meta.outputs.dry_run }}
+      sync_make: ${{ steps.meta.outputs.sync_make }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      app_name: ${{ steps.meta.outputs.app_name }}
+      app_version: ${{ steps.meta.outputs.app_version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+
+      - name: Validate release metadata and git ancestry
+        id: meta
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_SYNC_MAKE: ${{ inputs.sync_make }}
+          INPUT_AUDIENCE: ${{ inputs.audience }}
+        run: |
+          PKG_VERSION="$(bun -e 'const pkg = await Bun.file("package.json").json(); console.log(pkg.version ?? "");')"
+          APP_NAME="$(bun -e 'const app = await Bun.file("app/app.json").json(); console.log(app.name ?? "");')"
+          APP_VERSION="$(bun -e 'const app = await Bun.file("app/app.json").json(); console.log(String(app.version ?? ""));')"
+
+          if [[ ! "$PKG_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid package.json version: $PKG_VERSION"
+            exit 1
+          fi
+
+          if [ -z "$APP_NAME" ] || [ -z "$APP_VERSION" ]; then
+            echo "Invalid app/app.json metadata (name='$APP_NAME', version='$APP_VERSION')"
+            exit 1
+          fi
+
+          if [[ "$PKG_VERSION" == *-* ]]; then
+            IS_PRERELEASE="true"
+          else
+            IS_PRERELEASE="false"
+          fi
+
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            TAG_NAME="$GITHUB_REF_NAME"
+            TAG_VERSION="${TAG_NAME#v}"
+            if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+              echo "Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+              exit 1
+            fi
+            if ! git merge-base --is-ancestor HEAD origin/main; then
+              echo "Refusing to release tag $TAG_NAME because commit $GITHUB_SHA is not on main"
+              exit 1
+            fi
+            DRY_RUN="false"
+            SYNC_MAKE="true"
+            AUDIENCE="global"
+          else
+            if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+              echo "Manual deploy must run from main (got $GITHUB_REF)"
+              exit 1
+            fi
+            TAG_NAME="v${PKG_VERSION}"
+            if [ "$INPUT_DRY_RUN" = "true" ]; then
+              DRY_RUN="true"
+            else
+              DRY_RUN="false"
+            fi
+            if [ "$INPUT_SYNC_MAKE" = "true" ]; then
+              SYNC_MAKE="true"
+            else
+              SYNC_MAKE="false"
+            fi
+            AUDIENCE="${INPUT_AUDIENCE:-global}"
+            if [ "$AUDIENCE" != "global" ] && [ "$AUDIENCE" != "regional" ]; then
+              echo "Invalid audience: $AUDIENCE (expected 'global' or 'regional')"
+              exit 1
+            fi
+          fi
+
+          {
+            echo "dry_run=$DRY_RUN"
+            echo "sync_make=$SYNC_MAKE"
+            echo "is_prerelease=$IS_PRERELEASE"
+            echo "version=$PKG_VERSION"
+            echo "tag=$TAG_NAME"
+            echo "app_name=$APP_NAME"
+            echo "app_version=$APP_VERSION"
+            echo "audience=$AUDIENCE"
+          } >> "$GITHUB_OUTPUT"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run typecheck
+
+      - run: bun run validate
+
+      - run: bun run test:iml
+
+      - run: bun test
+
+      - name: Verify icon determinism
+        run: |
+          bun run icon:generate
+          git diff --exit-code assets/icon.png
+
+      - name: Generate deterministic sync plan
+        env:
+          DRY_RUN: ${{ steps.meta.outputs.dry_run }}
+          SYNC_MAKE: ${{ steps.meta.outputs.sync_make }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          AUDIENCE: ${{ steps.meta.outputs.audience }}
+        run: |
+          bun run sync:dry-run > "$RUNNER_TEMP/sync-dry-run.out"
+          bun -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync(process.argv[1], "utf8");
+            const jsonStart = raw.indexOf("{");
+            if (jsonStart === -1) {
+              throw new Error("sync:dry-run output did not contain a JSON plan.");
+            }
+            const plan = JSON.parse(raw.slice(jsonStart));
+            const mode = process.env.DRY_RUN === "true"
+              ? "Dry run (no Make API requests, no GitHub Release)"
+              : process.env.SYNC_MAKE === "true"
+                ? "Live Make sync (private app only) + GitHub Release"
+                : "GitHub Release only (Make sync skipped)";
+            const bt = "\x60";
+            const summary = [
+              "## Peal Make Sync Plan",
+              "",
+              "| Field | Value |",
+              "| --- | --- |",
+              "| Release tag | " + bt + process.env.RELEASE_TAG + bt + " |",
+              "| Mode | " + mode + " |",
+              "| App | " + bt + plan.app.name + bt + " (v" + plan.app.version + ", " + plan.app.label + ") |",
+              "| Audience | " + bt + process.env.AUDIENCE + bt + " |",
+              "| Functions | " + plan.functions.length + " |",
+              "| Connections | " + plan.connections.length + " |",
+              "| Webhooks | " + plan.webhooks.length + " |",
+              "| RPCs | " + plan.rpcs.length + " |",
+              "| Modules | " + plan.modules.length + " |",
+              "| Icon / Base / Groups | " + plan.hasIcon + " / " + plan.hasBase + " / " + plan.hasGroups + " |",
+              "",
+            ].join("\n");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          ' "$RUNNER_TEMP/sync-dry-run.out"
+
+      - name: Sync private app to Make.com
+        if: steps.meta.outputs.dry_run != 'true' && steps.meta.outputs.sync_make == 'true'
+        env:
+          MAKE_API_KEY: ${{ secrets.MAKE_API_KEY }}
+          MAKE_ZONE: ${{ secrets.MAKE_ZONE }}
+          AUDIENCE: ${{ steps.meta.outputs.audience }}
+        run: |
+          set -euo pipefail
+          MISSING=()
+          if [ -z "${MAKE_API_KEY:-}" ]; then
+            MISSING+=("MAKE_API_KEY")
+          fi
+          if [ -z "${MAKE_ZONE:-}" ]; then
+            MISSING+=("MAKE_ZONE")
+          fi
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "::error::Missing required GitHub Actions secret(s) for live Make sync: ${MISSING[*]}."
+            echo "Configure MAKE_API_KEY (Make API token) and MAKE_ZONE (bare hostname such as eu1.make.com) in repository Settings -> Secrets and variables -> Actions."
+            echo "Alternatively, trigger this workflow manually with sync_make=false to cut a GitHub Release without syncing to Make.com."
+            exit 1
+          fi
+
+          bun run sync:live -- --audience="$AUDIENCE" | tee "$RUNNER_TEMP/sync-live.log"
+
+          if grep -F '[MANUAL CHECKLIST]' "$RUNNER_TEMP/sync-live.log" > "$RUNNER_TEMP/manual-checklist.txt"; then
+            {
+              echo "### Manual Make.com Checklist"
+              echo ""
+              while IFS= read -r line; do
+                echo "- $line"
+              done < "$RUNNER_TEMP/manual-checklist.txt"
+              echo ""
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  github-release:
+    name: Create GitHub Release
+    needs: verify-and-sync
+    if: needs.verify-and-sync.outputs.dry_run != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+          no-cache: true
+
+      - run: bun install --frozen-lockfile
+
+      - name: Create GitHub Release from CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IS_PRERELEASE: ${{ needs.verify-and-sync.outputs.is_prerelease }}
+          RELEASE_TAG: ${{ needs.verify-and-sync.outputs.tag }}
+          RELEASE_VERSION: ${{ needs.verify-and-sync.outputs.version }}
+          SYNCED_MAKE: ${{ needs.verify-and-sync.outputs.sync_make }}
+          APP_NAME: ${{ needs.verify-and-sync.outputs.app_name }}
+          APP_VERSION: ${{ needs.verify-and-sync.outputs.app_version }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "GitHub Release $RELEASE_TAG already exists; skipping."
+            exit 0
+          fi
+
+          PLAN_FILE="$RUNNER_TEMP/peal-make-${RELEASE_TAG}-sync-plan.json"
+          ICON_FILE="$RUNNER_TEMP/peal-icon-512.png"
+
+          bun -e '
+            import { writeFileSync } from "node:fs";
+            import { buildSyncPlan } from "./scripts/sync-make.ts";
+            const plan = buildSyncPlan(process.cwd());
+            writeFileSync(process.argv[1], JSON.stringify(plan, null, 2) + "\n");
+          ' "$PLAN_FILE"
+
+          cp assets/icon.png "$ICON_FILE"
+
+          bun -e '
+            const fs = require("node:fs");
+            const version = process.env.RELEASE_VERSION;
+            const appName = process.env.APP_NAME;
+            const appVersion = process.env.APP_VERSION;
+            const syncedMake = process.env.SYNCED_MAKE === "true";
+
+            let section = "";
+            if (fs.existsSync("CHANGELOG.md")) {
+              const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+              const start = lines.findIndex((line) => {
+                const trimmed = line.trim();
+                return (
+                  trimmed === "## " + version ||
+                  trimmed.startsWith("## " + version + " ") ||
+                  trimmed === "## [" + version + "]" ||
+                  trimmed.startsWith("## [" + version + "] ")
+                );
+              });
+              if (start !== -1) {
+                const endOffset = lines.slice(start + 1).findIndex((line) => line.startsWith("## "));
+                const bodyLines = endOffset === -1
+                  ? lines.slice(start + 1)
+                  : lines.slice(start + 1, start + 1 + endOffset);
+                section = bodyLines.join("\n").trim();
+              }
+            }
+
+            const bt = "\x60";
+            const syncStatus = syncedMake
+              ? "Private Make app " + bt + appName + bt + " (v" + appVersion + ") synced via " + bt + "@makehq/sdk" + bt + "."
+              : "Make.com live sync was skipped for this release (" + bt + "sync_make: false" + bt + ").";
+            const footer = "\n\n---\n\n" + syncStatus + "\n";
+
+            fs.writeFileSync(
+              process.argv[1],
+              (section.length > 0 ? section : "Release " + version + ".") + footer
+            );
+          ' "$RUNNER_TEMP/release-notes.md"
+
+          RELEASE_ARGS=(
+            "$RELEASE_TAG"
+            "$PLAN_FILE"
+            "$ICON_FILE"
+            --target "$GITHUB_SHA"
+            --title "$RELEASE_TAG"
+            --notes-file "$RUNNER_TEMP/release-notes.md"
+          )
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            RELEASE_ARGS+=(--prerelease)
+          fi
+
+          gh release create "${RELEASE_ARGS[@]}"

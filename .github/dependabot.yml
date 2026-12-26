@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    ignore:
+      # Keep on stable major versions to avoid unexpected breaking changes.
+      - dependency-name: "@makehq/sdk"
+        versions: [">=2.0.0"]
+      - dependency-name: typescript
+        versions: [">=6.0.0"]
+    groups:
+      deps:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
