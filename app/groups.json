@@ -1,0 +1,110 @@
+[
+  {
+    "label": "TRIGGERS",
+    "modules": [
+      "watchEvents",
+      "watchPostEvents",
+      "watchReviewEvents",
+      "watchConnectionEvents",
+      "watchAdChangeEvents",
+      "watchNewProfiles",
+      "watchAnalyticsDelta"
+    ]
+  },
+  {
+    "label": "POSTS",
+    "modules": [
+      "searchPosts",
+      "getPost",
+      "validatePost",
+      "createPost",
+      "updatePost",
+      "schedulePost",
+      "submitPostForReview",
+      "retryPostTarget",
+      "cancelPost"
+    ]
+  },
+  {
+    "label": "MEDIA",
+    "modules": [
+      "uploadMediaFromUrl",
+      "uploadMediaFile",
+      "deleteMediaAsset"
+    ]
+  },
+  {
+    "label": "PROFILES",
+    "modules": [
+      "searchProfiles",
+      "getProfile",
+      "createProfile",
+      "upsertProfile"
+    ]
+  },
+  {
+    "label": "SOCIAL ACCOUNTS",
+    "modules": [
+      "searchSocialAccounts",
+      "getConnectSession",
+      "createConnectSession",
+      "connectBlueskyAccount",
+      "finalizeConnectSession"
+    ]
+  },
+  {
+    "label": "QUEUES",
+    "modules": [
+      "listQueueSlots",
+      "configureQueueSlots"
+    ]
+  },
+  {
+    "label": "REVIEWS",
+    "modules": [
+      "searchReviewBatches",
+      "createReviewBatch",
+      "revokeReviewBatch"
+    ]
+  },
+  {
+    "label": "ANALYTICS",
+    "modules": [
+      "searchOrganicAccountAnalytics",
+      "searchOrganicPostAnalytics",
+      "searchPaidAdAnalytics",
+      "getAnalyticsDelta"
+    ]
+  },
+  {
+    "label": "ADS",
+    "modules": [
+      "searchAdAccounts",
+      "searchAdChangeSheets",
+      "getAdChangeSheet",
+      "proposeAdChangeSheet"
+    ]
+  },
+  {
+    "label": "WEBHOOKS",
+    "modules": [
+      "listWebhookEndpoints",
+      "sendTestWebhook",
+      "replayWebhookDelivery"
+    ]
+  },
+  {
+    "label": "WORKSPACE",
+    "modules": [
+      "listWorkspaceMembers",
+      "getWorkspaceUsage",
+      "getWorkspaceEntitlements"
+    ]
+  },
+  {
+    "label": "OTHER",
+    "modules": [
+      "makeApiCall"
+    ]
+  }
+]

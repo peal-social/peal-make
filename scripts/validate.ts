@@ -826,20 +826,76 @@ export function validateApp(repoRoot: string): ValidationReport {
 
   // 8. Groups validation
   const groupsData = parsedFiles.get("groups.json");
+  if (moduleNames.size > 10 && !Array.isArray(groupsData)) {
+    errors.push({
+      file: "app/groups.json",
+      rule: "group-required",
+      severity: "error",
+      message: `Apps with more than 10 modules (${moduleNames.size} found) must define app/groups.json.`,
+    });
+  }
   if (Array.isArray(groupsData)) {
+    const seenGroupLabels = new Set<string>();
     const groupedModules = new Set<string>();
     for (const grp of groupsData) {
       const g = grp as { label?: string; modules?: string[] };
-      for (const m of g.modules ?? []) {
-        groupedModules.add(m);
+      const label = typeof g.label === "string" ? g.label.trim() : "";
+      if (!label) {
+        errors.push({
+          file: "app/groups.json",
+          rule: "group-empty-label",
+          severity: "error",
+          message: "Group label in groups.json must be a non-empty string.",
+        });
+      } else if (seenGroupLabels.has(label)) {
+        errors.push({
+          file: "app/groups.json",
+          rule: "group-duplicate-label",
+          severity: "error",
+          message: `Duplicate group label "${label}" in groups.json.`,
+        });
+      } else {
+        seenGroupLabels.add(label);
+      }
+
+      const mods = Array.isArray(g.modules) ? g.modules : [];
+      if (mods.length === 0) {
+        errors.push({
+          file: "app/groups.json",
+          rule: "group-non-empty",
+          severity: "error",
+          message: `Group "${label || "(unnamed)"}" must contain at least one module.`,
+        });
+      }
+
+      for (const m of mods) {
         if (!moduleNames.has(m)) {
-          errors.push({ file: "app/groups.json", rule: "group-module-exists", severity: "error", message: `groups.json references missing module "${m}".` });
+          errors.push({
+            file: "app/groups.json",
+            rule: "group-module-exists",
+            severity: "error",
+            message: `groups.json references missing module "${m}".`,
+          });
+        } else if (groupedModules.has(m)) {
+          errors.push({
+            file: "app/groups.json",
+            rule: "group-module-duplicate",
+            severity: "error",
+            message: `Module "${m}" appears more than once in groups.json.`,
+          });
+        } else {
+          groupedModules.add(m);
         }
       }
     }
     for (const m of moduleNames) {
       if (!groupedModules.has(m)) {
-        errors.push({ file: "app/groups.json", rule: "group-all-modules", severity: "error", message: `Module "${m}" is not categorized in groups.json.` });
+        errors.push({
+          file: "app/groups.json",
+          rule: "group-all-modules",
+          severity: "error",
+          message: `Module "${m}" is not categorized in groups.json.`,
+        });
       }
     }
   }
