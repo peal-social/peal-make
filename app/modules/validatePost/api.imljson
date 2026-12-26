@@ -1,0 +1,8 @@
+{
+  "url": "/v1/posts/validate",
+  "method": "POST",
+  "body": "{{buildValidatePostBody(parameters)}}",
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

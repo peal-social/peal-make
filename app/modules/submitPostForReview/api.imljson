@@ -1,0 +1,15 @@
+{
+  "url": "/v1/SubmitPostForReview",
+  "method": "POST",
+  "body": {
+    "commandId": "{{parameters.commandId}}",
+    "consistency": "{{parameters.consistency}}",
+    "input": {
+      "workspaceId": "{{connection.workspaceId}}",
+      "postId": "{{parameters.postId}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

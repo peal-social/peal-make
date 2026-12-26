@@ -1,0 +1,23 @@
+[
+  {
+    "url": "/v1/WorkspacePosts/{{connection.workspaceId}}",
+    "method": "GET",
+    "response": {
+      "valid": {
+        "condition": "{{body && body.posts && get(body.posts, parameters.postId)}}",
+        "message": "Post '{{parameters.postId}}' was not found in this workspace."
+      },
+      "temp": {
+        "existingPost": "{{get(body.posts, parameters.postId)}}"
+      }
+    }
+  },
+  {
+    "url": "/v1/UpdatePost",
+    "method": "POST",
+    "body": "{{mergePostForUpdate(temp.existingPost, connection.workspaceId, parameters)}}",
+    "response": {
+      "output": "{{body}}"
+    }
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "cancelPost",
+  "label": "Cancel a post",
+  "description": "Cancels a draft, review, or scheduled post permanently. This action cannot be undone.",
+  "typeId": 4,
+  "crud": "delete",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

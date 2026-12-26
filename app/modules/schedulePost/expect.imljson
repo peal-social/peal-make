@@ -1,0 +1,54 @@
+[
+  {
+    "name": "postId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Post ID",
+    "options": "rpc://rpcListPosts",
+    "required": true,
+    "help": "Select or enter the ID of the post to schedule."
+  },
+  {
+    "name": "scheduledAt",
+    "type": "date",
+    "label": "Scheduled at",
+    "time": true,
+    "required": true,
+    "help": "Date and time when Peal should publish this post."
+  },
+  {
+    "name": "timeZone",
+    "type": "timezone",
+    "label": "Time zone",
+    "editable": true,
+    "required": true,
+    "help": "IANA time zone identifier for the scheduled publication time (for example, America/New_York or UTC)."
+  },
+  {
+    "name": "revision",
+    "type": "uinteger",
+    "label": "Revision",
+    "required": false,
+    "help": "Optional expected post revision for optimistic concurrency checks."
+  },
+  {
+    "name": "commandId",
+    "type": "text",
+    "label": "Command ID",
+    "required": false,
+    "advanced": true,
+    "help": "Optional client-assigned command ID for idempotent command delivery."
+  },
+  {
+    "name": "consistency",
+    "type": "select",
+    "label": "Consistency",
+    "required": false,
+    "advanced": true,
+    "help": "Optional read-after-write consistency mode.",
+    "options": [
+      { "label": "Strong", "value": "strong" },
+      { "label": "Eventual", "value": "eventual" }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "required": false,
+    "help": "Filter posts by lifecycle status.",
+    "options": [
+      { "label": "Draft", "value": "draft" },
+      { "label": "In review", "value": "inReview" },
+      { "label": "Approved", "value": "approved" },
+      { "label": "Scheduled", "value": "scheduled" },
+      { "label": "Publishing", "value": "publishing" },
+      { "label": "Published", "value": "published" },
+      { "label": "Partial failure", "value": "partialFailure" },
+      { "label": "Failed", "value": "failed" },
+      { "label": "Unconfirmed", "value": "unconfirmed" },
+      { "label": "Cancelled", "value": "cancelled" }
+    ]
+  },
+  {
+    "name": "query",
+    "type": "text",
+    "label": "Search query",
+    "required": false,
+    "help": "Case-insensitive search query matched against post ID, title, preview text, part text, and targets."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center."
+  }
+]

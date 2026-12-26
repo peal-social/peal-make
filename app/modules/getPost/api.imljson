@@ -1,0 +1,14 @@
+{
+  "url": "/v1/WorkspacePosts/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{body && body.posts && get(body.posts, parameters.postId)}}",
+      "message": "Post '{{parameters.postId}}' was not found in this workspace."
+    },
+    "output": {
+      "id": "{{parameters.postId}}",
+      "{{...}}": "{{get(body.posts, parameters.postId)}}"
+    }
+  }
+}

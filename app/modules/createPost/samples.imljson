@@ -1,0 +1,16 @@
+{
+  "postId": "post_northstar_q4_launch",
+  "stream": "post:ws_northstar:post_northstar_q4_launch",
+  "version": 1,
+  "sig": null,
+  "commits": [
+    {
+      "stream": "post:ws_northstar:post_northstar_q4_launch",
+      "version": 1,
+      "sig": null
+    }
+  ],
+  "reply": {
+    "postId": "post_northstar_q4_launch"
+  }
+}

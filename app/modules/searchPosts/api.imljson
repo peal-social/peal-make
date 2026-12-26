@@ -1,0 +1,15 @@
+{
+  "url": "/v1/WorkspacePosts/{{connection.workspaceId}}",
+  "method": "GET",
+  "temp": {
+    "filters": {
+      "status": "{{parameters.status}}",
+      "_query": "{{parameters.query}}"
+    }
+  },
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, get(body, 'posts'), null), 'id', temp.filters, 'scheduledAt', 'desc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

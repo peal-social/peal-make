@@ -1,0 +1,9 @@
+{
+  "name": "updatePost",
+  "label": "Update a post",
+  "description": "Updates an existing post's title, parts, or targets. Updating a scheduled or approved post resets its status to draft.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

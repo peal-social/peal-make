@@ -1,0 +1,126 @@
+[
+  {
+    "name": "parts",
+    "type": "array",
+    "label": "Parts",
+    "required": true,
+    "validate": {
+      "minItems": 1
+    },
+    "help": "One or more post parts (text and optional media metadata) to validate.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "text",
+          "type": "text",
+          "label": "Text",
+          "multiline": true,
+          "required": true,
+          "help": "Body text of this post part."
+        },
+        {
+          "name": "media",
+          "type": "array",
+          "label": "Media metadata",
+          "required": false,
+          "help": "Optional media metadata attachments to validate against platform constraints.",
+          "spec": {
+            "type": "collection",
+            "spec": [
+              {
+                "name": "byteSize",
+                "type": "uinteger",
+                "label": "Byte size",
+                "required": true,
+                "help": "File size in bytes."
+              },
+              {
+                "name": "contentType",
+                "type": "text",
+                "label": "Content type",
+                "required": true,
+                "help": "MIME type (for example, image/jpeg or video/mp4)."
+              },
+              {
+                "name": "altText",
+                "type": "text",
+                "label": "Alt text",
+                "required": false,
+                "help": "Optional accessibility alt text."
+              },
+              {
+                "name": "width",
+                "type": "uinteger",
+                "label": "Width (px)",
+                "required": false,
+                "help": "Optional image or video width in pixels."
+              },
+              {
+                "name": "height",
+                "type": "uinteger",
+                "label": "Height (px)",
+                "required": false,
+                "help": "Optional image or video height in pixels."
+              },
+              {
+                "name": "durationMs",
+                "type": "uinteger",
+                "label": "Duration (ms)",
+                "required": false,
+                "help": "Optional video duration in milliseconds."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "targets",
+    "type": "array",
+    "label": "Targets",
+    "required": true,
+    "validate": {
+      "minItems": 1
+    },
+    "help": "One or more platform targets to validate against.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "platform",
+          "type": "select",
+          "label": "Platform",
+          "required": true,
+          "help": "Target social platform.",
+          "options": [
+            { "label": "LinkedIn", "value": "linkedin" },
+            { "label": "X", "value": "x" },
+            { "label": "Instagram", "value": "instagram" },
+            { "label": "Facebook", "value": "facebook" },
+            { "label": "TikTok", "value": "tiktok" },
+            { "label": "YouTube", "value": "youtube" },
+            { "label": "Threads", "value": "threads" },
+            { "label": "Bluesky", "value": "bluesky" }
+          ]
+        },
+        {
+          "name": "targetId",
+          "type": "text",
+          "label": "Target ID",
+          "required": false,
+          "help": "Optional target identifier (auto-generated as tgt_1, tgt_2, ... if omitted)."
+        },
+        {
+          "name": "options",
+          "type": "json",
+          "label": "Platform options (JSON)",
+          "required": false,
+          "advanced": true,
+          "help": "Optional platform-specific publishing options as a JSON object."
+        }
+      ]
+    }
+  }
+]

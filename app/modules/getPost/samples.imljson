@@ -1,0 +1,40 @@
+{
+  "id": "post_northstar_q4_launch",
+  "title": "Northstar Q4 product launch",
+  "status": "scheduled",
+  "previewText": "Introducing Northstar 2.0 for distributed marketing teams.",
+  "partCount": 1,
+  "targetCount": 2,
+  "revision": 1,
+  "scheduledAt": "2027-01-15T14:00:00.000Z",
+  "publishedAt": null,
+  "timeZone": "America/New_York",
+  "parts": [
+    {
+      "text": "Introducing Northstar 2.0 for distributed marketing teams.",
+      "mediaIds": ["med_northstar_hero_01"],
+      "altTextByMediaId": {
+        "med_northstar_hero_01": "Northstar 2.0 release overview graphic"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "targetId": "tgt_1",
+      "socialAccountId": "sa_northstar_linkedin",
+      "platform": "linkedin",
+      "status": "pending",
+      "firstComment": "Read the full changelog on our site.",
+      "options": {
+        "platform": "linkedin",
+        "visibility": "public"
+      }
+    },
+    {
+      "targetId": "tgt_2",
+      "socialAccountId": "sa_northstar_x",
+      "platform": "x",
+      "status": "pending"
+    }
+  ]
+}

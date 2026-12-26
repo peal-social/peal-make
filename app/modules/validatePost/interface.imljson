@@ -1,0 +1,33 @@
+[
+  { "name": "valid", "type": "boolean", "label": "Valid" },
+  {
+    "name": "issues",
+    "type": "array",
+    "label": "Issues",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "code", "type": "text", "label": "Code" },
+        { "name": "message", "type": "text", "label": "Message" },
+        { "name": "partIndex", "type": "integer", "label": "Part index" },
+        { "name": "platform", "type": "text", "label": "Platform" },
+        { "name": "targetId", "type": "text", "label": "Target ID" }
+      ]
+    }
+  },
+  {
+    "name": "warnings",
+    "type": "array",
+    "label": "Warnings",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "code", "type": "text", "label": "Code" },
+        { "name": "message", "type": "text", "label": "Message" },
+        { "name": "partIndex", "type": "integer", "label": "Part index" },
+        { "name": "platform", "type": "text", "label": "Platform" },
+        { "name": "targetId", "type": "text", "label": "Target ID" }
+      ]
+    }
+  }
+]

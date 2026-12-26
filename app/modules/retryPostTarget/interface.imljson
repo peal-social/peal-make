@@ -1,0 +1,5 @@
+[
+  { "name": "postId", "type": "text", "label": "Post ID" },
+  { "name": "targetId", "type": "text", "label": "Target ID" },
+  { "name": "status", "type": "text", "label": "Status" }
+]

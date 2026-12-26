@@ -1,0 +1,9 @@
+{
+  "name": "createPost",
+  "label": "Create a post",
+  "description": "Creates a new draft post with one or more parts and target social accounts.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}
