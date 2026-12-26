@@ -1,6 +1,7 @@
 {
-  "url": "/v1/profiles/by-external/{{parameters.externalId}}",
+  "url": "/v1/profiles/by-external/{{encodeURL(parameters.externalId)}}",
   "method": "PUT",
+  "encodeUrl": false,
   "body": {
     "displayName": "{{parameters.displayName}}",
     "timeZone": "{{parameters.timeZone}}",

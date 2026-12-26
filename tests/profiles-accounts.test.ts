@@ -125,6 +125,7 @@ interface ModuleMetadata {
 interface ModuleApi {
   readonly url: string;
   readonly method: string;
+  readonly encodeUrl?: boolean;
   readonly headers?: Record<string, string>;
   readonly qs?: Record<string, string | number>;
   readonly temp?: Record<string, unknown>;
@@ -806,6 +807,8 @@ describe("Profiles & Social Accounts modules (PR #8)", () => {
     ).toBe(false);
 
     const upsertApi = readModuleJson<ModuleApi>("upsertProfile", "api.imljson");
+    expect(upsertApi.url).toBe("/v1/profiles/by-external/{{encodeURL(parameters.externalId)}}");
+    expect(upsertApi.encodeUrl).toBe(false);
     expect(upsertApi.response.output).toStrictEqual({
       "{{...}}": "{{body.data}}",
       created: "{{body.created}}",

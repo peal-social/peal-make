@@ -258,3 +258,5 @@ bun run sync:dry-run
 # 2. Deploy to a private Make custom app (never publishes or submits App Review)
 MAKE_API_KEY="<your-make-api-key>" MAKE_ZONE="eu1.make.com" bun run sync:live
 ```
+
+> **Post-sync Make UI step (`altConnection`)**: Make API v2 accepts `altConnection` on RPC `PATCH` (all 8 RPCs are bound automatically), but does not accept `altConnection` on module `POST`/`PATCH`. After running `sync:live`, follow the printed `[MANUAL CHECKLIST]` to attach the synced **Peal (OAuth 2.0)** connection as the **Alternative connection** on the 43 authenticated modules in Make's Custom Apps editor.

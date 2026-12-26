@@ -521,6 +521,37 @@ describe("Webhooks, Instant Triggers & Polling Triggers (PR #11)", () => {
         Array.isArray(dataField?.spec) ? dataField.spec : [],
       );
 
+      if (spec.triggerName === "watchEvents") {
+        // Catch-all watchEvents data.spec must cover every field exposed by the 4 domain triggers
+        for (const domainTrigger of [
+          "watchPostEvents",
+          "watchReviewEvents",
+          "watchConnectionEvents",
+          "watchAdChangeEvents",
+        ]) {
+          const domainIface = readAppJson<readonly ParameterDef[]>(
+            `modules/${domainTrigger}/interface.imljson`,
+          );
+          const domainData = domainIface.find((f) => f.name === "data");
+          const domainFields = Array.isArray(domainData?.spec) ? domainData.spec : [];
+          for (const field of domainFields) {
+            expect(
+              dataFieldNames.has(field.name),
+              `watchEvents data.spec missing field "${field.name}" from ${domainTrigger}`,
+            ).toBe(true);
+          }
+        }
+        // Date-only window.since and window.until must be typed as text (YYYY-MM-DD)
+        const windowField = (Array.isArray(dataField?.spec) ? dataField.spec : []).find(
+          (f) => f.name === "window",
+        );
+        const windowSpec: readonly ParameterDef[] = Array.isArray(windowField?.spec)
+          ? windowField.spec
+          : [];
+        expect(windowSpec.find((f) => f.name === "since")?.type).toBe("text");
+        expect(windowSpec.find((f) => f.name === "until")?.type).toBe("text");
+      }
+
       const sample = readAppJson<Record<string, unknown>>(
         `modules/${spec.triggerName}/samples.imljson`,
       );
