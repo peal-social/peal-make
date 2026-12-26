@@ -1,0 +1,47 @@
+[
+  {
+    "name": "platform",
+    "type": "select",
+    "label": "Platform",
+    "help": "Filter organic post analytics rows to a single social platform.",
+    "required": false,
+    "options": [
+      { "label": "LinkedIn", "value": "linkedin" },
+      { "label": "X", "value": "x" },
+      { "label": "Instagram", "value": "instagram" },
+      { "label": "Facebook", "value": "facebook" },
+      { "label": "TikTok", "value": "tiktok" },
+      { "label": "YouTube", "value": "youtube" },
+      { "label": "Threads", "value": "threads" },
+      { "label": "Bluesky", "value": "bluesky" }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "help": "Filter organic post analytics rows to a specific Peal profile.",
+    "required": false,
+    "options": "rpc://rpcListProfiles"
+  },
+  {
+    "name": "connectionId",
+    "type": "select",
+    "label": "Social account",
+    "help": "Filter organic post analytics rows to a specific connected social account.",
+    "required": false,
+    "options": "rpc://rpcListSocialAccounts"
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "validate": {
+      "min": 1
+    }
+  }
+]

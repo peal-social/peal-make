@@ -1,0 +1,7 @@
+{
+  "url": "/v1/ads/change-sheets/{{parameters.changeSheetId}}",
+  "method": "GET",
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

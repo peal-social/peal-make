@@ -1,0 +1,9 @@
+{
+  "name": "proposeAdChangeSheet",
+  "label": "Propose an ad change sheet",
+  "description": "Creates a paid ad change sheet proposal for human owner approval before any ad spend changes.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

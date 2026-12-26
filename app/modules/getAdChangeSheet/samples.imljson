@@ -1,0 +1,22 @@
+{
+  "id": "cs_northstar_budget_01",
+  "adAccountId": "adacc_northstar_meta_us",
+  "network": "meta",
+  "kind": "updateBudget",
+  "status": "pendingApproval",
+  "targetRef": "cmp_northstar_q2_launch",
+  "field": "daily_budget",
+  "currentValue": "100.00 USD",
+  "proposedValue": "115.00 USD",
+  "rationale": "Scale daily budget by 15% after 7 consecutive days above 6.0x ROAS.",
+  "currency": "USD",
+  "currentDailyBudgetMinorUnits": 10000,
+  "proposedDailyBudgetMinorUnits": 11500,
+  "budgetDeltaPct": 15,
+  "learningPhaseWarning": false,
+  "proposedBy": "usr_northstar_ops",
+  "proposedByKind": "agent",
+  "proposedByCredentialId": "key_northstar_make",
+  "approvedBy": null,
+  "createdAt": "2026-04-16T07:30:00.000Z"
+}

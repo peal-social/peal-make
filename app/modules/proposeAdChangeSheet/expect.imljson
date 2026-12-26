@@ -1,0 +1,136 @@
+[
+  {
+    "name": "adAccountId",
+    "type": "select",
+    "label": "Ad account",
+    "help": "Connected paid ad account to propose this change sheet for.",
+    "options": "rpc://rpcListAdAccounts",
+    "required": true
+  },
+  {
+    "name": "network",
+    "type": "select",
+    "label": "Ad network",
+    "help": "Paid advertising network of the selected ad account.",
+    "required": true,
+    "options": [
+      { "label": "Meta", "value": "meta" },
+      { "label": "Google", "value": "google" },
+      { "label": "TikTok", "value": "tiktok" },
+      { "label": "X", "value": "x" }
+    ]
+  },
+  {
+    "name": "kind",
+    "type": "select",
+    "label": "Change kind",
+    "help": "Type of paid ad change to propose for human owner approval.",
+    "required": true,
+    "options": [
+      { "label": "Pause campaign", "value": "pauseCampaign" },
+      { "label": "Resume campaign", "value": "resumeCampaign" },
+      { "label": "Update budget", "value": "updateBudget" },
+      { "label": "Create paused campaign", "value": "createPausedCampaign" },
+      { "label": "Boost organic post", "value": "boostOrganicPost" },
+      { "label": "Add negative keyword", "value": "addNegativeKeyword" }
+    ]
+  },
+  {
+    "name": "targetRef",
+    "type": "text",
+    "label": "Target reference",
+    "help": "Identifier of the target campaign, ad set, ad, or organic post reference in the ad network (for example, `cmp_northstar_q2_launch`).",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 256
+    }
+  },
+  {
+    "name": "field",
+    "type": "text",
+    "label": "Field",
+    "help": "Name of the ad field being changed (for example, `daily_budget`, `status`, or `negative_keywords`).",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 5000
+    }
+  },
+  {
+    "name": "currentValue",
+    "type": "text",
+    "label": "Current value",
+    "help": "Current live value of the field before the proposed change (for example, `100.00 USD`).",
+    "required": true,
+    "validate": {
+      "max": 5000
+    }
+  },
+  {
+    "name": "proposedValue",
+    "type": "text",
+    "label": "Proposed value",
+    "help": "Proposed new value for the field (for example, `115.00 USD`). Proposals always start in `pendingApproval` and require human owner approval.",
+    "required": true,
+    "validate": {
+      "max": 5000
+    }
+  },
+  {
+    "name": "rationale",
+    "type": "text",
+    "label": "Rationale",
+    "help": "Explanation shown to the workspace owner reviewing this Change Sheet proposal.",
+    "multiline": true,
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 2000
+    }
+  },
+  {
+    "name": "currency",
+    "type": "text",
+    "label": "Currency",
+    "help": "3-letter ISO-4217 currency code of the connected ad account (for example, `USD`, `EUR`, `GBP`, or `JPY`).",
+    "required": true,
+    "validate": {
+      "min": 3,
+      "max": 3,
+      "pattern": "^[A-Za-z]{3}$"
+    }
+  },
+  {
+    "name": "currentDailyBudgetMinorUnits",
+    "type": "uinteger",
+    "label": "Current daily budget (minor units)",
+    "help": "Current daily budget in the ad account's smallest currency minor unit (for example, cents for USD/EUR: `10000` = 100.00 USD; whole yen for JPY). Used for budget delta and learning-phase guardrails.",
+    "required": false,
+    "validate": {
+      "min": 0
+    }
+  },
+  {
+    "name": "proposedDailyBudgetMinorUnits",
+    "type": "uinteger",
+    "label": "Proposed daily budget (minor units)",
+    "help": "Proposed daily budget in the ad account's smallest currency minor unit (for example, cents for USD/EUR: `11500` = 115.00 USD). Changes over 20% trigger a learning-phase warning; changes over 50% are refused by default.",
+    "required": false,
+    "validate": {
+      "min": 0
+    }
+  },
+  {
+    "name": "idempotencyKey",
+    "type": "text",
+    "label": "Idempotency key",
+    "help": "Optional unique key sent in the `idempotency-key` header so retries do not create duplicate Change Sheet proposals.",
+    "required": false,
+    "advanced": true,
+    "validate": {
+      "min": 1,
+      "max": 256
+    }
+  }
+]

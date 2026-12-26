@@ -1,0 +1,21 @@
+{
+  "url": "/v1/analytics/ads",
+  "method": "GET",
+  "qs": {
+    "network": "{{parameters.network}}",
+    "profileId": "{{parameters.profileId}}",
+    "adAccountId": "{{parameters.adAccountId}}",
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.pagination.nextCursor}}"
+    },
+    "condition": "{{body.pagination.hasMore}}"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

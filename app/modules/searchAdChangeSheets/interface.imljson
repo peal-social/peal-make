@@ -1,0 +1,21 @@
+[
+  { "name": "id", "type": "text", "label": "Change sheet ID" },
+  { "name": "adAccountId", "type": "text", "label": "Ad account ID" },
+  { "name": "network", "type": "text", "label": "Ad network" },
+  { "name": "kind", "type": "text", "label": "Change kind" },
+  { "name": "status", "type": "text", "label": "Status" },
+  { "name": "targetRef", "type": "text", "label": "Target reference" },
+  { "name": "field", "type": "text", "label": "Field" },
+  { "name": "currentValue", "type": "text", "label": "Current value" },
+  { "name": "proposedValue", "type": "text", "label": "Proposed value" },
+  { "name": "rationale", "type": "text", "label": "Rationale" },
+  { "name": "currentDailyBudgetCents", "type": "uinteger", "label": "Current daily budget (minor units)" },
+  { "name": "proposedDailyBudgetCents", "type": "uinteger", "label": "Proposed daily budget (minor units)" },
+  { "name": "estimatedDailySpendDeltaCents", "type": "integer", "label": "Estimated daily spend delta (minor units)" },
+  { "name": "approvedBy", "type": "text", "label": "Approved by" },
+  { "name": "proposedByKind", "type": "text", "label": "Proposed by kind" },
+  { "name": "proposedByUserId", "type": "text", "label": "Proposed by user ID" },
+  { "name": "proposedByCredentialId", "type": "text", "label": "Proposed by credential ID" },
+  { "name": "liveVerifiedValue", "type": "text", "label": "Live verified value" },
+  { "name": "previousValueSnapshot", "type": "text", "label": "Previous value snapshot" }
+]

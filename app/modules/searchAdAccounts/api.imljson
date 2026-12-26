@@ -1,0 +1,15 @@
+{
+  "url": "/v1/WorkspaceAds/{{connection.workspaceId}}",
+  "method": "GET",
+  "temp": {
+    "filters": {
+      "network": "{{parameters.network}}",
+      "status": "{{parameters.status}}"
+    }
+  },
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, body.accounts, null), 'id', temp.filters, 'displayName', 'asc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

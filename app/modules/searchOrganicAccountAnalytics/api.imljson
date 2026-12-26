@@ -1,0 +1,21 @@
+{
+  "url": "/v1/analytics/accounts",
+  "method": "GET",
+  "qs": {
+    "platform": "{{parameters.platform}}",
+    "profileId": "{{parameters.profileId}}",
+    "connectionId": "{{parameters.connectionId}}",
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.pagination.nextCursor}}"
+    },
+    "condition": "{{body.pagination.hasMore}}"
+  },
+  "response": {
+    "iterate": "{{body.data}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

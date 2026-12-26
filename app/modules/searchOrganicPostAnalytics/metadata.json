@@ -1,0 +1,8 @@
+{
+  "name": "searchOrganicPostAnalytics",
+  "label": "Search organic post analytics",
+  "description": "Returns organic post-level analytics rows filtered by platform, profile, or social account.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

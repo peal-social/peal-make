@@ -1,0 +1,19 @@
+{
+  "id": "adacc_northstar_meta_us",
+  "displayName": "Northstar US Acquisition",
+  "network": "meta",
+  "status": "writesApproved",
+  "currency": "USD",
+  "currentMonthSpendCents": 184500,
+  "committedDailyBudgetCents": 15000,
+  "ceiling": {
+    "currency": "USD",
+    "dailyBudgetCapCents": 50000,
+    "monthlySpendCeilingCents": 1000000
+  },
+  "changeLimits": {
+    "learningPhaseWarnDeltaPct": 20,
+    "max24hBudgetDeltaPct": 50,
+    "maxCampaignsCreatedPer24h": 5
+  }
+}
