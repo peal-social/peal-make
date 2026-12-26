@@ -1,0 +1,19 @@
+{
+  "url": "/v1/connections/bluesky/app-password",
+  "method": "POST",
+  "body": {
+    "identifier": "{{parameters.identifier}}",
+    "appPassword": "{{parameters.appPassword}}",
+    "serviceUrl": "{{parameters.serviceUrl}}",
+    "profileId": "{{parameters.profileId}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization",
+      "request.body.appPassword"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "identifier",
+    "type": "text",
+    "label": "Bluesky handle or DID",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 256
+    },
+    "help": "Bluesky handle (for example, northstar.bsky.social) or decentralized identifier (DID)."
+  },
+  {
+    "name": "appPassword",
+    "type": "password",
+    "label": "App password",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 256
+    },
+    "help": "Bluesky app password generated in Bluesky settings. Peal stores it encrypted."
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "required": false,
+    "options": "rpc://rpcListProfiles",
+    "help": "Optional customer profile to associate with this Bluesky account."
+  },
+  {
+    "name": "serviceUrl",
+    "type": "url",
+    "label": "PDS service URL",
+    "required": false,
+    "advanced": true,
+    "validate": {
+      "min": 1,
+      "max": 512
+    },
+    "help": "Optional AT Protocol Personal Data Server (PDS) URL. Defaults to https://bsky.social when omitted."
+  }
+]

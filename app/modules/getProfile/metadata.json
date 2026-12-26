@@ -1,0 +1,9 @@
+{
+  "name": "getProfile",
+  "label": "Get a profile",
+  "description": "Returns information about a specific profile by its ID.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

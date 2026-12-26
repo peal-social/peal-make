@@ -1,0 +1,9 @@
+{
+  "name": "finalizeConnectSession",
+  "label": "Finalize a connect session",
+  "description": "Completes a customer connect session by selecting the target page or account.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

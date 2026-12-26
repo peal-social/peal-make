@@ -1,0 +1,125 @@
+[
+  {
+    "name": "platform",
+    "type": "select",
+    "label": "Platform",
+    "required": true,
+    "help": "Social network the customer will authorize in this connect session.",
+    "options": [
+      {
+        "label": "LinkedIn",
+        "value": "linkedin"
+      },
+      {
+        "label": "X",
+        "value": "x"
+      },
+      {
+        "label": "Instagram",
+        "value": "instagram"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook"
+      },
+      {
+        "label": "TikTok",
+        "value": "tiktok"
+      },
+      {
+        "label": "YouTube",
+        "value": "youtube"
+      },
+      {
+        "label": "Threads",
+        "value": "threads"
+      },
+      {
+        "label": "Bluesky",
+        "value": "bluesky"
+      }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "required": true,
+    "options": "rpc://rpcListProfiles",
+    "help": "Customer profile that will own the connected social account."
+  },
+  {
+    "name": "redirectUrl",
+    "type": "url",
+    "label": "Redirect URL",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 2048
+    },
+    "help": "URL to redirect the customer to after completing or canceling the OAuth flow."
+  },
+  {
+    "name": "ttlSeconds",
+    "type": "uinteger",
+    "label": "TTL (seconds)",
+    "required": false,
+    "validate": {
+      "min": 60,
+      "max": 3600
+    },
+    "help": "How long the connect session link stays valid, between 60 and 3600 seconds."
+  },
+  {
+    "name": "headless",
+    "type": "boolean",
+    "label": "Headless selection",
+    "required": false,
+    "advanced": true,
+    "help": "When enabled, returns candidate pages or accounts to finalize via the Finalize a connect session module instead of Peal's hosted picker."
+  },
+  {
+    "name": "credentialsMode",
+    "type": "select",
+    "label": "Credentials mode",
+    "required": false,
+    "advanced": true,
+    "help": "Choose whether to use Peal's managed OAuth app or your workspace's bring-your-own OAuth credentials.",
+    "options": [
+      {
+        "label": "Managed OAuth",
+        "value": "managed_oauth"
+      },
+      {
+        "label": "Bring your own credentials",
+        "value": "byo_credentials"
+      }
+    ]
+  },
+  {
+    "name": "scopes",
+    "type": "array",
+    "label": "Platform scopes",
+    "required": false,
+    "advanced": true,
+    "validate": {
+      "maxItems": 100
+    },
+    "help": "Optional override list of upstream platform OAuth scopes to request (up to 100 entries).",
+    "spec": {
+      "type": "text",
+      "validate": {
+        "min": 1,
+        "max": 256
+      }
+    }
+  },
+  {
+    "name": "idempotencyKey",
+    "type": "text",
+    "label": "Idempotency key",
+    "required": false,
+    "advanced": true,
+    "help": "Optional unique key to safely deduplicate retried connect session creation requests."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "displayName",
+    "type": "text",
+    "label": "Display name",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 160
+    },
+    "help": "Human-readable name for the customer profile (1-160 characters)."
+  },
+  {
+    "name": "externalId",
+    "type": "text",
+    "label": "External ID",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 128
+    },
+    "help": "Your own unique identifier for this customer or tenant (1-128 characters)."
+  },
+  {
+    "name": "timeZone",
+    "type": "timezone",
+    "label": "Time zone",
+    "required": false,
+    "help": "IANA time zone for the profile (for example, Europe/Paris or America/New_York). Defaults to UTC when omitted."
+  },
+  {
+    "name": "metadata",
+    "type": "array",
+    "label": "Metadata",
+    "required": false,
+    "validate": {
+      "maxItems": 50
+    },
+    "help": "Optional custom key-value labels (up to 50 keys, keys up to 64 characters, values up to 512 characters).",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "key",
+          "type": "text",
+          "label": "Key",
+          "required": true,
+          "validate": {
+            "min": 1,
+            "max": 64
+          }
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "label": "Value",
+          "validate": {
+            "max": 512
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "idempotencyKey",
+    "type": "text",
+    "label": "Idempotency key",
+    "required": false,
+    "advanced": true,
+    "help": "Optional unique key to safely deduplicate retried create requests."
+  }
+]

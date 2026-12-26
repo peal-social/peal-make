@@ -1,0 +1,12 @@
+[
+  {
+    "name": "sessionId",
+    "type": "text",
+    "label": "Session ID",
+    "required": true,
+    "validate": {
+      "min": 1
+    },
+    "help": "The connect session ID returned when creating a connect session."
+  }
+]

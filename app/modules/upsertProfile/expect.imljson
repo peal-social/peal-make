@@ -1,0 +1,64 @@
+[
+  {
+    "name": "externalId",
+    "type": "text",
+    "label": "External ID",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 128
+    },
+    "help": "Your own unique customer or tenant identifier used to look up or create the profile."
+  },
+  {
+    "name": "displayName",
+    "type": "text",
+    "label": "Display name",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 160
+    },
+    "help": "Human-readable name for the customer profile (1-160 characters)."
+  },
+  {
+    "name": "timeZone",
+    "type": "timezone",
+    "label": "Time zone",
+    "required": false,
+    "help": "IANA time zone for the profile (for example, Europe/Paris or America/New_York)."
+  },
+  {
+    "name": "metadata",
+    "type": "array",
+    "label": "Metadata",
+    "required": false,
+    "validate": {
+      "maxItems": 50
+    },
+    "help": "Optional custom key-value labels (up to 50 keys). Map erase (null) to clear existing metadata.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "key",
+          "type": "text",
+          "label": "Key",
+          "required": true,
+          "validate": {
+            "min": 1,
+            "max": 64
+          }
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "label": "Value",
+          "validate": {
+            "max": 512
+          }
+        }
+      ]
+    }
+  }
+]

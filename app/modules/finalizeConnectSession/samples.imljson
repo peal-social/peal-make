@@ -1,0 +1,27 @@
+{
+  "id": "cs_northstar_01",
+  "profileId": "prof_northstar_eu",
+  "platform": "linkedin",
+  "status": "completed",
+  "connectUrl": "https://app.peal.social/connect/tok_northstar_01",
+  "redirectUrl": "https://portal.northstar.example/connected",
+  "credentialsMode": "managed_oauth",
+  "headless": true,
+  "scopes": [
+    "w_organization_social",
+    "r_organization_social"
+  ],
+  "candidates": [
+    {
+      "externalAccountId": "urn:li:organization:1048291",
+      "displayName": "Northstar Europe",
+      "handle": "northstar-europe"
+    }
+  ],
+  "selectedAccountIds": [
+    "urn:li:organization:1048291"
+  ],
+  "expiresAt": "2027-01-12T09:30:00.000Z",
+  "createdAt": "2027-01-12T09:00:00.000Z",
+  "updatedAt": "2027-01-12T09:08:00.000Z"
+}

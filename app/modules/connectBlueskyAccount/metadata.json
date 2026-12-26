@@ -1,0 +1,9 @@
+{
+  "name": "connectBlueskyAccount",
+  "label": "Connect a Bluesky account",
+  "description": "Connects a Bluesky account using a handle and app password.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

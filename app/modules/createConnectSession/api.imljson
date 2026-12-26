@@ -1,0 +1,19 @@
+{
+  "url": "/v1/connect-sessions",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{parameters.idempotencyKey}}"
+  },
+  "body": {
+    "platform": "{{parameters.platform}}",
+    "profileId": "{{parameters.profileId}}",
+    "redirectUrl": "{{parameters.redirectUrl}}",
+    "ttlSeconds": "{{parameters.ttlSeconds}}",
+    "headless": "{{parameters.headless}}",
+    "credentialsMode": "{{parameters.credentialsMode}}",
+    "scopes": "{{parameters.scopes}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

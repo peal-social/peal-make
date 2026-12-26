@@ -1,0 +1,18 @@
+[
+  {
+    "name": "externalId",
+    "type": "text",
+    "label": "External ID",
+    "required": false,
+    "help": "Filter profiles by your own customer or tenant identifier."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center."
+  }
+]

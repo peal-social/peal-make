@@ -1,0 +1,9 @@
+{
+  "name": "getConnectSession",
+  "label": "Get a connect session",
+  "description": "Returns the current status and details of a customer social-account connect session.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

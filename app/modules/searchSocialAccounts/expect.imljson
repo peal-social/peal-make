@@ -1,0 +1,85 @@
+[
+  {
+    "name": "platform",
+    "type": "select",
+    "label": "Platform",
+    "required": false,
+    "help": "Filter social accounts by publishing platform.",
+    "options": [
+      {
+        "label": "LinkedIn",
+        "value": "linkedin"
+      },
+      {
+        "label": "X",
+        "value": "x"
+      },
+      {
+        "label": "Instagram",
+        "value": "instagram"
+      },
+      {
+        "label": "Facebook",
+        "value": "facebook"
+      },
+      {
+        "label": "TikTok",
+        "value": "tiktok"
+      },
+      {
+        "label": "YouTube",
+        "value": "youtube"
+      },
+      {
+        "label": "Threads",
+        "value": "threads"
+      },
+      {
+        "label": "Bluesky",
+        "value": "bluesky"
+      }
+    ]
+  },
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "required": false,
+    "help": "Filter social accounts by connection status.",
+    "options": [
+      {
+        "label": "Active",
+        "value": "active"
+      },
+      {
+        "label": "Expiring soon",
+        "value": "expiringSoon"
+      },
+      {
+        "label": "Needs reconnect",
+        "value": "needsReconnect"
+      },
+      {
+        "label": "Disconnected",
+        "value": "disconnected"
+      }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "required": false,
+    "options": "rpc://rpcListProfiles",
+    "help": "Filter social accounts belonging to a specific customer profile."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center."
+  }
+]

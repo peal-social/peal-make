@@ -1,0 +1,10 @@
+{
+  "id": "sa_bsky_northstar",
+  "platform": "bluesky",
+  "handle": "northstar.bsky.social",
+  "externalAccountId": "did:plc:northstar0000000000000001",
+  "serviceUrl": "https://bsky.social",
+  "profileId": "prof_northstar_eu",
+  "credentialsMode": "app_password",
+  "status": "active"
+}
