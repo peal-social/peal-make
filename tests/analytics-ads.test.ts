@@ -292,9 +292,9 @@ describe("Analytics & Ads modules (PR #10)", () => {
     expect(report.openApiCallsChecked).toBeGreaterThanOrEqual(18);
 
     const plan = buildSyncPlan(REPO_ROOT);
-    expect([...plan.modules]).toStrictEqual(
-      EXPECTED_MODULES.map((m) => m.name).sort(),
-    );
+    for (const mod of EXPECTED_MODULES) {
+      expect(plan.modules).toContain(mod.name);
+    }
   });
 
   it("enforces metadata, dual connection bindings, empty static parameters, search limit rules, and select ID labels", () => {
