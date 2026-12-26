@@ -1,0 +1,7 @@
+{
+  "name": "watchAdChangeEvents",
+  "label": "Watch ad change events",
+  "description": "Triggers when a paid ad change sheet is proposed, approved, verified, failed, rejected, or rolled back.",
+  "typeId": 10,
+  "webhook": "pealAdChangeEventsWebhook"
+}
