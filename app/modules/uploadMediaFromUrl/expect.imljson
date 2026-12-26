@@ -1,0 +1,75 @@
+[
+  {
+    "name": "sourceUrl",
+    "type": "url",
+    "label": "Source URL",
+    "required": true,
+    "help": "Public HTTPS URL of the image, video, or PDF to ingest into Peal media storage.",
+    "validate": {
+      "max": 2048
+    }
+  },
+  {
+    "name": "fileName",
+    "type": "filename",
+    "label": "File name",
+    "required": true,
+    "help": "File name including extension (for example, northstar-launch.png or product-demo.mp4).",
+    "validate": {
+      "max": 256
+    }
+  },
+  {
+    "name": "mimeType",
+    "type": "select",
+    "label": "MIME type",
+    "required": false,
+    "help": "Optional media MIME type. Leave blank to let Peal detect the type from the file name or remote response.",
+    "options": [
+      {
+        "label": "JPEG image (image/jpeg)",
+        "value": "image/jpeg"
+      },
+      {
+        "label": "PNG image (image/png)",
+        "value": "image/png"
+      },
+      {
+        "label": "WebP image (image/webp)",
+        "value": "image/webp"
+      },
+      {
+        "label": "GIF image (image/gif)",
+        "value": "image/gif"
+      },
+      {
+        "label": "PDF document (application/pdf)",
+        "value": "application/pdf"
+      },
+      {
+        "label": "MP4 video (video/mp4)",
+        "value": "video/mp4"
+      },
+      {
+        "label": "QuickTime video (video/quicktime)",
+        "value": "video/quicktime"
+      }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "options": "rpc://rpcListProfiles",
+    "required": false,
+    "help": "Optional profile to associate with the ingested media asset."
+  },
+  {
+    "name": "idempotencyKey",
+    "type": "text",
+    "label": "Idempotency key",
+    "required": false,
+    "advanced": true,
+    "help": "Optional key sent in the Idempotency-Key header so retries return the same media asset instead of creating duplicates."
+  }
+]

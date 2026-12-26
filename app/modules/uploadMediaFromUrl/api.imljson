@@ -1,0 +1,16 @@
+{
+  "url": "/v1/media/from-url",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{parameters.idempotencyKey}}"
+  },
+  "body": {
+    "sourceUrl": "{{parameters.sourceUrl}}",
+    "fileName": "{{parameters.fileName}}",
+    "mimeType": "{{parameters.mimeType}}",
+    "profileId": "{{parameters.profileId}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

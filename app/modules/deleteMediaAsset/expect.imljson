@@ -1,0 +1,38 @@
+[
+  {
+    "name": "mediaId",
+    "type": "text",
+    "label": "Media ID",
+    "required": true,
+    "help": "ID of the media asset to delete permanently (for example, med_northstar_launch_01).",
+    "validate": {
+      "max": 128
+    }
+  },
+  {
+    "name": "commandId",
+    "type": "text",
+    "label": "Command ID",
+    "required": false,
+    "advanced": true,
+    "help": "Optional idempotency ID for safe retries. Sending the same command ID with the same input applies the deletion once."
+  },
+  {
+    "name": "consistency",
+    "type": "select",
+    "label": "Consistency",
+    "required": false,
+    "advanced": true,
+    "help": "Choose strong to wait until workspace views reflect the deletion, or eventual to return immediately.",
+    "options": [
+      {
+        "label": "Strong (wait for views)",
+        "value": "strong"
+      },
+      {
+        "label": "Eventual (return immediately)",
+        "value": "eventual"
+      }
+    ]
+  }
+]
