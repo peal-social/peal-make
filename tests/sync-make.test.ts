@@ -14,6 +14,7 @@ import type {
   SDKWebhook,
   SDKWebhookSectionType,
   UpdateSDKAppBody,
+  UpdateSDKModuleBody,
   UpdateSDKRPCBody,
 } from "@makehq/sdk";
 import { describe, expect, it } from "bun:test";
@@ -24,9 +25,22 @@ import path from "node:path";
 import {
   syncAppWithClient,
   type ExtendedCreateSDKModuleBody,
-  type ExtendedUpdateSDKModuleBody,
   type SyncMakeClient,
 } from "../scripts/sync-make.ts";
+
+const ALLOWED_MODULE_CREATE_KEYS = new Set([
+  "name",
+  "typeId",
+  "label",
+  "description",
+  "moduleInitMode",
+  "moduleInitSource",
+  "connection",
+  "webhook",
+  "crud",
+]);
+
+const ALLOWED_MODULE_UPDATE_KEYS = new Set(["label", "description", "connection"]);
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
 const APP_DIR = path.join(REPO_ROOT, "app");
@@ -78,7 +92,7 @@ interface MockMakeHarness {
   readonly rpcSections: Map<string, string>;
   readonly modules: Map<string, SDKModule>;
   readonly moduleCreateCalls: { readonly name: string; readonly body: ExtendedCreateSDKModuleBody }[];
-  readonly moduleUpdateCalls: { readonly name: string; readonly body: ExtendedUpdateSDKModuleBody }[];
+  readonly moduleUpdateCalls: { readonly name: string; readonly body: UpdateSDKModuleBody }[];
   readonly moduleSections: Map<string, string>;
 }
 
@@ -98,7 +112,7 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
   const rpcSections = new Map<string, string>();
   const modules = new Map<string, SDKModule>();
   const moduleCreateCalls: { readonly name: string; readonly body: ExtendedCreateSDKModuleBody }[] = [];
-  const moduleUpdateCalls: { readonly name: string; readonly body: ExtendedUpdateSDKModuleBody }[] = [];
+  const moduleUpdateCalls: { readonly name: string; readonly body: UpdateSDKModuleBody }[] = [];
   const moduleSections = new Map<string, string>();
 
   let connSeq = 0;
@@ -329,6 +343,11 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
           body: ExtendedCreateSDKModuleBody,
         ) {
           phases.push("modules");
+          for (const key of Object.keys(body)) {
+            if (!ALLOWED_MODULE_CREATE_KEYS.has(key)) {
+              throw new Error(`400 Bad Request: disallowed field "${key}" in POST /modules`);
+            }
+          }
           moduleCreateCalls.push({ name: body.name, body });
           const created: SDKModule = {
             name: body.name,
@@ -339,7 +358,7 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
             approved: false,
             crud: body.crud ?? null,
             connection: body.connection ?? null,
-            altConnection: body.altConnection ?? null,
+            altConnection: null,
             webhook: body.webhook ?? null,
           };
           modules.set(body.name, created);
@@ -349,9 +368,14 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
           _appName: string,
           _appVersion: number,
           moduleName: string,
-          body: ExtendedUpdateSDKModuleBody,
+          body: UpdateSDKModuleBody,
         ) {
           phases.push("modules");
+          for (const key of Object.keys(body)) {
+            if (!ALLOWED_MODULE_UPDATE_KEYS.has(key)) {
+              throw new Error(`400 Bad Request: disallowed field "${key}" in PATCH /modules/${moduleName}`);
+            }
+          }
           moduleUpdateCalls.push({ name: moduleName, body });
           const stored = modules.get(moduleName);
           if (!stored) throw new Error(`Module ${moduleName} not found`);
@@ -360,9 +384,6 @@ function createMockMakeClient(faults: MockFaults = {}): MockMakeHarness {
             label: body.label ?? stored.label,
             description: body.description ?? stored.description,
             connection: body.connection ?? stored.connection,
-            altConnection: body.altConnection ?? stored.altConnection,
-            webhook: body.webhook ?? stored.webhook,
-            crud: body.crud ?? stored.crud,
           };
           modules.set(moduleName, updated);
           return updated;
@@ -471,7 +492,9 @@ describe("scripts/sync-make.ts full binding & readback sync", () => {
       expect(rpc.altConnection).toBe(oauthRemote ?? null);
     }
 
-    // 4. All 48 modules: 5 instant triggers get mapped remote webhooks, 43 authenticated get BOTH mapped connections, and all CRUD modules get exact crud
+    // 4. All 48 modules: 5 instant triggers get mapped remote webhooks, 43 authenticated get primary connection
+    //    and are reported in manualAltConnectionModules (Make API v2 rejects altConnection on module POST/PATCH),
+    //    and all 25 CRUD modules get exact crud on create.
     let instantTriggerCount = 0;
     let authenticatedCount = 0;
     let crudCount = 0;
@@ -500,7 +523,7 @@ describe("scripts/sync-make.ts full binding & readback sync", () => {
       } else {
         authenticatedCount += 1;
         expect(synced.connection).toBe(apiKeyRemote ?? null);
-        expect(synced.altConnection).toBe(oauthRemote ?? null);
+        expect(synced.altConnection).toBeNull();
         expect(synced.webhook).toBeNull();
       }
 
@@ -515,21 +538,29 @@ describe("scripts/sync-make.ts full binding & readback sync", () => {
     expect(instantTriggerCount).toBe(5);
     expect(authenticatedCount).toBe(43);
     expect(crudCount).toBe(25);
+    expect(result.manualAltConnectionModules).toHaveLength(43);
 
-    // 5. Idempotent re-sync updates existing entities without duplicating creates
+    // First sync only calls create (not update) for brand-new modules
+    expect(harness.moduleCreateCalls).toHaveLength(48);
+    expect(harness.moduleUpdateCalls).toHaveLength(0);
+
+    // 5. Idempotent re-sync updates existing entities with strictly documented PATCH fields
     const prevCreates = {
       rpcs: harness.rpcCreateCalls.length,
       modules: harness.moduleCreateCalls.length,
     };
-    await syncAppWithClient(REPO_ROOT, harness.client, {
+    const logs: string[] = [];
+    const secondResult = await syncAppWithClient(REPO_ROOT, harness.client, {
       audience: "global",
       zone: "eu1.make.com",
-      log: () => {},
+      log: (msg) => logs.push(msg),
     });
     expect(harness.rpcCreateCalls.length).toBe(prevCreates.rpcs);
     expect(harness.moduleCreateCalls.length).toBe(prevCreates.modules);
     expect(harness.rpcUpdateCalls.length).toBe(16);
-    expect(harness.moduleUpdateCalls.length).toBe(96);
+    expect(harness.moduleUpdateCalls.length).toBe(48);
+    expect(secondResult.manualAltConnectionModules).toHaveLength(43);
+    expect(logs.some((l) => l.includes("[MANUAL CHECKLIST]") && l.includes("43 modules"))).toBe(true);
   });
 
   it("refuses to write to a public app (safety gate)", async () => {
@@ -544,11 +575,6 @@ describe("scripts/sync-make.ts full binding & readback sync", () => {
     await expect(
       syncAppWithClient(REPO_ROOT, rpcAltFault.client, { log: () => {} }),
     ).rejects.toThrow(/RPC "rpcListPosts".*altConnection/u);
-
-    const modAltFault = createMockMakeClient({ dropModuleAltConnection: "createPost" });
-    await expect(
-      syncAppWithClient(REPO_ROOT, modAltFault.client, { log: () => {} }),
-    ).rejects.toThrow(/module "createPost".*altConnection/u);
 
     const modHookFault = createMockMakeClient({ dropModuleWebhook: "watchPostEvents" });
     await expect(

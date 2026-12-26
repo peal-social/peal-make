@@ -41,7 +41,7 @@ import path from "node:path";
 
 import { stripJsonComments } from "./validate.ts";
 
-const ALLOWED_ZONE_REGEX = /^[a-z0-9-]+\.make\.com$/u;
+const ALLOWED_ZONE_REGEX = /^[a-z0-9-]+\.make\.(?:com|celonis\.com)$/u;
 
 const CONNECTION_SECTIONS: readonly SDKConnectionSectionType[] = [
   "api",
@@ -62,20 +62,16 @@ const MODULE_SECTIONS: readonly SDKModuleSectionType[] = [
 ];
 
 /**
- * `@makehq/sdk@1.8.1` forwards module create/update request bodies verbatim in
- * `dist/index.js`, while its TypeScript declarations omit `connection` (on create),
- * `altConnection`, `webhook`, and `crud`. Extending the SDK payload types here keeps
- * full structural compatibility with `Make` (contravariant parameters) without casts.
+ * Make API v2 `POST /sdk/apps/{app}/{ver}/modules` accepts `connection`, `webhook`,
+ * and `crud` (per Make OpenAPI `sdk-apps/modules.md`), while `@makehq/sdk@1.8.1`'s
+ * `CreateSDKModuleBody` omits them and forwards the JSON body verbatim.
+ *
+ * Note: `altConnection` is NOT accepted by Make API v2 on module `POST` or `PATCH`
+ * (only on `PATCH /rpcs/{rpc}`), and `PATCH /modules/{mod}` only accepts
+ * `{ label, description, connection }`.
  */
 export interface ExtendedCreateSDKModuleBody extends CreateSDKModuleBody {
   readonly connection?: string;
-  readonly altConnection?: string;
-  readonly webhook?: string;
-  readonly crud?: string;
-}
-
-export interface ExtendedUpdateSDKModuleBody extends UpdateSDKModuleBody {
-  readonly altConnection?: string;
   readonly webhook?: string;
   readonly crud?: string;
 }
@@ -178,7 +174,7 @@ export interface SyncMakeClient {
         appName: string,
         appVersion: number,
         moduleName: string,
-        body: ExtendedUpdateSDKModuleBody,
+        body: UpdateSDKModuleBody,
       ): Promise<SDKModule>;
       setSection(
         appName: string,
@@ -228,6 +224,7 @@ export interface SyncResult {
   readonly connectionMap: ReadonlyMap<string, string>;
   readonly webhookMap: ReadonlyMap<string, string>;
   readonly sectionsVerified: number;
+  readonly manualAltConnectionModules: readonly string[];
 }
 
 interface ConnectionMetadata {
@@ -527,6 +524,7 @@ export async function syncAppWithClient(
   const existingMods = new Set(
     (await make.sdk.modules.list(appName, appVersion)).map((m) => m.name),
   );
+  const manualAltConnectionModules: string[] = [];
   for (const modName of plan.modules) {
     const meta = JSON.parse(
       readFileSync(path.join(appDir, "modules", modName, "metadata.json"), "utf8"),
@@ -551,13 +549,6 @@ export async function syncAppWithClient(
     );
     const crud = meta.crud ?? undefined;
 
-    const bindingFields = {
-      ...(remoteConn ? { connection: remoteConn } : {}),
-      ...(remoteAltConn ? { altConnection: remoteAltConn } : {}),
-      ...(remoteWebhook ? { webhook: remoteWebhook } : {}),
-      ...(crud ? { crud } : {}),
-    };
-
     if (!existingMods.has(modName)) {
       const createBody: ExtendedCreateSDKModuleBody = {
         name: modName,
@@ -565,17 +556,19 @@ export async function syncAppWithClient(
         description: meta.description,
         typeId: meta.typeId,
         moduleInitMode: "blank",
-        ...bindingFields,
+        ...(remoteConn ? { connection: remoteConn } : {}),
+        ...(remoteWebhook ? { webhook: remoteWebhook } : {}),
+        ...(crud ? { crud } : {}),
       };
       await make.sdk.modules.create(appName, appVersion, createBody);
+    } else {
+      const updateBody: UpdateSDKModuleBody = {
+        label: meta.label,
+        description: meta.description,
+        ...(remoteConn ? { connection: remoteConn } : {}),
+      };
+      await make.sdk.modules.update(appName, appVersion, modName, updateBody);
     }
-
-    const updateBody: ExtendedUpdateSDKModuleBody = {
-      label: meta.label,
-      description: meta.description,
-      ...bindingFields,
-    };
-    await make.sdk.modules.update(appName, appVersion, modName, updateBody);
 
     for (const sec of MODULE_SECTIONS) {
       const src = readSectionIfExists(path.join(appDir, "modules", modName, `${sec}.imljson`));
@@ -599,9 +592,7 @@ export async function syncAppWithClient(
       );
     }
     if (remoteAltConn && modReadback.altConnection !== remoteAltConn) {
-      throw new Error(
-        `Readback mismatch for module "${modName}": Make API did not persist altConnection "${remoteAltConn}" (got "${String(modReadback.altConnection)}"). Configure alternative connection in Make Custom Apps UI if the API rejects altConnection.`,
-      );
+      manualAltConnectionModules.push(modName);
     }
     if (crud && modReadback.crud !== crud) {
       throw new Error(
@@ -621,11 +612,21 @@ export async function syncAppWithClient(
     log("Synced & verified groups.json");
   }
 
+  if (manualAltConnectionModules.length > 0) {
+    const oauthRemote = connNameMap.get("pealOAuth2") ?? "pealOAuth2";
+    log(
+      `[MANUAL CHECKLIST] Make API v2 does not accept altConnection on module POST/PATCH. ` +
+        `Set Alternative connection to "${oauthRemote}" in Make Custom Apps UI for ` +
+        `${manualAltConnectionModules.length} modules: ${manualAltConnectionModules.join(", ")}`,
+    );
+  }
+
   return {
     plan,
     connectionMap: connNameMap,
     webhookMap: hookNameMap,
     sectionsVerified,
+    manualAltConnectionModules,
   };
 }
 
@@ -638,7 +639,7 @@ async function runLiveSync(repoRoot: string, audience: string): Promise<void> {
   }
   if (!ALLOWED_ZONE_REGEX.test(zone)) {
     throw new Error(
-      `Invalid MAKE_ZONE "${zone}". Must be a bare *.make.com hostname (e.g. eu1.make.com).`,
+      `Invalid MAKE_ZONE "${zone}". Must be a bare *.make.com or *.make.celonis.com hostname (e.g. eu1.make.com).`,
     );
   }
 
