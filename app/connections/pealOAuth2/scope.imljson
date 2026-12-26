@@ -1,0 +1,7 @@
+[
+  "openid",
+  "profile",
+  "email",
+  "offline_access",
+  "workspace:read"
+]

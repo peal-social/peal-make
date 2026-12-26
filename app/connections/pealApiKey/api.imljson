@@ -1,0 +1,37 @@
+{
+  "url": "https://api.peal.social/v1/usage",
+  "method": "GET",
+  "headers": {
+    "authorization": "Bearer {{parameters.apiKey}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{statusCode === 200 && body.data.workspaceId}}",
+      "message": "Unable to verify Peal API key and discover the workspace ID. Ensure the key is valid and includes the workspace:read scope."
+    },
+    "data": {
+      "workspaceId": "{{body.data.workspaceId}}",
+      "planTier": "{{body.data.planTier}}"
+    },
+    "metadata": {
+      "type": "text",
+      "value": "{{body.data.workspaceId}} ({{body.data.planTier}})"
+    },
+    "uid": "{{body.data.workspaceId}}",
+    "error": {
+      "401": {
+        "type": "InvalidAccessTokenError",
+        "message": "{{formatPealError(statusCode, body)}}"
+      },
+      "429": {
+        "message": "{{formatPealError(statusCode, body)}}"
+      },
+      "message": "{{formatPealError(statusCode, body)}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

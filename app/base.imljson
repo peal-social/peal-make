@@ -1,0 +1,23 @@
+{
+  "baseUrl": "https://api.peal.social",
+  "headers": {
+    "authorization": "Bearer {{ifempty(connection.accessToken, connection.apiKey)}}"
+  },
+  "response": {
+    "error": {
+      "401": {
+        "type": "InvalidAccessTokenError",
+        "message": "{{formatPealError(statusCode, body)}}"
+      },
+      "429": {
+        "message": "{{formatPealError(statusCode, body)}}"
+      },
+      "message": "{{formatPealError(statusCode, body)}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}

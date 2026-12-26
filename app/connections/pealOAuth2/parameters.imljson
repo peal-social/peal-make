@@ -1,0 +1,33 @@
+[
+  {
+    "name": "additionalScopes",
+    "type": "array",
+    "label": "Additional scopes",
+    "labels": {
+      "add": "Add scope"
+    },
+    "spec": {
+      "type": "text",
+      "label": "Scope"
+    },
+    "advanced": true,
+    "editable": true,
+    "help": "Enter extra Peal OAuth scopes if needed for **Make an API call**. For available scopes, see the [Peal authentication documentation](https://peal.social/docs/developers/authentication)."
+  },
+  {
+    "name": "clientId",
+    "type": "text",
+    "label": "Client ID",
+    "advanced": true,
+    "editable": true,
+    "help": "Optional custom OAuth 2.1 client ID. Leave empty to use Peal's default Make OAuth client. You can obtain one on the **Settings > OAuth** page in your Peal workspace."
+  },
+  {
+    "name": "clientSecret",
+    "type": "password",
+    "label": "Client secret",
+    "advanced": true,
+    "editable": true,
+    "help": "Optional custom OAuth 2.1 client secret for confidential clients. Leave empty when using a public PKCE client or Peal's default Make OAuth client."
+  }
+]
