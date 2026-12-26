@@ -1,0 +1,10 @@
+[
+  {
+    "name": "apiKey",
+    "type": "password",
+    "label": "API key",
+    "required": true,
+    "editable": true,
+    "help": "Enter your Peal API key (starts with `peal_sk_`). The key must include the `workspace:read` scope. You can obtain your API key on the **Settings > API keys** page in your Peal workspace."
+  }
+]

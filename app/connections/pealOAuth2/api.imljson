@@ -1,0 +1,146 @@
+{
+  "authorize": {
+    "temp": {
+      "code_verifier": "{{uuid}}.{{uuid}}"
+    },
+    "url": "https://api.peal.social/api/auth/oauth2/authorize",
+    "qs": {
+      "response_type": "code",
+      "client_id": "{{ifempty(parameters.clientId, common.clientId)}}",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "scope": "{{join(distinct(merge(oauth.scope, ifempty(parameters.additionalScopes, emptyarray))), ' ')}}",
+      "code_challenge": "{{replace(replace(replace(sha256(temp.code_verifier, 'base64'), '+', '-'), '/', '_'), '=', '')}}",
+      "code_challenge_method": "S256"
+    },
+    "response": {
+      "temp": {
+        "code": "{{query.code}}"
+      }
+    }
+  },
+  "token": {
+    "url": "https://api.peal.social/api/auth/oauth2/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "headers": {
+      "authorization": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), 'Basic ' + base64(ifempty(parameters.clientId, common.clientId) + ':' + if(parameters.clientId, parameters.clientSecret, common.clientSecret)), undefined)}}"
+    },
+    "body": {
+      "grant_type": "authorization_code",
+      "code": "{{temp.code}}",
+      "redirect_uri": "{{oauth.localRedirectUri}}",
+      "code_verifier": "{{temp.code_verifier}}",
+      "client_id": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), undefined, ifempty(parameters.clientId, common.clientId))}}"
+    },
+    "response": {
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{body.refresh_token}}",
+        "expires": "{{addSeconds(now, ifempty(body.expires_in, 3600))}}"
+      },
+      "expires": "{{addDays(now, 30)}}",
+      "error": {
+        "message": "{{formatPealError(statusCode, body)}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.body.code",
+        "request.body.code_verifier",
+        "response.body.access_token",
+        "response.body.refresh_token",
+        "response.body.id_token"
+      ]
+    }
+  },
+  "refresh": {
+    "condition": "{{data.expires < addMinutes(now, 10)}}",
+    "url": "https://api.peal.social/api/auth/oauth2/token",
+    "method": "POST",
+    "type": "urlencoded",
+    "headers": {
+      "authorization": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), 'Basic ' + base64(ifempty(parameters.clientId, common.clientId) + ':' + if(parameters.clientId, parameters.clientSecret, common.clientSecret)), undefined)}}"
+    },
+    "body": {
+      "grant_type": "refresh_token",
+      "refresh_token": "{{data.refreshToken}}",
+      "client_id": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), undefined, ifempty(parameters.clientId, common.clientId))}}"
+    },
+    "response": {
+      "data": {
+        "accessToken": "{{body.access_token}}",
+        "refreshToken": "{{ifempty(body.refresh_token, data.refreshToken)}}",
+        "expires": "{{addSeconds(now, ifempty(body.expires_in, 3600))}}"
+      },
+      "expires": "{{addDays(now, 30)}}",
+      "error": {
+        "message": "{{formatPealError(statusCode, body)}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.body.refresh_token",
+        "response.body.access_token",
+        "response.body.refresh_token",
+        "response.body.id_token"
+      ]
+    }
+  },
+  "info": {
+    "url": "https://api.peal.social/v1/usage",
+    "method": "GET",
+    "headers": {
+      "authorization": "Bearer {{connection.accessToken}}"
+    },
+    "response": {
+      "valid": {
+        "condition": "{{statusCode === 200 && body.data.workspaceId}}",
+        "message": "Unable to verify Peal OAuth connection and discover the workspace ID."
+      },
+      "data": {
+        "workspaceId": "{{body.data.workspaceId}}",
+        "planTier": "{{body.data.planTier}}"
+      },
+      "metadata": {
+        "type": "text",
+        "value": "{{body.data.workspaceId}} ({{body.data.planTier}})"
+      },
+      "uid": "{{body.data.workspaceId}}",
+      "error": {
+        "401": {
+          "type": "InvalidAccessTokenError",
+          "message": "{{formatPealError(statusCode, body)}}"
+        },
+        "429": {
+          "message": "{{formatPealError(statusCode, body)}}"
+        },
+        "message": "{{formatPealError(statusCode, body)}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization"
+      ]
+    }
+  },
+  "invalidate": {
+    "url": "https://api.peal.social/api/auth/oauth2/revoke",
+    "method": "POST",
+    "type": "urlencoded",
+    "headers": {
+      "authorization": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), 'Basic ' + base64(ifempty(parameters.clientId, common.clientId) + ':' + if(parameters.clientId, parameters.clientSecret, common.clientSecret)), undefined)}}"
+    },
+    "body": {
+      "token": "{{ifempty(data.refreshToken, data.accessToken)}}",
+      "client_id": "{{if(if(parameters.clientId, parameters.clientSecret, common.clientSecret), undefined, ifempty(parameters.clientId, common.clientId))}}"
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "request.body.token"
+      ]
+    }
+  }
+}

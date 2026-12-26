@@ -1,0 +1,11 @@
+{
+  "openid": "Authenticate your Peal identity using OpenID Connect.",
+  "profile": "Read your basic Peal user profile information.",
+  "email": "Read your Peal account email address.",
+  "offline_access": "Issue refresh tokens so Make can keep your connection active.",
+  "workspace:read": "Read posts, social accounts, profiles, queues, review batches, organic analytics, usage, members, and entitlements.",
+  "workspace:write": "Create, update, and cancel posts, upload and delete media, manage profiles and queues, manage review batches, and trigger webhook tests or replays.",
+  "workspace:publish": "Schedule posts for publication and retry failed post targets.",
+  "ads:read": "Read connected paid ad accounts, paid ad analytics, and ad change sheets.",
+  "ads:propose": "Propose paid ad change sheets for human approval."
+}
