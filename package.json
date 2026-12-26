@@ -36,12 +36,12 @@
     "verify": "bun run typecheck && bun run validate && bun run test:iml && bun test"
   },
   "dependencies": {
-    "@makehq/sdk": "1.8.1",
+    "@makehq/sdk": "1.23.0",
     "ajv": "8.20.0"
   },
   "devDependencies": {
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
-    "typescript": "5.8.3"
+    "typescript": "5.9.3"
   }
 }
