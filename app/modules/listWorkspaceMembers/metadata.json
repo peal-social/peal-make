@@ -1,0 +1,8 @@
+{
+  "name": "listWorkspaceMembers",
+  "label": "List workspace members",
+  "description": "Returns a list of members and their roles in the workspace.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

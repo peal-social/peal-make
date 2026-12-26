@@ -1,0 +1,27 @@
+[
+  {
+    "name": "deliveryId",
+    "type": "text",
+    "label": "Delivery ID"
+  },
+  {
+    "name": "endpointId",
+    "type": "text",
+    "label": "Webhook endpoint ID"
+  },
+  {
+    "name": "eventType",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Delivery status"
+  },
+  {
+    "name": "statusCode",
+    "type": "integer",
+    "label": "HTTP status code"
+  }
+]

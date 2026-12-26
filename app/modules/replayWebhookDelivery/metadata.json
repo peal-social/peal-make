@@ -1,0 +1,8 @@
+{
+  "name": "replayWebhookDelivery",
+  "label": "Replay a webhook delivery",
+  "description": "Re-queues a dead-letter webhook delivery for redelivery.",
+  "typeId": 4,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}
