@@ -1,0 +1,11 @@
+[
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "required": false,
+    "default": 10,
+    "advanced": false,
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center."
+  }
+]

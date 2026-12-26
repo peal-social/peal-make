@@ -1,0 +1,9 @@
+{
+  "name": "revokeReviewBatch",
+  "label": "Revoke a review batch",
+  "description": "Revokes an active review batch link permanently. This action cannot be undone.",
+  "typeId": 4,
+  "crud": "delete",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

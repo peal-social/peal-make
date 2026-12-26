@@ -1,0 +1,9 @@
+{
+  "name": "configureQueueSlots",
+  "label": "Configure queue slots",
+  "description": "Replaces the workspace weekly publishing queue slots and time zone.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

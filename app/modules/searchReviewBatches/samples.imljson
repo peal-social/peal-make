@@ -1,0 +1,11 @@
+{
+  "id": "rev_wk51_northstar",
+  "title": "Week of Dec 15-21",
+  "status": "open",
+  "postCount": 3,
+  "decidedCount": 1,
+  "expiresAt": "2026-12-22T23:59:59.000Z",
+  "answeredRevisions": {
+    "post_q4_launch": 1
+  }
+}

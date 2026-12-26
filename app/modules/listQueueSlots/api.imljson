@@ -1,0 +1,13 @@
+{
+  "url": "/v1/WorkspaceQueueSlots/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "iterate": "{{if(body, ifempty(get(body, 'slots'), emptyarray), emptyarray)}}",
+    "output": {
+      "dayOfWeek": "{{item.dayOfWeek}}",
+      "time": "{{item.time}}",
+      "timeZone": "{{body.timeZone}}"
+    },
+    "limit": "{{parameters.limit}}"
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Review batch ID"
+  },
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "postCount",
+    "type": "uinteger",
+    "label": "Post count"
+  },
+  {
+    "name": "decidedCount",
+    "type": "uinteger",
+    "label": "Decided count"
+  },
+  {
+    "name": "expiresAt",
+    "type": "date",
+    "label": "Expires at"
+  },
+  {
+    "name": "answeredRevisions",
+    "type": "collection",
+    "label": "Answered revisions",
+    "help": "Revision each post had when it was answered, keyed by post ID."
+  }
+]

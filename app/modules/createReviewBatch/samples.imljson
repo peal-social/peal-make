@@ -1,0 +1,16 @@
+{
+  "reply": {
+    "reviewBatchId": "rev_wk51_northstar",
+    "reviewUrl": "https://app.peal.social/review/rev_demo"
+  },
+  "stream": "review:ws_northstar:rev_wk51_northstar",
+  "version": 1,
+  "sig": null,
+  "commits": [
+    {
+      "stream": "review:ws_northstar:rev_wk51_northstar",
+      "version": 1,
+      "sig": null
+    }
+  ]
+}

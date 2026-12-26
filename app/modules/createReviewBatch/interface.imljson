@@ -1,0 +1,60 @@
+[
+  {
+    "name": "reply",
+    "type": "collection",
+    "label": "Reply",
+    "spec": [
+      {
+        "name": "reviewBatchId",
+        "type": "text",
+        "label": "Review batch ID"
+      },
+      {
+        "name": "reviewUrl",
+        "type": "url",
+        "label": "Review URL",
+        "help": "Private link to send to the reviewer. Shown only once in this response."
+      }
+    ]
+  },
+  {
+    "name": "stream",
+    "type": "text",
+    "label": "Stream"
+  },
+  {
+    "name": "version",
+    "type": "uinteger",
+    "label": "Version"
+  },
+  {
+    "name": "sig",
+    "type": "text",
+    "label": "Consistency signature"
+  },
+  {
+    "name": "commits",
+    "type": "array",
+    "label": "Commits",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "stream",
+          "type": "text",
+          "label": "Stream"
+        },
+        {
+          "name": "version",
+          "type": "uinteger",
+          "label": "Version"
+        },
+        {
+          "name": "sig",
+          "type": "text",
+          "label": "Consistency signature"
+        }
+      ]
+    }
+  }
+]

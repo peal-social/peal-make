@@ -1,0 +1,8 @@
+{
+  "name": "searchReviewBatches",
+  "label": "Search review batches",
+  "description": "Returns a list of client review batches filtered by status or title.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

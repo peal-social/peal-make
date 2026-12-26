@@ -1,0 +1,72 @@
+[
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title",
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 200
+    },
+    "help": "Display title shown to clients on the review batch page (1 to 200 characters)."
+  },
+  {
+    "name": "postIds",
+    "type": "select",
+    "label": "Posts",
+    "multiple": true,
+    "required": true,
+    "options": "rpc://rpcListPosts",
+    "validate": {
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "help": "Select between 1 and 100 posts to include in this client review batch."
+  },
+  {
+    "name": "expiresAt",
+    "type": "date",
+    "label": "Expires at",
+    "required": true,
+    "help": "Expiration date and time for the client review link. Must be in the future and at most 30 days away."
+  },
+  {
+    "name": "reviewBatchId",
+    "type": "text",
+    "label": "Review batch ID",
+    "required": false,
+    "advanced": true,
+    "validate": {
+      "min": 1,
+      "max": 128,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "help": "Optional custom review batch ID using ASCII letters, digits, underscores, and hyphens. Leave empty to generate one automatically."
+  },
+  {
+    "name": "commandId",
+    "type": "text",
+    "label": "Command ID",
+    "required": false,
+    "advanced": true,
+    "help": "Optional idempotency identifier. Sending the same command ID with the same input applies the command once."
+  },
+  {
+    "name": "consistency",
+    "type": "select",
+    "label": "Consistency",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "label": "Strong (wait for read views)",
+        "value": "strong"
+      },
+      {
+        "label": "Eventual (return immediately)",
+        "value": "eventual"
+      }
+    ],
+    "help": "Select Strong to wait until list views reflect this update, or Eventual to return immediately."
+  }
+]

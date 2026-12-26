@@ -1,0 +1,13 @@
+{
+  "stream": "queue:ws_northstar",
+  "version": 2,
+  "sig": null,
+  "reply": null,
+  "commits": [
+    {
+      "stream": "queue:ws_northstar",
+      "version": 2,
+      "sig": null
+    }
+  ]
+}

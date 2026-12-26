@@ -1,0 +1,39 @@
+[
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "required": false,
+    "options": [
+      {
+        "label": "Open",
+        "value": "open"
+      },
+      {
+        "label": "Completed",
+        "value": "completed"
+      },
+      {
+        "label": "Revoked",
+        "value": "revoked"
+      }
+    ],
+    "help": "Filter review batches by their current status."
+  },
+  {
+    "name": "query",
+    "type": "text",
+    "label": "Search query",
+    "required": false,
+    "help": "Case-insensitive text filter matched against review batch title and fields."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "required": false,
+    "default": 10,
+    "advanced": false,
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center."
+  }
+]
