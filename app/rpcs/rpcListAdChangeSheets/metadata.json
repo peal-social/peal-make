@@ -1,0 +1,6 @@
+{
+  "name": "rpcListAdChangeSheets",
+  "label": "List ad change sheets",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

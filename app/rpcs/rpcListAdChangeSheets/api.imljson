@@ -1,0 +1,12 @@
+{
+  "url": "/v1/WorkspaceAds/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "limit": 100,
+    "iterate": "{{if(get(body, 'proposals'), toArray(get(body, 'proposals')), emptyarray)}}",
+    "output": {
+      "label": "{{item.value.kind}} — {{ifempty(item.value.targetRef, item.value.field)}} [{{item.value.status}}]",
+      "value": "{{item.key}}"
+    }
+  }
+}

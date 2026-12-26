@@ -1,0 +1,12 @@
+{
+  "url": "/v1/WorkspaceReviews/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "limit": 200,
+    "iterate": "{{if(get(body, 'batches'), toArray(get(body, 'batches')), emptyarray)}}",
+    "output": {
+      "label": "{{ifempty(item.value.title, item.key)}} [{{item.value.status}}]",
+      "value": "{{item.key}}"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "url": "/v1/WorkspacePosts/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "limit": 100,
+    "iterate": "{{if(parameters.postId, ifempty(get(body, 'posts.' + parameters.postId + '.targets'), emptyarray), emptyarray)}}",
+    "output": {
+      "label": "{{item.platform}} — {{item.targetId}}{{if(item.status, ' [' + item.status + ']', '')}}",
+      "value": "{{item.targetId}}"
+    }
+  }
+}

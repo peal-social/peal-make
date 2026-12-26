@@ -1,0 +1,12 @@
+{
+  "url": "/v1/WorkspaceAds/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "limit": 100,
+    "iterate": "{{if(get(body, 'accounts'), toArray(get(body, 'accounts')), emptyarray)}}",
+    "output": {
+      "label": "{{item.value.displayName}} ({{item.value.network}}, {{ifempty(item.value.currency, item.value.ceiling.currency)}})",
+      "value": "{{item.key}}"
+    }
+  }
+}

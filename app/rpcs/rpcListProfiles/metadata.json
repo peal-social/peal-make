@@ -1,0 +1,6 @@
+{
+  "name": "rpcListProfiles",
+  "label": "List profiles",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

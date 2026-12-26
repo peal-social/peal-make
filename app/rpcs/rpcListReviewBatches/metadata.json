@@ -1,0 +1,6 @@
+{
+  "name": "rpcListReviewBatches",
+  "label": "List review batches",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

@@ -1,0 +1,21 @@
+{
+  "url": "/v1/profiles",
+  "method": "GET",
+  "qs": {
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.pagination.nextCursor}}"
+    },
+    "condition": "{{get(body, 'pagination.hasMore') && get(body, 'pagination.nextCursor') && pagination.page <= 3}}"
+  },
+  "response": {
+    "limit": 300,
+    "iterate": "{{ifempty(get(body, 'data'), emptyarray)}}",
+    "output": {
+      "label": "{{item.displayName}}{{if(item.externalId, ' (' + item.externalId + ')', '')}}",
+      "value": "{{item.id}}"
+    }
+  }
+}

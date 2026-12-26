@@ -1,0 +1,12 @@
+{
+  "url": "/v1/WorkspaceWebhooks/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "limit": 100,
+    "iterate": "{{if(get(body, 'endpoints'), toArray(get(body, 'endpoints')), emptyarray)}}",
+    "output": {
+      "label": "{{item.value.url}} ({{length(item.value.events)}} events)",
+      "value": "{{item.key}}"
+    }
+  }
+}
