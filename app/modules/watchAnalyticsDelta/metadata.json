@@ -1,0 +1,8 @@
+{
+  "name": "watchAnalyticsDelta",
+  "label": "Watch analytics updates",
+  "description": "Triggers when new organic or paid analytics updates arrive.",
+  "typeId": 1,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

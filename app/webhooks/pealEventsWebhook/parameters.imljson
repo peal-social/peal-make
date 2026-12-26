@@ -1,0 +1,43 @@
+[
+  {
+    "name": "eventTypes",
+    "type": "select",
+    "label": "Event types",
+    "multiple": true,
+    "required": false,
+    "help": "Select specific Peal event types to trigger on. Leave empty to accept all Peal workspace events.",
+    "options": [
+      { "label": "Post scheduled", "value": "post.scheduled" },
+      { "label": "Post published", "value": "post.published" },
+      { "label": "Post failed", "value": "post.failed" },
+      { "label": "Post unconfirmed", "value": "post.unconfirmed" },
+      { "label": "Post partially published", "value": "post.partial" },
+      { "label": "Post finished", "value": "post.finished" },
+      { "label": "Review batch created", "value": "review.batch_created" },
+      { "label": "Review decision recorded", "value": "review.decision_recorded" },
+      { "label": "Social account connected", "value": "social_account.connected" },
+      { "label": "Social account disconnected", "value": "social_account.disconnected" },
+      { "label": "Social account reconnect required", "value": "social_account.reconnect_required" },
+      { "label": "Connection connected", "value": "connection.connected" },
+      { "label": "Connection revoked", "value": "connection.revoked" },
+      { "label": "Connection reauthorization required", "value": "connection.reauth_required" },
+      { "label": "Media ready", "value": "media.ready" },
+      { "label": "Ad change proposed", "value": "ad_change.proposed" },
+      { "label": "Ad change updated", "value": "ad_change.updated" },
+      { "label": "Ad change approved", "value": "ad_change.approved" },
+      { "label": "Ad change verified", "value": "ad_change.verified" },
+      { "label": "Ad change failed", "value": "ad_change.failed" },
+      { "label": "Ad change rejected", "value": "ad_change.rejected" },
+      { "label": "Ad change rolled back", "value": "ad_change.rolled_back" },
+      { "label": "Analytics synced", "value": "analytics.synced" }
+    ]
+  },
+  {
+    "name": "includeSynthetic",
+    "type": "boolean",
+    "label": "Include synthetic test events",
+    "default": false,
+    "advanced": true,
+    "help": "When enabled, synthetic test events sent from Peal Settings > Webhooks or the test webhook endpoint also trigger this scenario."
+  }
+]

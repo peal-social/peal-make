@@ -1,0 +1,93 @@
+[
+  {
+    "name": "webhookId",
+    "type": "text",
+    "label": "Webhook ID"
+  },
+  {
+    "name": "eventId",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "timestamp",
+    "type": "uinteger",
+    "label": "Timestamp (Unix seconds)"
+  },
+  {
+    "name": "occurredAt",
+    "type": "date",
+    "label": "Occurred at"
+  },
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "synthetic",
+    "type": "boolean",
+    "label": "Synthetic"
+  },
+  {
+    "name": "data",
+    "type": "collection",
+    "label": "Review event data",
+    "spec": [
+      {
+        "name": "workspaceId",
+        "type": "text",
+        "label": "Workspace ID"
+      },
+      {
+        "name": "reviewBatchId",
+        "type": "text",
+        "label": "Review batch ID"
+      },
+      {
+        "name": "postIds",
+        "type": "array",
+        "label": "Post IDs",
+        "spec": {
+          "type": "text",
+          "label": "Post ID"
+        }
+      },
+      {
+        "name": "expiresAt",
+        "type": "date",
+        "label": "Expires at"
+      },
+      {
+        "name": "postId",
+        "type": "text",
+        "label": "Post ID"
+      },
+      {
+        "name": "decision",
+        "type": "text",
+        "label": "Decision"
+      },
+      {
+        "name": "decidedAt",
+        "type": "date",
+        "label": "Decided at"
+      },
+      {
+        "name": "revision",
+        "type": "uinteger",
+        "label": "Revision"
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "label": "Synthetic"
+      }
+    ]
+  }
+]

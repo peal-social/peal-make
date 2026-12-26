@@ -1,0 +1,11 @@
+{
+  "condition": "{{!!prepareWebhookEvent(headers, body, split('ad_change.proposed,ad_change.updated,ad_change.approved,ad_change.verified,ad_change.failed,ad_change.rejected,ad_change.rolled_back', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}",
+  "respond": {
+    "status": 200,
+    "type": "json",
+    "body": {
+      "received": true
+    }
+  },
+  "output": "{{prepareWebhookEvent(headers, body, split('ad_change.proposed,ad_change.updated,ad_change.approved,ad_change.verified,ad_change.failed,ad_change.rejected,ad_change.rolled_back', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}"
+}

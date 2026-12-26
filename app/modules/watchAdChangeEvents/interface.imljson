@@ -1,0 +1,89 @@
+[
+  {
+    "name": "webhookId",
+    "type": "text",
+    "label": "Webhook ID"
+  },
+  {
+    "name": "eventId",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "timestamp",
+    "type": "uinteger",
+    "label": "Timestamp (Unix seconds)"
+  },
+  {
+    "name": "occurredAt",
+    "type": "date",
+    "label": "Occurred at"
+  },
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "synthetic",
+    "type": "boolean",
+    "label": "Synthetic"
+  },
+  {
+    "name": "data",
+    "type": "collection",
+    "label": "Ad change event data",
+    "spec": [
+      {
+        "name": "workspaceId",
+        "type": "text",
+        "label": "Workspace ID"
+      },
+      {
+        "name": "proposalId",
+        "type": "text",
+        "label": "Proposal ID"
+      },
+      {
+        "name": "adAccountId",
+        "type": "text",
+        "label": "Ad account ID"
+      },
+      {
+        "name": "network",
+        "type": "text",
+        "label": "Ad network"
+      },
+      {
+        "name": "kind",
+        "type": "text",
+        "label": "Change kind"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+      },
+      {
+        "name": "updatedAt",
+        "type": "date",
+        "label": "Updated at"
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "label": "Reason"
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "label": "Synthetic"
+      }
+    ]
+  }
+]
