@@ -1,0 +1,37 @@
+[
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "planTier",
+    "type": "text",
+    "label": "Plan tier"
+  },
+  {
+    "name": "accountsConnected",
+    "type": "uinteger",
+    "label": "Connected accounts"
+  },
+  {
+    "name": "profilesCount",
+    "type": "uinteger",
+    "label": "Profiles count"
+  },
+  {
+    "name": "postsPublishedThisMonth",
+    "type": "uinteger",
+    "label": "Posts published this month"
+  },
+  {
+    "name": "webhookEndpointsActive",
+    "type": "uinteger",
+    "label": "Active webhook endpoints"
+  },
+  {
+    "name": "dlqCount",
+    "type": "uinteger",
+    "label": "Dead-letter webhook deliveries"
+  }
+]

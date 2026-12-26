@@ -1,0 +1,13 @@
+{
+  "tier": "agency",
+  "billingEnabled": true,
+  "hasPaymentMethod": true,
+  "cancelAtPeriodEnd": false,
+  "closed": false,
+  "usageMonth": "2026-06",
+  "byoXAppConfigured": false,
+  "xBillingMode": "includedAllowance",
+  "xStandardPostsUsed": 24,
+  "xMonthSpendCents": 0,
+  "xMonthlyCapCents": 2500
+}

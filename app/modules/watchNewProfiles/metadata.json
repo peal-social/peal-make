@@ -1,0 +1,8 @@
+{
+  "name": "watchNewProfiles",
+  "label": "Watch new profiles",
+  "description": "Triggers when a new profile is created.",
+  "typeId": 1,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

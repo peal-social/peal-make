@@ -1,0 +1,10 @@
+{
+  "url": "/v1/webhooks/endpoints/{{parameters.endpointId}}/test",
+  "method": "POST",
+  "body": {
+    "eventType": "{{parameters.eventType}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

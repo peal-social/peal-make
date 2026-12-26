@@ -1,0 +1,26 @@
+[
+  {
+    "name": "eventTypes",
+    "type": "select",
+    "label": "Event types",
+    "multiple": true,
+    "required": false,
+    "help": "Select specific post event types to trigger on. Leave empty to accept all post lifecycle events.",
+    "options": [
+      { "label": "Post scheduled", "value": "post.scheduled" },
+      { "label": "Post published", "value": "post.published" },
+      { "label": "Post failed", "value": "post.failed" },
+      { "label": "Post unconfirmed", "value": "post.unconfirmed" },
+      { "label": "Post partially published", "value": "post.partial" },
+      { "label": "Post finished", "value": "post.finished" }
+    ]
+  },
+  {
+    "name": "includeSynthetic",
+    "type": "boolean",
+    "label": "Include synthetic test events",
+    "default": false,
+    "advanced": true,
+    "help": "When enabled, synthetic test events sent from Peal Settings > Webhooks or the test webhook endpoint also trigger this scenario."
+  }
+]

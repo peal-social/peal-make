@@ -1,0 +1,9 @@
+{
+  "name": "getWorkspaceUsage",
+  "label": "Get workspace usage",
+  "description": "Returns the current workspace ID, plan tier, connected account count, monthly published post count, and webhook summary.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

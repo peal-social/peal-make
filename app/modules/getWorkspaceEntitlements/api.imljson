@@ -1,0 +1,11 @@
+{
+  "url": "/v1/WorkspaceEntitlements/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "valid": {
+      "condition": "{{!!body}}",
+      "message": "Workspace entitlements are not available for this workspace."
+    },
+    "output": "{{body}}"
+  }
+}

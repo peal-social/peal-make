@@ -1,0 +1,5 @@
+{
+  "name": "pealConnectionEventsWebhook",
+  "label": "Peal social account events webhook",
+  "type": "web"
+}
