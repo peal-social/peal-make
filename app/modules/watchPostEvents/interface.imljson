@@ -1,0 +1,141 @@
+[
+  {
+    "name": "webhookId",
+    "type": "text",
+    "label": "Webhook ID"
+  },
+  {
+    "name": "eventId",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "timestamp",
+    "type": "uinteger",
+    "label": "Timestamp (Unix seconds)"
+  },
+  {
+    "name": "occurredAt",
+    "type": "date",
+    "label": "Occurred at"
+  },
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "synthetic",
+    "type": "boolean",
+    "label": "Synthetic"
+  },
+  {
+    "name": "data",
+    "type": "collection",
+    "label": "Post event data",
+    "spec": [
+      {
+        "name": "workspaceId",
+        "type": "text",
+        "label": "Workspace ID"
+      },
+      {
+        "name": "postId",
+        "type": "text",
+        "label": "Post ID"
+      },
+      {
+        "name": "round",
+        "type": "uinteger",
+        "label": "Round"
+      },
+      {
+        "name": "outcome",
+        "type": "text",
+        "label": "Outcome"
+      },
+      {
+        "name": "finishedAt",
+        "type": "date",
+        "label": "Finished at"
+      },
+      {
+        "name": "publishedCount",
+        "type": "uinteger",
+        "label": "Published count"
+      },
+      {
+        "name": "failedCount",
+        "type": "uinteger",
+        "label": "Failed count"
+      },
+      {
+        "name": "targets",
+        "type": "array",
+        "label": "Targets",
+        "spec": [
+          {
+            "name": "targetId",
+            "type": "text",
+            "label": "Target ID"
+          },
+          {
+            "name": "socialAccountId",
+            "type": "text",
+            "label": "Social account ID"
+          },
+          {
+            "name": "platform",
+            "type": "text",
+            "label": "Platform"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "label": "Status"
+          },
+          {
+            "name": "permalink",
+            "type": "url",
+            "label": "Permalink"
+          },
+          {
+            "name": "failureReason",
+            "type": "text",
+            "label": "Failure reason"
+          },
+          {
+            "name": "liveVerification",
+            "type": "text",
+            "label": "Live verification"
+          }
+        ]
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "externalProfileId",
+        "type": "text",
+        "label": "External profile ID"
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "label": "Synthetic"
+      }
+    ]
+  }
+]

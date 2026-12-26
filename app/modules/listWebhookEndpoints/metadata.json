@@ -1,0 +1,8 @@
+{
+  "name": "listWebhookEndpoints",
+  "label": "List webhook endpoints",
+  "description": "Returns registered webhook endpoints in the workspace. Requires an Owner role and workspace:write scope.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

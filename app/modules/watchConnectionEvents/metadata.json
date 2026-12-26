@@ -1,0 +1,7 @@
+{
+  "name": "watchConnectionEvents",
+  "label": "Watch social account events",
+  "description": "Triggers when a social account is connected, disconnected, or requires reconnection.",
+  "typeId": 10,
+  "webhook": "pealConnectionEventsWebhook"
+}

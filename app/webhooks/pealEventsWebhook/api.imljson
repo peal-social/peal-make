@@ -1,0 +1,11 @@
+{
+  "condition": "{{!!prepareWebhookEvent(headers, body, emptyarray, parameters.eventTypes, parameters.includeSynthetic, now)}}",
+  "respond": {
+    "status": 200,
+    "type": "json",
+    "body": {
+      "received": true
+    }
+  },
+  "output": "{{prepareWebhookEvent(headers, body, emptyarray, parameters.eventTypes, parameters.includeSynthetic, now)}}"
+}

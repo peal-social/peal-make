@@ -1,0 +1,14 @@
+{
+  "webhookId": "wh_ws_northstar_whe_northstar_01_media_01_media_ready",
+  "eventId": "evt_whe_northstar_01_med_northstar_01_media.ready_1",
+  "type": "media.ready",
+  "timestamp": 1799744400,
+  "occurredAt": "2027-01-12T09:00:00.000Z",
+  "workspaceId": "ws_northstar",
+  "synthetic": false,
+  "data": {
+    "workspaceId": "ws_northstar",
+    "mediaId": "med_northstar_01",
+    "contentType": "image/jpeg"
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Webhook endpoint ID"
+  },
+  {
+    "name": "url",
+    "type": "url",
+    "label": "Endpoint URL"
+  },
+  {
+    "name": "events",
+    "type": "array",
+    "label": "Subscribed events",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "createdAt",
+    "type": "date",
+    "label": "Created at"
+  }
+]

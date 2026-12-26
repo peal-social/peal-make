@@ -1,0 +1,373 @@
+[
+  {
+    "name": "deltaSeq",
+    "type": "uinteger",
+    "label": "Delta sequence"
+  },
+  {
+    "name": "kind",
+    "type": "text",
+    "label": "Kind"
+  },
+  {
+    "name": "syncedAt",
+    "type": "date",
+    "label": "Synced at"
+  },
+  {
+    "name": "organicAccount",
+    "type": "collection",
+    "label": "Organic account snapshot",
+    "spec": [
+      {
+        "name": "scope",
+        "type": "text",
+        "label": "Scope"
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "connectionId",
+        "type": "text",
+        "label": "Social account ID"
+      },
+      {
+        "name": "platform",
+        "type": "text",
+        "label": "Platform"
+      },
+      {
+        "name": "snapshotDate",
+        "type": "text",
+        "label": "Snapshot date"
+      },
+      {
+        "name": "followersCount",
+        "type": "uinteger",
+        "label": "Followers count"
+      },
+      {
+        "name": "followersDelta",
+        "type": "integer",
+        "label": "Followers delta"
+      },
+      {
+        "name": "impressions",
+        "type": "uinteger",
+        "label": "Impressions"
+      },
+      {
+        "name": "reach",
+        "type": "uinteger",
+        "label": "Reach"
+      },
+      {
+        "name": "views",
+        "type": "uinteger",
+        "label": "Views"
+      },
+      {
+        "name": "profileViews",
+        "type": "uinteger",
+        "label": "Profile views"
+      },
+      {
+        "name": "websiteClicks",
+        "type": "uinteger",
+        "label": "Website clicks"
+      },
+      {
+        "name": "isFinalized",
+        "type": "boolean",
+        "label": "Is finalized"
+      },
+      {
+        "name": "syncedAt",
+        "type": "date",
+        "label": "Synced at"
+      },
+      {
+        "name": "deltaSeq",
+        "type": "uinteger",
+        "label": "Delta sequence"
+      }
+    ]
+  },
+  {
+    "name": "organicPost",
+    "type": "collection",
+    "label": "Organic post snapshot",
+    "spec": [
+      {
+        "name": "scope",
+        "type": "text",
+        "label": "Scope"
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "connectionId",
+        "type": "text",
+        "label": "Social account ID"
+      },
+      {
+        "name": "platform",
+        "type": "text",
+        "label": "Platform"
+      },
+      {
+        "name": "postId",
+        "type": "text",
+        "label": "Post ID"
+      },
+      {
+        "name": "platformPostId",
+        "type": "text",
+        "label": "Platform post ID"
+      },
+      {
+        "name": "granularity",
+        "type": "text",
+        "label": "Granularity"
+      },
+      {
+        "name": "snapshotDate",
+        "type": "text",
+        "label": "Snapshot date"
+      },
+      {
+        "name": "impressions",
+        "type": "uinteger",
+        "label": "Impressions"
+      },
+      {
+        "name": "reach",
+        "type": "uinteger",
+        "label": "Reach"
+      },
+      {
+        "name": "views",
+        "type": "uinteger",
+        "label": "Views"
+      },
+      {
+        "name": "likes",
+        "type": "uinteger",
+        "label": "Likes"
+      },
+      {
+        "name": "comments",
+        "type": "uinteger",
+        "label": "Comments"
+      },
+      {
+        "name": "shares",
+        "type": "uinteger",
+        "label": "Shares"
+      },
+      {
+        "name": "saves",
+        "type": "uinteger",
+        "label": "Saves"
+      },
+      {
+        "name": "quotes",
+        "type": "uinteger",
+        "label": "Quotes"
+      },
+      {
+        "name": "clicks",
+        "type": "uinteger",
+        "label": "Clicks"
+      },
+      {
+        "name": "watchTimeMs",
+        "type": "uinteger",
+        "label": "Watch time (ms)"
+      },
+      {
+        "name": "avgWatchTimeMs",
+        "type": "uinteger",
+        "label": "Average watch time (ms)"
+      },
+      {
+        "name": "completionRate",
+        "type": "number",
+        "label": "Completion rate"
+      },
+      {
+        "name": "isFinalized",
+        "type": "boolean",
+        "label": "Is finalized"
+      },
+      {
+        "name": "syncedAt",
+        "type": "date",
+        "label": "Synced at"
+      },
+      {
+        "name": "deltaSeq",
+        "type": "uinteger",
+        "label": "Delta sequence"
+      }
+    ]
+  },
+  {
+    "name": "paidAd",
+    "type": "collection",
+    "label": "Paid ad daily metric",
+    "spec": [
+      {
+        "name": "scope",
+        "type": "text",
+        "label": "Scope"
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "adAccountId",
+        "type": "text",
+        "label": "Ad account ID"
+      },
+      {
+        "name": "network",
+        "type": "text",
+        "label": "Ad network"
+      },
+      {
+        "name": "campaignId",
+        "type": "text",
+        "label": "Campaign ID"
+      },
+      {
+        "name": "adSetId",
+        "type": "text",
+        "label": "Ad set ID"
+      },
+      {
+        "name": "adId",
+        "type": "text",
+        "label": "Ad ID"
+      },
+      {
+        "name": "day",
+        "type": "text",
+        "label": "Day"
+      },
+      {
+        "name": "currency",
+        "type": "text",
+        "label": "Currency"
+      },
+      {
+        "name": "spendMinorUnits",
+        "type": "uinteger",
+        "label": "Spend (minor units)"
+      },
+      {
+        "name": "impressions",
+        "type": "uinteger",
+        "label": "Impressions"
+      },
+      {
+        "name": "reach",
+        "type": "uinteger",
+        "label": "Reach"
+      },
+      {
+        "name": "clicks",
+        "type": "uinteger",
+        "label": "Clicks"
+      },
+      {
+        "name": "ctr",
+        "type": "number",
+        "label": "CTR"
+      },
+      {
+        "name": "cpcMinorUnits",
+        "type": "uinteger",
+        "label": "CPC (minor units)"
+      },
+      {
+        "name": "cpmMinorUnits",
+        "type": "uinteger",
+        "label": "CPM (minor units)"
+      },
+      {
+        "name": "conversions",
+        "type": "number",
+        "label": "Conversions"
+      },
+      {
+        "name": "conversionValueMinorUnits",
+        "type": "uinteger",
+        "label": "Conversion value (minor units)"
+      },
+      {
+        "name": "roas",
+        "type": "number",
+        "label": "ROAS"
+      },
+      {
+        "name": "conversionAction",
+        "type": "text",
+        "label": "Conversion action"
+      },
+      {
+        "name": "attributionWindow",
+        "type": "text",
+        "label": "Attribution window"
+      },
+      {
+        "name": "linkedPostId",
+        "type": "text",
+        "label": "Linked post ID"
+      },
+      {
+        "name": "nativeBoostPostRef",
+        "type": "text",
+        "label": "Native boost post reference"
+      },
+      {
+        "name": "isFinalized",
+        "type": "boolean",
+        "label": "Is finalized"
+      },
+      {
+        "name": "syncedAt",
+        "type": "date",
+        "label": "Synced at"
+      },
+      {
+        "name": "deltaSeq",
+        "type": "uinteger",
+        "label": "Delta sequence"
+      }
+    ]
+  }
+]
