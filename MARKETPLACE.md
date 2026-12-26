@@ -149,7 +149,7 @@ Chains creation, inspection, updates, review workflows, media cleanup, and searc
 4. **Create a post** (`createPost`) — Create draft post referencing the uploaded media asset ID and a synthetic Northstar social account.
 5. **Get a post** (`getPost`) — Fetch the created post by `postId` to confirm `status: "draft"`.
 6. **Update a post** (`updatePost`) — Update the post's title and caption (demonstrating read-merge-write preserving existing targets and stripping read-only fields).
-7. **Submit a post for review** (`submitPostForReview`) — Move the post into `in_review`.
+7. **Submit a post for review** (`submitPostForReview`) — Move the post into `inReview`.
 8. **Create a review batch** (`createReviewBatch`) — Create a client review batch titled `"Northstar Autumn Menu Launch"` containing the post ID.
 9. **Revoke a review batch** (`revokeReviewBatch`) — Revoke the synthetic review batch permanently.
 10. **Schedule a post** (`schedulePost`) — Schedule a non-YouTube post for a future UTC timestamp (`2027-01-15T15:00:00Z`, `America/New_York`).
