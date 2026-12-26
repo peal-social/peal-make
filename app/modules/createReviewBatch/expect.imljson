@@ -39,7 +39,7 @@
     "validate": {
       "min": 1,
       "max": 128,
-      "pattern": "^[A-Za-z0-9_-]+$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
     },
     "help": "Optional custom review batch ID using ASCII letters, digits, underscores, and hyphens. Leave empty to generate one automatically."
   },

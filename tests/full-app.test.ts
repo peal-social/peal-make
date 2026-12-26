@@ -655,6 +655,36 @@ describe("End-to-end multi-step mock scenario simulations", () => {
       },
     };
     expect(validateSchema("CancelPostRequest", cancelBody)).toStrictEqual([]);
+
+    // Step 6: Media-only post (omitted text + non-empty mediaIds) validates against OpenAPI
+    const mediaOnlyCreate = buildCreatePostBody(
+      workspaceId,
+      {
+        parts: [{ mediaIds: ["med_northstar_story_01"] }],
+        targets: [{ socialAccountId, platform: "instagram" }],
+      },
+      "northstar_story_01",
+    ) as { readonly input: { readonly parts: readonly { readonly text: string; readonly mediaIds: readonly string[] }[] } };
+    expect(mediaOnlyCreate.input.parts).toStrictEqual([
+      { text: "", mediaIds: ["med_northstar_story_01"] },
+    ]);
+    expect(validateSchema("CreatePostRequest", mediaOnlyCreate)).toStrictEqual([]);
+
+    const mediaOnlyUpdate = mergePostForUpdate(existingPostFromWorkspace, workspaceId, {
+      postId: createBody.input.postId,
+      parts: [{ mediaIds: ["med_northstar_story_02"] }],
+    }) as { readonly input: { readonly parts: readonly { readonly text: string; readonly mediaIds: readonly string[] }[] } };
+    expect(mediaOnlyUpdate.input.parts).toStrictEqual([
+      { text: "", mediaIds: ["med_northstar_story_02"] },
+    ]);
+    expect(validateSchema("UpdatePostRequest", mediaOnlyUpdate)).toStrictEqual([]);
+
+    const mediaOnlyValidate = buildValidatePostBody({
+      parts: [{ media: [{ byteSize: 420_000, contentType: "image/jpeg" }] }],
+      targets: [{ platform: "instagram" }],
+    }) as { readonly parts: readonly { readonly text: string }[] };
+    expect(mediaOnlyValidate.parts[0]?.text).toBe("");
+    expect(validateSchema("ValidatePostRequest", mediaOnlyValidate)).toStrictEqual([]);
   });
 
   it("2. Webhook delivery: prepareWebhookEvent across all 5 dedicated webhooks", () => {
@@ -878,7 +908,7 @@ describe("End-to-end multi-step mock scenario simulations", () => {
       }),
     ).toStrictEqual([]);
 
-    // Upsert profile with null metadata (Make erase pill) -> clears metadata to {}
+    // Upsert profile with null or [] metadata (Make Manifest 2.0 erase pill on arrays) -> clears metadata to {}
     const clearedMeta = buildProfileMetadata(null);
     expect(clearedMeta).toStrictEqual({});
     expect(
@@ -888,6 +918,18 @@ describe("End-to-end multi-step mock scenario simulations", () => {
         metadata: clearedMeta,
       }),
     ).toStrictEqual([]);
+
+    const clearedEmptyArrayMeta = buildProfileMetadata([]);
+    expect(clearedEmptyArrayMeta).toStrictEqual({});
+    expect(
+      validateSchema("UpsertProfileBody", {
+        displayName: "Northstar Flagship",
+        timeZone: "America/New_York",
+        metadata: clearedEmptyArrayMeta,
+      }),
+    ).toStrictEqual([]);
+
+    expect(buildProfileMetadata(undefined)).toBeUndefined();
 
     // mapEntriesToList: null-safe for null/undefined/empty Workspace* responses
     expect(mapEntriesToList(null, "id", null, "createdAt", "desc")).toStrictEqual([]);

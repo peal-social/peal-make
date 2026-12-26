@@ -21,10 +21,10 @@ it("converts Make key-value array into a plain string metadata object preserving
   });
 });
 
-it("returns {} for null (Make erase pill) and undefined for undefined or empty arrays", function () {
+it("returns {} for null and [] (Make erase pill on array parameters) and undefined for undefined or blank-only arrays", function () {
   assert.deepStrictEqual(buildProfileMetadata(null), {});
+  assert.deepStrictEqual(buildProfileMetadata([]), {});
   assert.strictEqual(buildProfileMetadata(undefined), undefined);
-  assert.strictEqual(buildProfileMetadata([]), undefined);
   assert.strictEqual(buildProfileMetadata([{ key: "   ", value: "x" }, null]), undefined);
 });
 

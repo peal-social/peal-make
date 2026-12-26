@@ -768,6 +768,56 @@ describe("Posts module group (PR #6)", () => {
       parameters: { postId: "post_northstar_1", commandId: "cmd_cancel_1" },
     });
     expect(validateSchema("CancelPostRequest", cancelReq)).toStrictEqual([]);
+
+    // 7. Media-only posts (omitted parts[].text + non-empty mediaIds) across createPost, updatePost, validatePost
+    for (const modName of ["createPost", "updatePost", "validatePost"] as const) {
+      const modExpect = readModuleJson<readonly ModuleParameter[]>(modName, "expect.imljson");
+      const partsParam = modExpect.find((p) => p.name === "parts");
+      const partSpec = (partsParam?.spec as ModuleParameter | undefined)?.spec as
+        | readonly ModuleParameter[]
+        | undefined;
+      const textParam = partSpec?.find((f) => f.name === "text");
+      expect(textParam?.required, `${modName} parts[].text must be optional for media-only posts`).toBe(false);
+    }
+
+    const mediaOnlyCreate = evalIml(createApi.body, {
+      connection: { workspaceId: "ws_northstar" },
+      uuid: "22222222-3333-4444-8555-666666666666",
+      parameters: {
+        parts: [{ mediaIds: ["med_northstar_story_01"] }],
+        targets: [{ socialAccountId: "sa_northstar_ig", platform: "instagram" }],
+      },
+    }) as { readonly input: { readonly parts: readonly { readonly text: string; readonly mediaIds: readonly string[] }[] } };
+    expect(mediaOnlyCreate.input.parts).toStrictEqual([
+      { text: "", mediaIds: ["med_northstar_story_01"] },
+    ]);
+    expect(validateSchema("CreatePostRequest", mediaOnlyCreate)).toStrictEqual([]);
+
+    const mediaOnlyUpdate = evalIml(step2.body, {
+      connection: { workspaceId: "ws_northstar" },
+      temp: step1Temp,
+      parameters: {
+        postId: "post_northstar_1",
+        parts: [{ mediaIds: ["med_northstar_story_02"] }],
+      },
+    }) as { readonly input: { readonly parts: readonly { readonly text: string; readonly mediaIds: readonly string[] }[] } };
+    expect(mediaOnlyUpdate.input.parts).toStrictEqual([
+      { text: "", mediaIds: ["med_northstar_story_02"] },
+    ]);
+    expect(validateSchema("UpdatePostRequest", mediaOnlyUpdate)).toStrictEqual([]);
+
+    const mediaOnlyValidate = evalIml(validateApi.body, {
+      parameters: {
+        parts: [
+          {
+            media: [{ byteSize: 320_000, contentType: "image/jpeg", width: 1080, height: 1920 }],
+          },
+        ],
+        targets: [{ platform: "instagram" }],
+      },
+    }) as { readonly parts: readonly { readonly text: string }[] };
+    expect(mediaOnlyValidate.parts[0]?.text).toBe("");
+    expect(validateSchema("ValidatePostRequest", mediaOnlyValidate)).toStrictEqual([]);
   });
 
   it("verifies interface date types and samples parity against OpenAPI response schemas for all 9 modules", () => {

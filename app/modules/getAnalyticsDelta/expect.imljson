@@ -38,7 +38,7 @@
     "name": "adAccountId",
     "type": "text",
     "label": "Ad account ID",
-    "help": "Filter paid ad delta rows to a specific ad account ID. Paid ad rows require the `ads:read` scope on your connection.",
+    "help": "Filter paid ad delta rows to a specific ad account ID. Paid ad rows require adding `ads:read` under `Additional scopes` in OAuth 2.0 connection settings (or using an API key with `ads:read`).",
     "required": false
   }
 ]

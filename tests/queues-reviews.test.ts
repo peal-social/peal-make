@@ -574,6 +574,7 @@ describe("Queues & Reviews modules (PR #9)", () => {
     expect(expiresAtParam?.required).toBe(true);
     expect(reviewBatchIdParam?.required).toBe(false);
     expect(reviewBatchIdParam?.advanced).toBe(true);
+    expect(reviewBatchIdParam?.validate?.pattern).toBe("^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$");
 
     // Auto-generated reviewBatchId when omitted
     const generatedPayload = evalImlNode(api.body, {
@@ -589,7 +590,9 @@ describe("Queues & Reviews modules (PR #9)", () => {
     expect(generatedPayload.input.reviewBatchId).toBe(
       "rb_550e8400-e29b-41d4-a716-446655440000",
     );
-    expect(String(generatedPayload.input.reviewBatchId)).toMatch(/^[A-Za-z0-9_-]{1,128}$/u);
+    expect(String(generatedPayload.input.reviewBatchId)).toMatch(
+      /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/u,
+    );
     expect(generatedPayload.input.expiresAt).toBe("2026-12-22T23:59:59.000+00:00");
     expect(validateSchema("CreateReviewBatchRequest", generatedPayload)).toStrictEqual([]);
 

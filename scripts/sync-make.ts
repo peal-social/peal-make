@@ -9,14 +9,193 @@
  *   submits App Review.
  * - Uploads in strict dependency order:
  *   app -> icon -> base -> functions -> connections -> webhooks -> rpcs -> modules -> groups
- * - Reads back every uploaded section verbatim via `getSection`/`getCode`/`getTest`.
+ * - Persists all metadata bindings (`connection`, `altConnection`, `webhook`, `crud`)
+ *   and reads back every uploaded section & metadata binding via `get`/`getSection`/`getCode`/`getTest`.
  * - Never prints credentials, common data, or raw error bodies.
  */
-import { Make, type SDKAppSectionType, type SDKConnectionSectionType, type SDKModuleSectionType, type SDKRPCSectionType, type SDKWebhookSectionType } from "@makehq/sdk";
+import {
+  Make,
+  type CreateSDKAppBody,
+  type CreateSDKConnectionBody,
+  type CreateSDKFunctionBody,
+  type CreateSDKModuleBody,
+  type CreateSDKRPCBody,
+  type CreateSDKWebhookBody,
+  type SDKApp,
+  type SDKAppSectionType,
+  type SDKConnection,
+  type SDKConnectionSectionType,
+  type SDKFunction,
+  type SDKModule,
+  type SDKModuleSectionType,
+  type SDKRPC,
+  type SDKRPCSectionType,
+  type SDKWebhook,
+  type SDKWebhookSectionType,
+  type UpdateSDKAppBody,
+  type UpdateSDKModuleBody,
+  type UpdateSDKRPCBody,
+} from "@makehq/sdk";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
+import { stripJsonComments } from "./validate.ts";
+
 const ALLOWED_ZONE_REGEX = /^[a-z0-9-]+\.make\.com$/u;
+
+const CONNECTION_SECTIONS: readonly SDKConnectionSectionType[] = [
+  "api",
+  "parameters",
+  "scope",
+  "scopes",
+];
+const WEBHOOK_SECTIONS: readonly SDKWebhookSectionType[] = ["api", "parameters"];
+const RPC_SECTIONS: readonly SDKRPCSectionType[] = ["api", "parameters"];
+const MODULE_SECTIONS: readonly SDKModuleSectionType[] = [
+  "api",
+  "parameters",
+  "expect",
+  "interface",
+  "samples",
+  "epoch",
+  "scope",
+];
+
+/**
+ * `@makehq/sdk@1.8.1` forwards module create/update request bodies verbatim in
+ * `dist/index.js`, while its TypeScript declarations omit `connection` (on create),
+ * `altConnection`, `webhook`, and `crud`. Extending the SDK payload types here keeps
+ * full structural compatibility with `Make` (contravariant parameters) without casts.
+ */
+export interface ExtendedCreateSDKModuleBody extends CreateSDKModuleBody {
+  readonly connection?: string;
+  readonly altConnection?: string;
+  readonly webhook?: string;
+  readonly crud?: string;
+}
+
+export interface ExtendedUpdateSDKModuleBody extends UpdateSDKModuleBody {
+  readonly altConnection?: string;
+  readonly webhook?: string;
+  readonly crud?: string;
+}
+
+export interface SyncMakeClient {
+  readonly sdk: {
+    readonly apps: {
+      list(): Promise<readonly Pick<SDKApp, "name" | "version">[]>;
+      get(name: string, version: number): Promise<Pick<SDKApp, "name" | "version" | "public">>;
+      create(body: CreateSDKAppBody): Promise<unknown>;
+      update(name: string, version: number, body: UpdateSDKAppBody): Promise<unknown>;
+      setIcon(name: string, version: number, iconData: Uint8Array | ArrayBuffer): Promise<boolean>;
+      setSection(
+        name: string,
+        version: number,
+        section: SDKAppSectionType,
+        body: string,
+      ): Promise<void>;
+      getSection(
+        name: string,
+        version: number,
+        section: SDKAppSectionType,
+      ): Promise<unknown>;
+    };
+    readonly functions: {
+      list(appName: string, appVersion: number): Promise<readonly Pick<SDKFunction, "name">[]>;
+      create(
+        appName: string,
+        appVersion: number,
+        body: CreateSDKFunctionBody,
+      ): Promise<Pick<SDKFunction, "name">>;
+      setCode(
+        appName: string,
+        appVersion: number,
+        functionName: string,
+        code: string,
+      ): Promise<void>;
+      getCode(appName: string, appVersion: number, functionName: string): Promise<string>;
+      setTest(
+        appName: string,
+        appVersion: number,
+        functionName: string,
+        test: string,
+      ): Promise<boolean>;
+      getTest(appName: string, appVersion: number, functionName: string): Promise<string>;
+    };
+    readonly connections: {
+      list(appName: string): Promise<readonly SDKConnection[]>;
+      create(appName: string, body: CreateSDKConnectionBody): Promise<SDKConnection>;
+      setSection(
+        connectionName: string,
+        section: SDKConnectionSectionType,
+        body: string,
+      ): Promise<void>;
+      getSection(connectionName: string, section: SDKConnectionSectionType): Promise<unknown>;
+    };
+    readonly webhooks: {
+      list(appName: string): Promise<readonly SDKWebhook[]>;
+      create(appName: string, body: CreateSDKWebhookBody): Promise<unknown>;
+      setSection(
+        webhookName: string,
+        section: SDKWebhookSectionType,
+        body: string,
+      ): Promise<void>;
+      getSection(webhookName: string, section: SDKWebhookSectionType): Promise<unknown>;
+    };
+    readonly rpcs: {
+      list(appName: string, appVersion: number): Promise<readonly SDKRPC[]>;
+      get(appName: string, appVersion: number, rpcName: string): Promise<SDKRPC>;
+      create(appName: string, appVersion: number, body: CreateSDKRPCBody): Promise<unknown>;
+      update(
+        appName: string,
+        appVersion: number,
+        rpcName: string,
+        body: UpdateSDKRPCBody,
+      ): Promise<SDKRPC>;
+      setSection(
+        appName: string,
+        appVersion: number,
+        rpcName: string,
+        section: SDKRPCSectionType,
+        body: string,
+      ): Promise<void>;
+      getSection(
+        appName: string,
+        appVersion: number,
+        rpcName: string,
+        section: SDKRPCSectionType,
+      ): Promise<unknown>;
+    };
+    readonly modules: {
+      list(appName: string, appVersion: number): Promise<readonly SDKModule[]>;
+      get(appName: string, appVersion: number, moduleName: string): Promise<SDKModule>;
+      create(
+        appName: string,
+        appVersion: number,
+        body: ExtendedCreateSDKModuleBody,
+      ): Promise<SDKModule>;
+      update(
+        appName: string,
+        appVersion: number,
+        moduleName: string,
+        body: ExtendedUpdateSDKModuleBody,
+      ): Promise<SDKModule>;
+      setSection(
+        appName: string,
+        appVersion: number,
+        moduleName: string,
+        section: SDKModuleSectionType,
+        body: string,
+      ): Promise<void>;
+      getSection(
+        appName: string,
+        appVersion: number,
+        moduleName: string,
+        section: SDKModuleSectionType,
+      ): Promise<unknown>;
+    };
+  };
+}
 
 export interface SyncPlan {
   readonly app: {
@@ -36,6 +215,45 @@ export interface SyncPlan {
   readonly webhooks: readonly string[];
   readonly rpcs: readonly string[];
   readonly modules: readonly string[];
+}
+
+export interface SyncOptions {
+  readonly audience?: string;
+  readonly zone?: string;
+  readonly log?: (message: string) => void;
+}
+
+export interface SyncResult {
+  readonly plan: SyncPlan;
+  readonly connectionMap: ReadonlyMap<string, string>;
+  readonly webhookMap: ReadonlyMap<string, string>;
+  readonly sectionsVerified: number;
+}
+
+interface ConnectionMetadata {
+  readonly label: string;
+  readonly type: string;
+}
+
+interface WebhookMetadata {
+  readonly label: string;
+  readonly type: string;
+}
+
+interface RpcMetadata {
+  readonly label: string;
+  readonly connection?: string | null;
+  readonly altConnection?: string | null;
+}
+
+interface ModuleMetadata {
+  readonly label: string;
+  readonly description: string;
+  readonly typeId: number;
+  readonly connection?: string | null;
+  readonly altConnection?: string | null;
+  readonly webhook?: string | null;
+  readonly crud?: string | null;
 }
 
 function listDirs(dir: string): string[] {
@@ -65,35 +283,61 @@ function readSectionIfExists(filePath: string): string | null {
   return existsSync(filePath) ? readFileSync(filePath, "utf8") : null;
 }
 
-async function setAndVerifyAppSection(
-  make: Make,
-  appName: string,
-  appVersion: number,
-  section: SDKAppSectionType,
-  source: string,
-): Promise<void> {
-  await make.sdk.apps.setSection(appName, appVersion, section, source);
-  const readback = await make.sdk.apps.getSection(appName, appVersion, section);
-  const readbackStr = typeof readback === "string" ? readback : JSON.stringify(readback);
-  if (readbackStr.trim().length === 0) {
-    throw new Error(`Empty readback for app section ${section}`);
+function normalizeSectionContent(value: unknown): string {
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed.length === 0) return "";
+    try {
+      return JSON.stringify(JSON.parse(stripJsonComments(trimmed)));
+    } catch {
+      return trimmed.replace(/\s+/gu, " ");
+    }
+  }
+  if (value === null || value === undefined) return "";
+  return JSON.stringify(value);
+}
+
+function assertSectionReadback(label: string, expectedSource: string, readback: unknown): void {
+  const readbackNorm = normalizeSectionContent(readback);
+  if (readbackNorm.length === 0) {
+    throw new Error(`Empty readback for ${label}`);
+  }
+  const expectedNorm = normalizeSectionContent(expectedSource);
+  if (readbackNorm !== expectedNorm) {
+    throw new Error(
+      `Readback mismatch for ${label}: persisted content did not match uploaded source.`,
+    );
   }
 }
 
-async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): Promise<void> {
-  const apiKey = process.env.MAKE_API_KEY?.trim() ?? "";
-  const zone = process.env.MAKE_ZONE?.trim() ?? "";
-
-  if (!apiKey || !zone) {
-    throw new Error("Live sync requires MAKE_API_KEY and MAKE_ZONE in the environment.");
+function resolveMappedName(
+  kind: "connection" | "altConnection" | "webhook",
+  ownerLabel: string,
+  localName: string | null | undefined,
+  nameMap: ReadonlyMap<string, string>,
+): string | undefined {
+  if (!localName) return undefined;
+  const remoteName = nameMap.get(localName);
+  if (!remoteName) {
+    throw new Error(
+      `Unresolved ${kind} "${localName}" referenced by ${ownerLabel}: not found in synced ${kind === "webhook" ? "webhooks" : "connections"} map.`,
+    );
   }
-  if (!ALLOWED_ZONE_REGEX.test(zone)) {
-    throw new Error(`Invalid MAKE_ZONE "${zone}". Must be a bare *.make.com hostname (e.g. eu1.make.com).`);
-  }
+  return remoteName;
+}
 
-  const make = new Make(apiKey, zone);
+export async function syncAppWithClient(
+  repoRoot: string,
+  make: SyncMakeClient,
+  options: SyncOptions = {},
+): Promise<SyncResult> {
+  const audience = options.audience ?? "global";
+  const zoneLabel = options.zone ?? "make";
+  const log = options.log ?? ((msg: string) => console.log(msg));
+  const plan = buildSyncPlan(repoRoot);
   const appDir = path.join(repoRoot, "app");
   const { name: appName, version: appVersion } = plan.app;
+  let sectionsVerified = 0;
 
   // 1. Ensure private app exists
   const existingApps = await make.sdk.apps.list();
@@ -121,24 +365,29 @@ async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): 
   if (verifiedApp.public !== false) {
     throw new Error(`Safety gate: refusing to write to public app "${appName}" v${appVersion}.`);
   }
-  console.log(`Verified private app ${appName} v${appVersion} on ${zone}`);
+  log(`Verified private app ${appName} v${appVersion} on ${zoneLabel}`);
 
   // 2. Icon
   if (plan.hasIcon) {
     const iconBytes = readFileSync(path.join(repoRoot, "assets", "icon.png"));
     await make.sdk.apps.setIcon(appName, appVersion, iconBytes);
-    console.log(`Uploaded icon (${iconBytes.length} bytes)`);
+    log(`Uploaded icon (${iconBytes.length} bytes)`);
   }
 
   // 3. Base
   if (plan.hasBase) {
     const baseSrc = readFileSync(path.join(appDir, "base.imljson"), "utf8");
-    await setAndVerifyAppSection(make, appName, appVersion, "base", baseSrc);
-    console.log("Synced & verified base.imljson");
+    await make.sdk.apps.setSection(appName, appVersion, "base", baseSrc);
+    const baseRb = await make.sdk.apps.getSection(appName, appVersion, "base");
+    assertSectionReadback("app section base", baseSrc, baseRb);
+    sectionsVerified += 1;
+    log("Synced & verified base.imljson");
   }
 
   // 4. Functions
-  const existingFns = new Set((await make.sdk.functions.list(appName, appVersion)).map((f) => f.name));
+  const existingFns = new Set(
+    (await make.sdk.functions.list(appName, appVersion)).map((f) => f.name),
+  );
   for (const fnName of plan.functions) {
     if (!existingFns.has(fnName)) {
       await make.sdk.functions.create(appName, appVersion, { name: fnName });
@@ -146,13 +395,21 @@ async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): 
     const code = readFileSync(path.join(appDir, "functions", fnName, "code.js"), "utf8");
     await make.sdk.functions.setCode(appName, appVersion, fnName, code);
     const codeRb = await make.sdk.functions.getCode(appName, appVersion, fnName);
-    if (codeRb !== code) throw new Error(`Readback mismatch for function ${fnName}/code.js`);
+    if (codeRb !== code) {
+      throw new Error(`Readback mismatch for function ${fnName}/code.js`);
+    }
+    sectionsVerified += 1;
 
     const test = readSectionIfExists(path.join(appDir, "functions", fnName, "test.js"));
     if (test !== null) {
       await make.sdk.functions.setTest(appName, appVersion, fnName, test);
+      const testRb = await make.sdk.functions.getTest(appName, appVersion, fnName);
+      if (testRb !== test) {
+        throw new Error(`Readback mismatch for function ${fnName}/test.js`);
+      }
+      sectionsVerified += 1;
     }
-    console.log(`Synced function ${fnName}`);
+    log(`Synced function ${fnName}`);
   }
 
   // 5. Connections (remote names are Make-assigned; map local folder -> remote name by label)
@@ -161,20 +418,23 @@ async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): 
   for (const localConn of plan.connections) {
     const meta = JSON.parse(
       readFileSync(path.join(appDir, "connections", localConn, "metadata.json"), "utf8"),
-    ) as { readonly label: string; readonly type: string };
+    ) as ConnectionMetadata;
     const found = existingConns.find((c) => c.label === meta.label);
     const remoteName = found
       ? found.name
       : (await make.sdk.connections.create(appName, { label: meta.label, type: meta.type })).name;
     connNameMap.set(localConn, remoteName);
 
-    for (const sec of ["api", "parameters", "scope", "scopes"] as readonly SDKConnectionSectionType[]) {
+    for (const sec of CONNECTION_SECTIONS) {
       const src = readSectionIfExists(path.join(appDir, "connections", localConn, `${sec}.imljson`));
       if (src !== null) {
         await make.sdk.connections.setSection(remoteName, sec, src);
+        const rb = await make.sdk.connections.getSection(remoteName, sec);
+        assertSectionReadback(`connection ${localConn} (${remoteName})/${sec}`, src, rb);
+        sectionsVerified += 1;
       }
     }
-    console.log(`Synced connection ${localConn} -> ${remoteName}`);
+    log(`Synced connection ${localConn} -> ${remoteName}`);
   }
 
   // 6. Webhooks
@@ -183,7 +443,7 @@ async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): 
   for (const localHook of plan.webhooks) {
     const meta = JSON.parse(
       readFileSync(path.join(appDir, "webhooks", localHook, "metadata.json"), "utf8"),
-    ) as { readonly label: string; readonly type: string };
+    ) as WebhookMetadata;
     const found = existingHooks.find((w) => w.label === meta.label);
     let remoteName = found?.name;
     if (!remoteName) {
@@ -197,82 +457,193 @@ async function runLiveSync(repoRoot: string, plan: SyncPlan, audience: string): 
     }
     hookNameMap.set(localHook, remoteName);
 
-    for (const sec of ["api", "parameters"] as readonly SDKWebhookSectionType[]) {
+    for (const sec of WEBHOOK_SECTIONS) {
       const src = readSectionIfExists(path.join(appDir, "webhooks", localHook, `${sec}.imljson`));
       if (src !== null) {
         await make.sdk.webhooks.setSection(remoteName, sec, src);
+        const rb = await make.sdk.webhooks.getSection(remoteName, sec);
+        assertSectionReadback(`webhook ${localHook} (${remoteName})/${sec}`, src, rb);
+        sectionsVerified += 1;
       }
     }
-    console.log(`Synced webhook ${localHook} -> ${remoteName}`);
+    log(`Synced webhook ${localHook} -> ${remoteName}`);
   }
 
   // 7. RPCs
-  const existingRpcs = new Set((await make.sdk.rpcs.list(appName, appVersion)).map((r) => r.name));
+  const existingRpcs = new Set(
+    (await make.sdk.rpcs.list(appName, appVersion)).map((r) => r.name),
+  );
   for (const rpcName of plan.rpcs) {
     const meta = JSON.parse(
       readFileSync(path.join(appDir, "rpcs", rpcName, "metadata.json"), "utf8"),
-    ) as { readonly label: string; readonly connection?: string | null; readonly altConnection?: string | null };
-    const remoteConn = meta.connection ? connNameMap.get(meta.connection) : undefined;
+    ) as RpcMetadata;
+    const remoteConn = resolveMappedName("connection", `RPC ${rpcName}`, meta.connection, connNameMap);
+    const remoteAltConn = resolveMappedName(
+      "altConnection",
+      `RPC ${rpcName}`,
+      meta.altConnection,
+      connNameMap,
+    );
+
     if (!existingRpcs.has(rpcName)) {
       await make.sdk.rpcs.create(appName, appVersion, {
         name: rpcName,
         label: meta.label,
-        ...(remoteConn ? { connection: remoteConn } : {}),
       });
     }
-    for (const sec of ["api", "parameters"] as readonly SDKRPCSectionType[]) {
+
+    const rpcUpdateBody: UpdateSDKRPCBody = {
+      label: meta.label,
+      ...(remoteConn ? { connection: remoteConn } : {}),
+      ...(remoteAltConn ? { altConnection: remoteAltConn } : {}),
+    };
+    await make.sdk.rpcs.update(appName, appVersion, rpcName, rpcUpdateBody);
+
+    for (const sec of RPC_SECTIONS) {
       const src = readSectionIfExists(path.join(appDir, "rpcs", rpcName, `${sec}.imljson`));
       if (src !== null) {
         await make.sdk.rpcs.setSection(appName, appVersion, rpcName, sec, src);
+        const rb = await make.sdk.rpcs.getSection(appName, appVersion, rpcName, sec);
+        assertSectionReadback(`RPC ${rpcName}/${sec}`, src, rb);
+        sectionsVerified += 1;
       }
     }
-    console.log(`Synced RPC ${rpcName}`);
+
+    const rpcReadback = await make.sdk.rpcs.get(appName, appVersion, rpcName);
+    if (remoteConn && rpcReadback.connection !== remoteConn) {
+      throw new Error(
+        `Readback mismatch for RPC "${rpcName}": expected connection "${remoteConn}", got "${String(rpcReadback.connection)}".`,
+      );
+    }
+    if (remoteAltConn && rpcReadback.altConnection !== remoteAltConn) {
+      throw new Error(
+        `Readback mismatch for RPC "${rpcName}": Make API did not persist altConnection "${remoteAltConn}" (got "${String(rpcReadback.altConnection)}"). Configure alternative connection in Make Custom Apps UI if the API rejects altConnection.`,
+      );
+    }
+    log(`Synced & verified RPC ${rpcName}`);
   }
 
   // 8. Modules
-  const existingMods = new Set((await make.sdk.modules.list(appName, appVersion)).map((m) => m.name));
+  const existingMods = new Set(
+    (await make.sdk.modules.list(appName, appVersion)).map((m) => m.name),
+  );
   for (const modName of plan.modules) {
     const meta = JSON.parse(
       readFileSync(path.join(appDir, "modules", modName, "metadata.json"), "utf8"),
-    ) as {
-      readonly label: string;
-      readonly description: string;
-      readonly typeId: number;
-      readonly connection?: string | null;
-      readonly webhook?: string | null;
+    ) as ModuleMetadata;
+    const remoteConn = resolveMappedName(
+      "connection",
+      `module ${modName}`,
+      meta.connection,
+      connNameMap,
+    );
+    const remoteAltConn = resolveMappedName(
+      "altConnection",
+      `module ${modName}`,
+      meta.altConnection,
+      connNameMap,
+    );
+    const remoteWebhook = resolveMappedName(
+      "webhook",
+      `module ${modName}`,
+      meta.webhook,
+      hookNameMap,
+    );
+    const crud = meta.crud ?? undefined;
+
+    const bindingFields = {
+      ...(remoteConn ? { connection: remoteConn } : {}),
+      ...(remoteAltConn ? { altConnection: remoteAltConn } : {}),
+      ...(remoteWebhook ? { webhook: remoteWebhook } : {}),
+      ...(crud ? { crud } : {}),
     };
+
     if (!existingMods.has(modName)) {
-      await make.sdk.modules.create(appName, appVersion, {
+      const createBody: ExtendedCreateSDKModuleBody = {
         name: modName,
         label: meta.label,
         description: meta.description,
         typeId: meta.typeId,
         moduleInitMode: "blank",
-      });
+        ...bindingFields,
+      };
+      await make.sdk.modules.create(appName, appVersion, createBody);
     }
-    const remoteConn = meta.connection ? connNameMap.get(meta.connection) : undefined;
-    if (remoteConn) {
-      await make.sdk.modules.update(appName, appVersion, modName, {
-        label: meta.label,
-        description: meta.description,
-        connection: remoteConn,
-      });
-    }
-    for (const sec of ["api", "parameters", "expect", "interface", "samples", "epoch", "scope"] as readonly SDKModuleSectionType[]) {
+
+    const updateBody: ExtendedUpdateSDKModuleBody = {
+      label: meta.label,
+      description: meta.description,
+      ...bindingFields,
+    };
+    await make.sdk.modules.update(appName, appVersion, modName, updateBody);
+
+    for (const sec of MODULE_SECTIONS) {
       const src = readSectionIfExists(path.join(appDir, "modules", modName, `${sec}.imljson`));
       if (src !== null) {
         await make.sdk.modules.setSection(appName, appVersion, modName, sec, src);
+        const rb = await make.sdk.modules.getSection(appName, appVersion, modName, sec);
+        assertSectionReadback(`module ${modName}/${sec}`, src, rb);
+        sectionsVerified += 1;
       }
     }
-    console.log(`Synced module ${modName}`);
+
+    const modReadback = await make.sdk.modules.get(appName, appVersion, modName);
+    if (remoteWebhook && modReadback.webhook !== remoteWebhook) {
+      throw new Error(
+        `Readback mismatch for module "${modName}": expected webhook "${remoteWebhook}", got "${String(modReadback.webhook)}".`,
+      );
+    }
+    if (remoteConn && modReadback.connection !== remoteConn) {
+      throw new Error(
+        `Readback mismatch for module "${modName}": expected connection "${remoteConn}", got "${String(modReadback.connection)}".`,
+      );
+    }
+    if (remoteAltConn && modReadback.altConnection !== remoteAltConn) {
+      throw new Error(
+        `Readback mismatch for module "${modName}": Make API did not persist altConnection "${remoteAltConn}" (got "${String(modReadback.altConnection)}"). Configure alternative connection in Make Custom Apps UI if the API rejects altConnection.`,
+      );
+    }
+    if (crud && modReadback.crud !== crud) {
+      throw new Error(
+        `Readback mismatch for module "${modName}": expected crud "${crud}", got "${String(modReadback.crud)}".`,
+      );
+    }
+    log(`Synced & verified module ${modName}`);
   }
 
   // 9. Groups
   if (plan.hasGroups) {
     const groupsSrc = readFileSync(path.join(appDir, "groups.json"), "utf8");
-    await setAndVerifyAppSection(make, appName, appVersion, "groups", groupsSrc);
-    console.log("Synced & verified groups.json");
+    await make.sdk.apps.setSection(appName, appVersion, "groups", groupsSrc);
+    const groupsRb = await make.sdk.apps.getSection(appName, appVersion, "groups");
+    assertSectionReadback("app section groups", groupsSrc, groupsRb);
+    sectionsVerified += 1;
+    log("Synced & verified groups.json");
   }
+
+  return {
+    plan,
+    connectionMap: connNameMap,
+    webhookMap: hookNameMap,
+    sectionsVerified,
+  };
+}
+
+async function runLiveSync(repoRoot: string, audience: string): Promise<void> {
+  const apiKey = process.env.MAKE_API_KEY?.trim() ?? "";
+  const zone = process.env.MAKE_ZONE?.trim() ?? "";
+
+  if (!apiKey || !zone) {
+    throw new Error("Live sync requires MAKE_API_KEY and MAKE_ZONE in the environment.");
+  }
+  if (!ALLOWED_ZONE_REGEX.test(zone)) {
+    throw new Error(
+      `Invalid MAKE_ZONE "${zone}". Must be a bare *.make.com hostname (e.g. eu1.make.com).`,
+    );
+  }
+
+  const make = new Make(apiKey, zone);
+  await syncAppWithClient(repoRoot, make, { audience, zone });
 }
 
 if (import.meta.main) {
@@ -288,5 +659,5 @@ if (import.meta.main) {
     process.exit(0);
   }
 
-  await runLiveSync(repoRoot, plan, audience);
+  await runLiveSync(repoRoot, audience);
 }

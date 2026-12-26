@@ -16,8 +16,8 @@
           "type": "text",
           "label": "Text",
           "multiline": true,
-          "required": true,
-          "help": "Body text of this post part."
+          "required": false,
+          "help": "Body text of this post part. Leave empty for media-only posts (such as captionless images, videos, or Stories)."
         },
         {
           "name": "media",

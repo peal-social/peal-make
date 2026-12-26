@@ -11,8 +11,6 @@ const REPO_ROOT = path.resolve(import.meta.dir, "..");
 const APP_DIR = path.join(REPO_ROOT, "app");
 const OPENAPI_PATH = path.join(REPO_ROOT, "contracts", "openapi.json");
 
-const NINETY_MIB = 94_371_840;
-
 const EXPECTED_MEDIA_MODULES = [
   "deleteMediaAsset",
   "uploadMediaFile",
@@ -334,39 +332,19 @@ describe("Media modules (PR #7)", () => {
     expect(byName.get("profileId")?.options).toBe("rpc://rpcListProfiles");
     expect(byName.get("profileId")?.required).toBe(false);
 
-    // 4-step Communication array
-    expect(steps).toHaveLength(4);
-    const [step0, step1, step2, step3] = steps;
-    if (!step0 || !step1 || !step2 || !step3) {
-      throw new Error("Expected 4 communication steps in uploadMediaFile");
+    // 3-step HTTP Communication chain (no request-less static step where Make drops response.valid)
+    expect(steps).toHaveLength(3);
+    const [step0, step1, step2] = steps;
+    if (!step0 || !step1 || !step2) {
+      throw new Error("Expected 3 communication steps in uploadMediaFile");
     }
 
-    // Step 0: Request-less 90 MiB guard
-    expect(step0.url).toBeUndefined();
-    expect(step0.method).toBeUndefined();
-    expect(step0.response?.valid?.type).toBe("DataError");
-    expect(step0.response?.valid?.message).toBe(
-      "File must be between 1 byte and 90 MiB (94,371,840 bytes). For larger videos, use Upload media from a URL.",
-    );
-    const guardCond = step0.response?.valid?.condition ?? "";
-    expect(evalIml(guardCond, { parameters: { fileData: Buffer.alloc(0) } })).toBe(false);
-    expect(evalIml(guardCond, { parameters: { fileData: undefined } })).toBe(false);
-    expect(evalIml(guardCond, { parameters: { fileData: Buffer.alloc(1) } })).toBe(true);
-    expect(
-      evalIml(guardCond, {
-        parameters: { fileData: { length: NINETY_MIB } },
-      }),
-    ).toBe(false);
-    expect(evalIml(guardCond, { parameters: { fileData: Buffer.alloc(1024) } })).toBe(true);
-    expect(evalIml(guardCond, { parameters: { fileData: "x".repeat(NINETY_MIB) } })).toBe(true);
-    expect(evalIml(guardCond, { parameters: { fileData: "x".repeat(NINETY_MIB + 1) } })).toBe(false);
-
-    // Step 1: POST /v1/media/uploads
-    expect(step1.url).toBe("/v1/media/uploads");
-    expect(step1.method).toBe("POST");
+    // Step 0: POST /v1/media/uploads
+    expect(step0.url).toBe("/v1/media/uploads");
+    expect(step0.method).toBe("POST");
 
     const sampleBuf = Buffer.from("synthetic-png-bytes");
-    const initBodyAutoMime = resolveTemplateObject(step1.body, {
+    const initBodyAutoMime = resolveTemplateObject(step0.body, {
       parameters: {
         fileName: "northstar-banner.png",
         fileData: sampleBuf,
@@ -382,7 +360,7 @@ describe("Media modules (PR #7)", () => {
     });
     expect(validateSchema("InitiateMediaUploadRequest", initBodyAutoMime)).toStrictEqual([]);
 
-    const initBodyExplicitMime = resolveTemplateObject(step1.body, {
+    const initBodyExplicitMime = resolveTemplateObject(step0.body, {
       parameters: {
         fileName: "northstar-reel.mov",
         fileData: sampleBuf,
@@ -397,7 +375,7 @@ describe("Media modules (PR #7)", () => {
     });
     expect(validateSchema("InitiateMediaUploadRequest", initBodyExplicitMime)).toStrictEqual([]);
 
-    // Step 1 response.valid + response.temp against OpenAPI InitiateMediaUploadResponse
+    // Step 0 response.valid + response.temp against OpenAPI InitiateMediaUploadResponse
     const singlePutResponse = {
       bucket: "peal-media-synthetic",
       expiresInSeconds: 900,
@@ -428,13 +406,15 @@ describe("Media modules (PR #7)", () => {
     };
     expect(validateSchema("InitiateMediaUploadResponse", multipartResponse)).toStrictEqual([]);
 
-    const step1ValidCond = step1.response?.valid?.condition ?? "";
-    expect(step1.response?.valid?.type).toBe("DataError");
-    expect(Boolean(evalIml(step1ValidCond, { body: { data: singlePutResponse } }))).toBe(true);
-    expect(Boolean(evalIml(step1ValidCond, { body: { data: multipartResponse } }))).toBe(false);
-    expect(Boolean(evalIml(step1ValidCond, { body: {} }))).toBe(false);
+    const step0ValidCond = step0.response?.valid?.condition ?? "";
+    expect(step0.response?.valid?.type).toBe("DataError");
+    expect(step0.response?.valid?.message).toContain("90 MiB");
+    expect(step0.response?.valid?.message).toContain("Upload media from a URL");
+    expect(Boolean(evalIml(step0ValidCond, { body: { data: singlePutResponse } }))).toBe(true);
+    expect(Boolean(evalIml(step0ValidCond, { body: { data: multipartResponse } }))).toBe(false);
+    expect(Boolean(evalIml(step0ValidCond, { body: {} }))).toBe(false);
 
-    const extractedTemp = resolveTemplateObject(step1.response?.temp, {
+    const extractedTemp = resolveTemplateObject(step0.response?.temp, {
       body: { data: singlePutResponse },
     }) as Record<string, unknown>;
     expect(extractedTemp).toStrictEqual({
@@ -443,35 +423,35 @@ describe("Media modules (PR #7)", () => {
       uploadHeaders: singlePutResponse.headers,
     });
 
-    // Step 2: Presigned S3/R2 PUT — CRITICAL KILL-7 whole-expression headers override
-    expect(step2.url).toBe("{{temp.uploadUrl}}");
-    expect(step2.method).toBe("PUT");
-    expect(typeof step2.headers).toBe("string");
-    expect(step2.headers).toBe("{{temp.uploadHeaders}}");
-    expect(step2.type).toBe("binary");
-    expect(step2.body).toBe("{{parameters.fileData}}");
+    // Step 1: Presigned S3/R2 PUT — CRITICAL KILL-7 whole-expression headers override
+    expect(step1.url).toBe("{{temp.uploadUrl}}");
+    expect(step1.method).toBe("PUT");
+    expect(typeof step1.headers).toBe("string");
+    expect(step1.headers).toBe("{{temp.uploadHeaders}}");
+    expect(step1.type).toBe("binary");
+    expect(step1.body).toBe("{{parameters.fileData}}");
 
-    // Verify step 2 evaluates to ONLY presigned headers (zero Authorization header leak)
-    const putHeaders = evalIml(String(step2.headers), { temp: extractedTemp }) as Record<string, string>;
+    // Verify step 1 evaluates to ONLY presigned headers (zero Authorization header leak)
+    const putHeaders = evalIml(String(step1.headers), { temp: extractedTemp }) as Record<string, string>;
     expect(putHeaders).toStrictEqual(singlePutResponse.headers);
     expect("authorization" in putHeaders).toBe(false);
     expect("Authorization" in putHeaders).toBe(false);
 
-    // Step 3: Complete upload — FIX-5 explicit empty object body
-    expect(step3.url).toBe("/v1/media/uploads/{{temp.mediaId}}/complete");
-    expect(step3.method).toBe("POST");
-    expect(step3.body).toStrictEqual({});
-    expect(validateSchema("CompleteMediaUploadRequest", step3.body)).toStrictEqual([]);
-    expect(step3.response?.output).toBe("{{body.data}}");
+    // Step 2: Complete upload — FIX-5 explicit empty object body
+    expect(step2.url).toBe("/v1/media/uploads/{{temp.mediaId}}/complete");
+    expect(step2.method).toBe("POST");
+    expect(step2.body).toStrictEqual({});
+    expect(validateSchema("CompleteMediaUploadRequest", step2.body)).toStrictEqual([]);
+    expect(step2.response?.output).toBe("{{body.data}}");
     expect(
-      evalIml(step3.url ?? "", { temp: extractedTemp }),
+      evalIml(step2.url ?? "", { temp: extractedTemp }),
     ).toBe(`/v1/media/uploads/${singlePutResponse.mediaId}/complete`);
 
     // Interface & sample parity against OpenAPI MediaUploadStatus
     expect(validateSchema("MediaUploadStatus", sample)).toStrictEqual([]);
     expect(iface.map((f) => f.name).sort()).toStrictEqual(Object.keys(sample).sort());
     expect(
-      evalIml(step3.response?.output ?? "", { body: { data: sample } }),
+      evalIml(step2.response?.output ?? "", { body: { data: sample } }),
     ).toStrictEqual(sample);
   });
 

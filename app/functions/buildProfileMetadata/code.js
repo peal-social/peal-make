@@ -28,6 +28,7 @@ function buildProfileMetadata(entries) {
   }
 
   if (Array.isArray(entries)) {
+    if (entries.length === 0) return {};
     for (let i = 0; i < entries.length; i += 1) {
       const item = entries[i];
       if (item === null || typeof item !== "object" || Array.isArray(item)) continue;
