@@ -1,0 +1,33 @@
+{
+  "deltaSeq": 1042,
+  "kind": "organicPost",
+  "syncedAt": "2027-01-12T09:00:00.000Z",
+  "organicAccount": null,
+  "organicPost": {
+    "scope": "organic",
+    "organizationId": "ws_northstar",
+    "profileId": "prof_northstar_01",
+    "connectionId": "conn_northstar_li_01",
+    "platform": "linkedin",
+    "postId": "post_northstar_launch_01",
+    "platformPostId": "urn:li:share:7000000000000000001",
+    "granularity": "day",
+    "snapshotDate": "2027-01-12",
+    "impressions": 4820,
+    "reach": 3910,
+    "views": null,
+    "likes": 184,
+    "comments": 27,
+    "shares": 19,
+    "saves": null,
+    "quotes": null,
+    "clicks": 312,
+    "watchTimeMs": null,
+    "avgWatchTimeMs": null,
+    "completionRate": null,
+    "isFinalized": true,
+    "syncedAt": "2027-01-12T09:00:00.000Z",
+    "deltaSeq": 1042
+  },
+  "paidAd": null
+}

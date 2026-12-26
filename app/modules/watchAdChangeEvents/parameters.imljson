@@ -1,0 +1,8 @@
+[
+  {
+    "type": "banner",
+    "title": "How to connect this webhook",
+    "text": "Copy the webhook URL above into Peal Settings > Webhooks and subscribe to ad change events. Make validates Standard Webhooks headers and the 5-minute replay window on parsed JSON payloads.",
+    "theme": "info"
+  }
+]

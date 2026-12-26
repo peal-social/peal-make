@@ -1,0 +1,7 @@
+{
+  "name": "watchReviewEvents",
+  "label": "Watch review events",
+  "description": "Triggers when a review batch is created or a review decision is recorded.",
+  "typeId": 10,
+  "webhook": "pealReviewEventsWebhook"
+}

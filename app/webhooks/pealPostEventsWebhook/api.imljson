@@ -1,0 +1,11 @@
+{
+  "condition": "{{!!prepareWebhookEvent(headers, body, split('post.scheduled,post.published,post.failed,post.unconfirmed,post.partial,post.finished', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}",
+  "respond": {
+    "status": 200,
+    "type": "json",
+    "body": {
+      "received": true
+    }
+  },
+  "output": "{{prepareWebhookEvent(headers, body, split('post.scheduled,post.published,post.failed,post.unconfirmed,post.partial,post.finished', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}"
+}

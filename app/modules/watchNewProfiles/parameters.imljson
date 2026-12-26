@@ -1,0 +1,14 @@
+[
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 100
+    }
+  }
+]

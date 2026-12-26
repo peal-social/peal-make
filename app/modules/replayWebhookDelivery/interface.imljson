@@ -1,0 +1,22 @@
+[
+  {
+    "name": "deliveryId",
+    "type": "text",
+    "label": "Delivery ID"
+  },
+  {
+    "name": "endpointId",
+    "type": "text",
+    "label": "Webhook endpoint ID"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Delivery status"
+  },
+  {
+    "name": "replayedAt",
+    "type": "date",
+    "label": "Replayed at"
+  }
+]

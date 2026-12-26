@@ -1,0 +1,7 @@
+{
+  "name": "watchPostEvents",
+  "label": "Watch post events",
+  "description": "Triggers when a post is scheduled, published, failed, unconfirmed, partially published, or finished.",
+  "typeId": 10,
+  "webhook": "pealPostEventsWebhook"
+}
