@@ -121,3 +121,24 @@ it("returns null on null, undefined, empty, or non-object headers and bodies", f
   assert.strictEqual(prepareWebhookEvent({ "webhook-id": "m1", "webhook-timestamp": "1700000000", "webhook-signature": "v1,abc" }, null), null);
   assert.strictEqual(prepareWebhookEvent({ "webhook-id": "m1", "webhook-timestamp": "1700000000", "webhook-signature": "v1,abc" }, { type: "" }), null);
 });
+
+it("accepts Date instances and cross-realm Date-like objects for now", function () {
+  const nowDate = new Date("2026-06-01T12:00:00.000Z");
+  const nowSec = Math.floor(nowDate.getTime() / 1000);
+  const headers = {
+    "webhook-id": "msg_date",
+    "webhook-timestamp": String(nowSec - 30),
+    "webhook-signature": "v1,dGVzdHNpZw==",
+  };
+  const body = { type: "post.published", timestamp: nowSec - 30, data: { workspaceId: "ws_1" } };
+
+  const fromDate = prepareWebhookEvent(headers, body, ["post.published"], [], false, nowDate);
+  assert.strictEqual(fromDate.webhookId, "msg_date");
+
+  const dateLike = { getTime: function () { return nowDate.getTime(); } };
+  const fromDateLike = prepareWebhookEvent(headers, body, ["post.published"], [], false, dateLike);
+  assert.strictEqual(fromDateLike.webhookId, "msg_date");
+
+  const staleDateLike = { getTime: function () { return (nowSec + 600) * 1000; } };
+  assert.strictEqual(prepareWebhookEvent(headers, body, ["post.published"], [], false, staleDateLike), null);
+});

@@ -169,7 +169,7 @@ Chains creation, inspection, updates, review workflows, media cleanup, and searc
 3. **Create or update a profile** (`upsertProfile`) — Upsert `"northstar_east_01"` updating `displayName` to `"Northstar Roastery Flagship"` and metadata `region: "northeast"`.
 4. **Create a connect session** (`createConnectSession`) — Create a hosted OAuth connect session for the profile (`platform: "linkedin"`).
 5. **Get a connect session** (`getConnectSession`) — Read back the created connect session's status and `connectUrl`.
-6. **Finalize a connect session** (`finalizeConnectSession`) — Complete a synthetic sandbox connect session selecting a target page (`selectionId: "page_northstar_01"`).
+6. **Finalize a connect session** (`finalizeConnectSession`) — Complete a synthetic sandbox connect session selecting a target page (`selectedAccountIds: ["page_northstar_01"]`).
 7. **Connect a Bluesky account** (`connectBlueskyAccount`) — Connect synthetic test Bluesky handle (`northstar-sandbox.bsky.social` with sandbox app password — sanitized in logs).
 8. **Router — Search Branches** (terminal routes demonstrating pagination):
    - Route 1: **Search profiles** (`searchProfiles`) — `limit: 25` (demonstrating cursor pagination across profiles).
@@ -177,7 +177,7 @@ Chains creation, inspection, updates, review workflows, media cleanup, and searc
 
 ### Scenario C — Analytics, Paid Ads, Webhooks, Workspace & Universal Call (15 modules)
 
-1. **Propose an ad change sheet** (`proposeAdChangeSheet`) — Submit a synthetic budget proposal (`kind: "budget"`, `proposedValue: 15000`, reason `"Northstar seasonal espresso promo test"`) for human owner approval.
+1. **Propose an ad change sheet** (`proposeAdChangeSheet`) — Submit a synthetic budget proposal (`adAccountId: "adacc_northstar_meta_us"`, `network: "meta"`, `kind: "updateBudget"`, `targetRef: "cmp_northstar_q2_launch"`, `field: "daily_budget"`, `currentValue: "100.00 USD"`, `proposedValue: "150.00 USD"`, `currency: "USD"`, `rationale: "Northstar seasonal espresso promo test"`) for human owner approval.
 2. **Get an ad change sheet** (`getAdChangeSheet`) — Retrieve the created change sheet by `changeSheetId`.
 3. **Get analytics delta** (`getAnalyticsDelta`) — Fetch incremental analytics changes from `since: 0`.
 4. **Get workspace usage** (`getWorkspaceUsage`) — Inspect `ws_northstar_01` plan tier, connected accounts, and monthly post counters.
@@ -190,7 +190,7 @@ Chains creation, inspection, updates, review workflows, media cleanup, and searc
    - Route 2: **Search organic post analytics** (`searchOrganicPostAnalytics`) — `limit: 25`.
    - Route 3: **Search paid ad analytics** (`searchPaidAdAnalytics`) — `limit: 25`.
    - Route 4: **Search ad accounts** (`searchAdAccounts`) — `limit: 25`.
-   - Route 5: **Search ad change sheets** (`searchAdChangeSheets`) — Filter by `status: "proposed"`, `limit: 25`.
+   - Route 5: **Search ad change sheets** (`searchAdChangeSheets`) — Filter by `status: "pendingApproval"`, `limit: 25`.
    - Route 6: **List webhook endpoints** (`listWebhookEndpoints`) — `limit: 25`.
    - Route 7: **List workspace members** (`listWorkspaceMembers`) — `limit: 25`.
 
@@ -215,7 +215,7 @@ Configure a 1-module scenario using a valid Northstar connection and run it (exp
 - **Primary Review Run (`404 Not Found` / Domain Rejection)**:
   - Module: **Get a profile** (`getProfile`) with `profileId: "prof_nonexistent_review_check"` (or **Make an API call** with `GET /v1/profiles/prof_nonexistent_review_check`).
   - Expected Make error output formatted via `formatPealError`:
-    `[404] Profile not found (not_found)`
+    `[404] Profile "prof_nonexistent_review_check" was not found. (NOT_FOUND)`
 - **Additional Error Verification Checks (verified in unit tests & optionally demonstrated)**:
   - **401 Unauthorized** (invalid API key during connection creation): returns `InvalidAccessTokenError` with `[401] ...` and `Authorization` header redacted in logs.
   - **422 Validation Error** (**Validate a post** or **Create a post** with empty `targets`): returns `[422] ...` with actionable validation message and zero raw credentials.

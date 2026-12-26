@@ -674,6 +674,7 @@ describe("Analytics & Ads modules (PR #10)", () => {
     const deltaAdAcc = deltaExpect.find((p) => p.name === "adAccountId");
     expect(deltaAdAcc?.type).toBe("text");
     expect(deltaAdAcc?.help).toContain("ads:read");
+    expect(deltaAdAcc?.help).toContain("Additional scopes");
 
     // Zero human-only approve/reject/rollback/write-config/connect/disconnect ad endpoints
     const forbiddenSubstrings = [

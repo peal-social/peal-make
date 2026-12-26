@@ -259,10 +259,21 @@ describe("custom IML functions (app/functions/*)", () => {
     ).toStrictEqual([]);
 
     const erasedMetadata = buildProfileMetadata(null);
+    expect(erasedMetadata).toStrictEqual({});
     expect(
       validateSchema("UpsertProfileBody", {
         displayName: "Acme Client",
         metadata: erasedMetadata,
+      }),
+    ).toStrictEqual([]);
+
+    // Make Manifest 2.0 `erase` pill on an array parameter evaluates to `[]`
+    const emptyArrayErasedMetadata = buildProfileMetadata([]);
+    expect(emptyArrayErasedMetadata).toStrictEqual({});
+    expect(
+      validateSchema("UpsertProfileBody", {
+        displayName: "Acme Client",
+        metadata: emptyArrayErasedMetadata,
       }),
     ).toStrictEqual([]);
 

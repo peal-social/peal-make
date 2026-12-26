@@ -18,7 +18,7 @@
     "type": "text",
     "label": "Ad account ID",
     "required": false,
-    "help": "Filter paid ad analytics updates to a single ad account ID. Requires granting the ads:read scope on your connection."
+    "help": "Filter paid ad analytics updates to a single ad account ID. Paid ad rows require adding `ads:read` under `Additional scopes` in OAuth 2.0 connection settings (or using an API key with `ads:read`)."
   },
   {
     "name": "limit",

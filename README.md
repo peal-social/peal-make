@@ -72,7 +72,7 @@ Modules are ordered per Make's official grouping and RCUD conventions in [`app/g
 | Module | Label | Type | Scopes | Endpoint |
 | --- | --- | --- | --- | --- |
 | `uploadMediaFromUrl` | Upload media from a URL | Action | `workspace:write`, `workspace:read` | `POST /v1/media/from-url` |
-| `uploadMediaFile` | Upload a media file | Action | `workspace:write`, `workspace:read` | `POST /v1/media/uploads` → presigned `PUT` (≤ 90 MiB) → `POST /v1/media/uploads/{mediaAssetId}/complete` |
+| `uploadMediaFile` | Upload a media file | Action | `workspace:write`, `workspace:read` | `POST /v1/media/uploads` → presigned `PUT` (≤ 90 MiB) → `POST /v1/media/uploads/{mediaId}/complete` |
 | `deleteMediaAsset` | Delete a media asset | Action | `workspace:write` | `POST /v1/DeleteMediaAsset` |
 
 ### 4. `PROFILES` (4)
@@ -91,14 +91,14 @@ Modules are ordered per Make's official grouping and RCUD conventions in [`app/g
 | `searchSocialAccounts` | Search social accounts | Search | `workspace:read` | `GET /v1/WorkspaceConnections/{key}` |
 | `getConnectSession` | Get a connect session | Action | `workspace:read` | `GET /v1/connect-sessions/{sessionId}` |
 | `createConnectSession` | Create a connect session | Action | `workspace:write`, `workspace:read` | `POST /v1/connect-sessions` |
-| `connectBlueskyAccount` | Connect a Bluesky account | Action | `workspace:write`, `workspace:read` | `POST /v1/connect-sessions/bluesky` |
+| `connectBlueskyAccount` | Connect a Bluesky account | Action | `workspace:write`, `workspace:read` | `POST /v1/connections/bluesky/app-password` |
 | `finalizeConnectSession` | Finalize a connect session | Action | `workspace:write` | `POST /v1/connect-sessions/{sessionId}/finalize` |
 
 ### 6. `QUEUES` (2)
 
 | Module | Label | Type | Scopes | Endpoint |
 | --- | --- | --- | --- | --- |
-| `listQueueSlots` | List queue slots | Search | `workspace:read` | `GET /v1/WorkspaceQueues/{key}` |
+| `listQueueSlots` | List queue slots | Search | `workspace:read` | `GET /v1/WorkspaceQueueSlots/{key}` |
 | `configureQueueSlots` | Configure queue slots | Action | `workspace:write` | `POST /v1/ConfigureQueueSlots` |
 
 ### 7. `REVIEWS` (3)
@@ -181,7 +181,7 @@ Each function is pure ES6 (zero Node built-ins) and strictly under Make's 5,000 
 | `buildValidatePostBody(parameters)` | Builds `ValidatePostRequest` payloads with media metadata and cleaned platform target options. |
 | `prepareWebhookEvent(headers, body, domainEvents, selectedEvents, includeSynthetic, nowIso)` | Validates Standard Webhooks headers, ±300 s timestamp window, `v1,<base64>` signature shape, synthetic filtering, and event allowlists. |
 | `flattenAnalyticsDelta(delta)` | Merges `organicAccounts`, `organicPosts`, and `paidAds` delta entries into a single `deltaSeq`-ascending bundle stream. |
-| `buildProfileMetadata(entries)` | Converts Make key/value arrays or objects into Peal `Record<string, string>` profile metadata (with `null` clearing to `{}`). |
+| `buildProfileMetadata(entries)` | Converts Make key/value arrays or objects into Peal `Record<string, string>` profile metadata (with `null` or `[]` clearing to `{}`). |
 
 ---
 

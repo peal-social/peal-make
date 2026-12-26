@@ -50,7 +50,10 @@ function prepareWebhookEvent(
 
   if (nowIso !== undefined && nowIso !== null && nowIso !== "") {
     let nowMs = NaN;
-    if (nowIso instanceof Date) {
+    if (
+      nowIso instanceof Date ||
+      (typeof nowIso === "object" && nowIso !== null && typeof nowIso.getTime === "function")
+    ) {
       nowMs = nowIso.getTime();
     } else if (typeof nowIso === "number" && Number.isFinite(nowIso)) {
       nowMs = nowIso < 1e12 ? nowIso * 1000 : nowIso;

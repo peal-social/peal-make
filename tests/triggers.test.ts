@@ -763,8 +763,85 @@ describe("Webhooks, Instant Triggers & Polling Triggers (PR #11)", () => {
     expect(sample.organicAccount).toBeNull();
     expect(sample.paidAd).toBeNull();
     const sampleOrganicPost = sample.organicPost as Record<string, unknown>;
+    expect(sampleOrganicPost).toBeDefined();
     expect(Object.keys(sampleOrganicPost).sort()).toStrictEqual(
       Object.keys(openApi.components.schemas.OrganicPostMetricSnapshot.properties).sort(),
     );
+
+    // LOW #1: adAccountId help explicitly guides OAuth 2.0 Additional scopes
+    const adAccountParam = params.find((p) => p.name === "adAccountId");
+    expect(adAccountParam?.help).toContain("Additional scopes");
+    expect(adAccountParam?.help).toContain("ads:read");
+  });
+
+  it("handles cross-realm host Date objects for `now` inside a node:vm sandbox in prepareWebhookEvent", () => {
+    const code = readFileSync(
+      path.join(APP_DIR, "functions", "prepareWebhookEvent", "code.js"),
+      "utf8",
+    );
+    const sandbox: Record<string, unknown> = {};
+    const context = vm.createContext(sandbox);
+    vm.runInContext(code, context, { filename: "prepareWebhookEvent/code.js", timeout: 2000 });
+
+    const prepareWebhookEvent = sandbox.prepareWebhookEvent as (
+      headers: Record<string, string>,
+      body: Record<string, unknown>,
+      domainEvents: readonly string[],
+      selectedEvents: readonly string[],
+      includeSynthetic: boolean,
+      now: unknown,
+    ) => Record<string, unknown> | null;
+    expect(typeof prepareWebhookEvent).toBe("function");
+
+    // Prove genuine cross-realm Date boundary (host Date fails instanceof VM Date)
+    const hostNow = new Date("2027-01-12T09:00:00.000Z");
+    const isInstanceInsideVm = vm.runInContext("(d) => d instanceof Date", context) as (
+      d: unknown,
+    ) => boolean;
+    expect(isInstanceInsideVm(hostNow)).toBe(false);
+
+    const nowSec = Math.floor(hostNow.getTime() / 1000);
+    const headers = {
+      "Webhook-Id": "wh_cross_realm_01",
+      "Webhook-Timestamp": String(nowSec - 20),
+      "Webhook-Signature": "v1,dGVzdHNpZ25hdHVyZQ==",
+    };
+    const body = {
+      event_id: "evt_cross_realm_01",
+      type: "post.published",
+      timestamp: nowSec - 20,
+      data: { workspaceId: "ws_northstar", postId: "post_01", synthetic: false },
+    };
+
+    // Fresh host-realm Date returns normalized event bundle (not null)
+    const accepted = prepareWebhookEvent(
+      headers,
+      body,
+      ["post.published"],
+      [],
+      false,
+      hostNow,
+    );
+    expect(accepted).toStrictEqual({
+      webhookId: "wh_cross_realm_01",
+      eventId: "evt_cross_realm_01",
+      type: "post.published",
+      timestamp: nowSec - 20,
+      occurredAt: new Date((nowSec - 20) * 1000).toISOString(),
+      workspaceId: "ws_northstar",
+      synthetic: false,
+      data: { workspaceId: "ws_northstar", postId: "post_01", synthetic: false },
+    });
+
+    // Stale host-realm Date outside +/-300s is rejected
+    const staleHostNow = new Date((nowSec + 301) * 1000);
+    expect(
+      prepareWebhookEvent(headers, body, ["post.published"], [], false, staleHostNow),
+    ).toBeNull();
+
+    // Invalid host-realm Date (NaN) is rejected
+    expect(
+      prepareWebhookEvent(headers, body, ["post.published"], [], false, new Date(Number.NaN)),
+    ).toBeNull();
   });
 });

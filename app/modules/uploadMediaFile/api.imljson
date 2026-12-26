@@ -1,14 +1,5 @@
 [
   {
-    "response": {
-      "valid": {
-        "condition": "{{length(parameters.fileData) > 0 && length(parameters.fileData) <= 94371840}}",
-        "type": "DataError",
-        "message": "File must be between 1 byte and 90 MiB (94,371,840 bytes). For larger videos, use Upload media from a URL."
-      }
-    }
-  },
-  {
     "url": "/v1/media/uploads",
     "method": "POST",
     "body": {

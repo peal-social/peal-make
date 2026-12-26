@@ -751,7 +751,7 @@ describe("Profiles & Social Accounts modules (PR #8)", () => {
     );
     const validateUpsert = ajv.compile(upsertSchema);
 
-    // Passing null (Make erase pill) clears metadata to {}
+    // Passing null or [] (Make erase pill on array parameters) clears metadata to {}
     const upsertErase = buildBody(upsertApi, {
       displayName: "Northstar Cleared",
       metadata: null,
@@ -761,6 +761,26 @@ describe("Profiles & Social Accounts modules (PR #8)", () => {
       metadata: {},
     });
     expect(validateUpsert(upsertErase)).toBe(true);
+
+    const upsertEraseEmptyArray = buildBody(upsertApi, {
+      displayName: "Northstar Cleared Via Erase Pill",
+      metadata: [],
+    });
+    expect(upsertEraseEmptyArray).toStrictEqual({
+      displayName: "Northstar Cleared Via Erase Pill",
+      metadata: {},
+    });
+    expect(validateUpsert(upsertEraseEmptyArray)).toBe(true);
+
+    // Omitting metadata (undefined) keeps metadata omitted from request body
+    const upsertUntouched = buildBody(upsertApi, {
+      displayName: "Northstar Untouched",
+      metadata: undefined,
+    });
+    expect(upsertUntouched).toStrictEqual({
+      displayName: "Northstar Untouched",
+    });
+    expect(validateUpsert(upsertUntouched)).toBe(true);
   });
 
   it("evaluates searchProfiles pagination and upsertProfile output spread cleanly", () => {
