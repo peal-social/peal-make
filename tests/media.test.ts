@@ -180,20 +180,10 @@ describe("Media modules (PR #7)", () => {
   const { spec: openApiSpec, validateSchema } = createOpenApiValidator();
   const allowedMediaTypes = [...(openApiSpec.components.schemas.MediaType?.enum ?? [])].sort();
 
-  it("validates all 3 Media modules with 0 errors and ONLY the documented whole-expression headers warning on uploadMediaFile step 2", () => {
+  it("validates all 3 Media modules with 0 errors and 0 warnings (recognizing whole-expression headers on uploadMediaFile step 2)", () => {
     const report = validateApp(REPO_ROOT);
     expect(report.errors).toStrictEqual([]);
-
-    const mediaWarnings = report.warnings.filter((w) =>
-      EXPECTED_MEDIA_MODULES.some((m) => w.file.startsWith(`app/modules/${m}/`)),
-    );
-    expect(mediaWarnings).toHaveLength(1);
-    expect(mediaWarnings[0]).toStrictEqual({
-      file: "app/modules/uploadMediaFile/api.imljson",
-      rule: "editor-schema-iml-expr",
-      severity: "warning",
-      message: "Documented IML expression schema exception at /2/headers: must be object",
-    });
+    expect(report.warnings).toStrictEqual([]);
 
     // 2 connection calls + 8 RPC calls + 4 Media calls = 14+
     expect(report.openApiCallsChecked).toBeGreaterThanOrEqual(14);

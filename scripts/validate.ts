@@ -421,6 +421,12 @@ export function validateApp(repoRoot: string): ValidationReport {
       for (const err of ajvErrors) {
         const fullPath = `${pathPrefix}${err.instancePath}`;
         if (isDocumentedImlSchemaLimitation(target, err.instancePath, err.keyword)) {
+          // Make's runtime explicitly supports whole-expression IML on `headers` (e.g.
+          // `"headers": "{{temp.uploadHeaders}}"`) to override inherited Base headers on
+          // external presigned URLs, even though Make's editor schema types `headers` as object.
+          if (schemaName === "api.json" && err.instancePath === "/headers") {
+            continue;
+          }
           warnings.push({
             file: `app/${relPath}`,
             rule: "editor-schema-iml-expr",

@@ -116,10 +116,7 @@ describe("Base & Connections (PR #3)", () => {
   it("validates Base and both connections with 0 errors and 0 warnings", () => {
     const report = validateApp(REPO_ROOT);
     expect(report.errors).toStrictEqual([]);
-    const connectionWarnings = report.warnings.filter(
-      (w) => w.file === "app/base.imljson" || w.file.startsWith("app/connections/"),
-    );
-    expect(connectionWarnings).toStrictEqual([]);
+    expect(report.warnings).toStrictEqual([]);
     expect(report.openApiCallsChecked).toBeGreaterThanOrEqual(2);
     expect(report.filesValidated).toBeGreaterThanOrEqual(8);
 
