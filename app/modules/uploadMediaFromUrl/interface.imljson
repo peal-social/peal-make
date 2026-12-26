@@ -1,0 +1,22 @@
+[
+  {
+    "name": "mediaId",
+    "type": "text",
+    "label": "Media ID"
+  },
+  {
+    "name": "objectKey",
+    "type": "text",
+    "label": "Object key"
+  },
+  {
+    "name": "publicUrl",
+    "type": "url",
+    "label": "Public URL"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "url": "/v1/DeleteMediaAsset",
+  "method": "POST",
+  "body": {
+    "commandId": "{{parameters.commandId}}",
+    "consistency": "{{parameters.consistency}}",
+    "input": {
+      "workspaceId": "{{connection.workspaceId}}",
+      "mediaId": "{{parameters.mediaId}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

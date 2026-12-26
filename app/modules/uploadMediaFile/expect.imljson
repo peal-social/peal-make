@@ -1,0 +1,66 @@
+[
+  {
+    "name": "fileName",
+    "type": "filename",
+    "label": "File name",
+    "semantic": "file:name",
+    "required": true,
+    "help": "File name including extension (for example, northstar-banner.png or warehouse-reel.mp4).",
+    "validate": {
+      "max": 256
+    }
+  },
+  {
+    "name": "fileData",
+    "type": "buffer",
+    "label": "File data",
+    "semantic": "file:data",
+    "required": true,
+    "help": "Binary file content up to 90 MiB (50 MiB for images). For larger videos, use **Upload media from a URL**."
+  },
+  {
+    "name": "mimeType",
+    "type": "select",
+    "label": "MIME type",
+    "required": false,
+    "help": "Optional media MIME type. When left blank, Make detects it automatically from the file extension using mime(fileName).",
+    "options": [
+      {
+        "label": "JPEG image (image/jpeg)",
+        "value": "image/jpeg"
+      },
+      {
+        "label": "PNG image (image/png)",
+        "value": "image/png"
+      },
+      {
+        "label": "WebP image (image/webp)",
+        "value": "image/webp"
+      },
+      {
+        "label": "GIF image (image/gif)",
+        "value": "image/gif"
+      },
+      {
+        "label": "PDF document (application/pdf)",
+        "value": "application/pdf"
+      },
+      {
+        "label": "MP4 video (video/mp4)",
+        "value": "video/mp4"
+      },
+      {
+        "label": "QuickTime video (video/quicktime)",
+        "value": "video/quicktime"
+      }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "options": "rpc://rpcListProfiles",
+    "required": false,
+    "help": "Optional profile to associate with the uploaded media asset."
+  }
+]

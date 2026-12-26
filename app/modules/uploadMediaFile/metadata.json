@@ -1,0 +1,9 @@
+{
+  "name": "uploadMediaFile",
+  "label": "Upload a media file",
+  "description": "Uploads a binary image, video, or PDF file up to 90 MiB directly to Peal media storage.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

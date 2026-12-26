@@ -413,14 +413,19 @@ export function validateApp(repoRoot: string): ValidationReport {
       continue;
     }
 
-    if (!validate(parsed)) {
-      for (const err of validate.errors ?? []) {
-        if (isDocumentedImlSchemaLimitation(parsed, err.instancePath, err.keyword)) {
+    const recordAjvErrors = (
+      target: unknown,
+      ajvErrors: readonly { instancePath: string; keyword: string; message?: string; params: unknown }[],
+      pathPrefix = "",
+    ): void => {
+      for (const err of ajvErrors) {
+        const fullPath = `${pathPrefix}${err.instancePath}`;
+        if (isDocumentedImlSchemaLimitation(target, err.instancePath, err.keyword)) {
           warnings.push({
             file: `app/${relPath}`,
             rule: "editor-schema-iml-expr",
             severity: "warning",
-            message: `Documented IML expression schema exception at ${err.instancePath || "/"}: ${err.message ?? ""}`,
+            message: `Documented IML expression schema exception at ${fullPath || "/"}: ${err.message ?? ""}`,
           });
           continue;
         }
@@ -428,9 +433,34 @@ export function validateApp(repoRoot: string): ValidationReport {
           file: `app/${relPath}`,
           rule: `editor-schema:${schemaName}`,
           severity: "error",
-          message: `${err.instancePath || "/"}: ${err.message ?? "invalid"} ${JSON.stringify(err.params)}`,
+          message: `${fullPath || "/"}: ${err.message ?? "invalid"} ${JSON.stringify(err.params)}`,
         });
       }
+    };
+
+    if (schemaName === "api.json" && typeof parsed === "object" && parsed !== null) {
+      const validateRequest = ajv.getSchema("api.json#/definitions/request");
+      if (!validateRequest) {
+        errors.push({
+          file: `app/${relPath}`,
+          rule: "schema-missing",
+          severity: "error",
+          message: 'Editor schema "api.json#/definitions/request" failed to load.',
+        });
+        continue;
+      }
+      if (Array.isArray(parsed)) {
+        for (let idx = 0; idx < parsed.length; idx += 1) {
+          const step = parsed[idx];
+          if (!validateRequest(step)) {
+            recordAjvErrors(step, validateRequest.errors ?? [], `/${idx}`);
+          }
+        }
+      } else if (!validateRequest(parsed)) {
+        recordAjvErrors(parsed, validateRequest.errors ?? []);
+      }
+    } else if (!validate(parsed)) {
+      recordAjvErrors(parsed, validate.errors ?? []);
     }
   }
 

@@ -1,0 +1,9 @@
+{
+  "name": "uploadMediaFromUrl",
+  "label": "Upload media from a URL",
+  "description": "Ingests an image, video, or PDF from a public HTTPS URL into Peal media storage.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

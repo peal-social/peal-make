@@ -1,0 +1,9 @@
+{
+  "name": "deleteMediaAsset",
+  "label": "Delete a media asset",
+  "description": "Deletes a media asset from the workspace library permanently. This action cannot be undone.",
+  "typeId": 4,
+  "crud": "delete",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

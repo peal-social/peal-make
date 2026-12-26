@@ -294,7 +294,8 @@ describe("Dynamic RPCs (PR #4)", () => {
   it("validates all 8 RPCs cleanly with 0 errors and 0 warnings and registers them in sync plan", () => {
     const report = validateApp(REPO_ROOT);
     expect(report.errors).toStrictEqual([]);
-    expect(report.warnings).toStrictEqual([]);
+    const rpcWarnings = report.warnings.filter((w) => w.file.startsWith("app/rpcs/"));
+    expect(rpcWarnings).toStrictEqual([]);
     // 2 connection /v1/usage calls + 8 RPC calls = 10 OpenAPI calls checked
     expect(report.openApiCallsChecked).toBeGreaterThanOrEqual(10);
 

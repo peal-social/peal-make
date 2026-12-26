@@ -1,0 +1,49 @@
+[
+  {
+    "response": {
+      "valid": {
+        "condition": "{{length(parameters.fileData) > 0 && length(parameters.fileData) <= 94371840}}",
+        "type": "DataError",
+        "message": "File must be between 1 byte and 90 MiB (94,371,840 bytes). For larger videos, use Upload media from a URL."
+      }
+    }
+  },
+  {
+    "url": "/v1/media/uploads",
+    "method": "POST",
+    "body": {
+      "fileName": "{{parameters.fileName}}",
+      "mimeType": "{{ifempty(parameters.mimeType, mime(parameters.fileName))}}",
+      "byteSize": "{{length(parameters.fileData)}}",
+      "multipart": false,
+      "profileId": "{{parameters.profileId}}"
+    },
+    "response": {
+      "valid": {
+        "condition": "{{body.data && body.data.uploadMode === 'single_put' && body.data.uploadUrl}}",
+        "type": "DataError",
+        "message": "File exceeds the 90 MiB single-PUT upload limit. Use Upload media from a URL for larger videos."
+      },
+      "temp": {
+        "mediaId": "{{body.data.mediaId}}",
+        "uploadUrl": "{{body.data.uploadUrl}}",
+        "uploadHeaders": "{{body.data.headers}}"
+      }
+    }
+  },
+  {
+    "url": "{{temp.uploadUrl}}",
+    "method": "PUT",
+    "headers": "{{temp.uploadHeaders}}",
+    "type": "binary",
+    "body": "{{parameters.fileData}}"
+  },
+  {
+    "url": "/v1/media/uploads/{{temp.mediaId}}/complete",
+    "method": "POST",
+    "body": {},
+    "response": {
+      "output": "{{body.data}}"
+    }
+  }
+]
