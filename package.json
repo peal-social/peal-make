@@ -1,0 +1,35 @@
+{
+  "name": "@peal-social/make",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Official Make.com Custom App for Peal v2",
+  "homepage": "https://peal.social/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peal-social/peal-make.git"
+  },
+  "bugs": {
+    "url": "https://github.com/peal-social/peal-make/issues"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "validate": "bun run scripts/validate.ts",
+    "test:iml": "bun run scripts/test-iml.ts",
+    "test": "bun test",
+    "icon:generate": "bun run scripts/generate-icon.ts",
+    "sync:dry-run": "bun run scripts/sync-make.ts",
+    "sync:live": "bun run scripts/sync-make.ts --live",
+    "verify": "bun run typecheck && bun run validate && bun run test:iml && bun test"
+  },
+  "dependencies": {
+    "@makehq/sdk": "1.8.1",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/node": "26.6.12",
+    "typescript": "5.8.3"
+  }
+}
