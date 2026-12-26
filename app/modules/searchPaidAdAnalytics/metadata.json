@@ -1,0 +1,8 @@
+{
+  "name": "searchPaidAdAnalytics",
+  "label": "Search paid ad analytics",
+  "description": "Returns paid advertising campaign analytics rows filtered by network, profile, or ad account.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

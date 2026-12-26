@@ -1,0 +1,23 @@
+{
+  "url": "/v1/ads/change-sheets",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{parameters.idempotencyKey}}"
+  },
+  "body": {
+    "adAccountId": "{{parameters.adAccountId}}",
+    "network": "{{parameters.network}}",
+    "kind": "{{parameters.kind}}",
+    "targetRef": "{{parameters.targetRef}}",
+    "field": "{{parameters.field}}",
+    "currentValue": "{{parameters.currentValue}}",
+    "proposedValue": "{{parameters.proposedValue}}",
+    "rationale": "{{parameters.rationale}}",
+    "currency": "{{upper(parameters.currency)}}",
+    "currentDailyBudgetMinorUnits": "{{parameters.currentDailyBudgetMinorUnits}}",
+    "proposedDailyBudgetMinorUnits": "{{parameters.proposedDailyBudgetMinorUnits}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

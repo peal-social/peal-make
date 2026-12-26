@@ -1,0 +1,22 @@
+[
+  { "name": "id", "type": "text", "label": "Change sheet ID" },
+  { "name": "adAccountId", "type": "text", "label": "Ad account ID" },
+  { "name": "network", "type": "text", "label": "Ad network" },
+  { "name": "kind", "type": "text", "label": "Change kind" },
+  { "name": "status", "type": "text", "label": "Status" },
+  { "name": "targetRef", "type": "text", "label": "Target reference" },
+  { "name": "field", "type": "text", "label": "Field" },
+  { "name": "currentValue", "type": "text", "label": "Current value" },
+  { "name": "proposedValue", "type": "text", "label": "Proposed value" },
+  { "name": "rationale", "type": "text", "label": "Rationale" },
+  { "name": "currency", "type": "text", "label": "Currency" },
+  { "name": "currentDailyBudgetMinorUnits", "type": "integer", "label": "Current daily budget (minor units)" },
+  { "name": "proposedDailyBudgetMinorUnits", "type": "integer", "label": "Proposed daily budget (minor units)" },
+  { "name": "budgetDeltaPct", "type": "number", "label": "Budget delta (%)" },
+  { "name": "learningPhaseWarning", "type": "boolean", "label": "Learning phase warning" },
+  { "name": "proposedBy", "type": "text", "label": "Proposed by" },
+  { "name": "proposedByKind", "type": "text", "label": "Proposed by kind" },
+  { "name": "proposedByCredentialId", "type": "text", "label": "Proposed by credential ID" },
+  { "name": "approvedBy", "type": "text", "label": "Approved by" },
+  { "name": "createdAt", "type": "date", "label": "Created at" }
+]

@@ -1,0 +1,14 @@
+{
+  "url": "/v1/analytics/delta",
+  "method": "GET",
+  "qs": {
+    "since": "{{parameters.since}}",
+    "limit": "{{parameters.limit}}",
+    "profileId": "{{parameters.profileId}}",
+    "connectionId": "{{parameters.connectionId}}",
+    "adAccountId": "{{parameters.adAccountId}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "network",
+    "type": "select",
+    "label": "Ad network",
+    "help": "Filter connected ad accounts to a single paid advertising network.",
+    "required": false,
+    "options": [
+      { "label": "Meta", "value": "meta" },
+      { "label": "Google", "value": "google" },
+      { "label": "TikTok", "value": "tiktok" },
+      { "label": "X", "value": "x" }
+    ]
+  },
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "help": "Filter connected ad accounts by operational and write-approval status.",
+    "required": false,
+    "options": [
+      { "label": "Connected (read-only)", "value": "connectedReadOnly" },
+      { "label": "Writes approved", "value": "writesApproved" },
+      { "label": "Paused", "value": "paused" },
+      { "label": "Disconnected", "value": "disconnected" }
+    ]
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "validate": {
+      "min": 1
+    }
+  }
+]

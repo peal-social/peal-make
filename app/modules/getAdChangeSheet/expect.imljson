@@ -1,0 +1,11 @@
+[
+  {
+    "name": "changeSheetId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Ad change sheet ID",
+    "help": "Select or map the ID of the paid ad change sheet to retrieve.",
+    "options": "rpc://rpcListAdChangeSheets",
+    "required": true
+  }
+]

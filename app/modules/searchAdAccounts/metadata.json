@@ -1,0 +1,8 @@
+{
+  "name": "searchAdAccounts",
+  "label": "Search ad accounts",
+  "description": "Returns a list of connected paid ad accounts filtered by network or status.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "name": "network",
+    "type": "select",
+    "label": "Ad network",
+    "help": "Filter paid ad analytics rows to a single paid advertising network.",
+    "required": false,
+    "options": [
+      { "label": "Meta", "value": "meta" },
+      { "label": "Google", "value": "google" },
+      { "label": "TikTok", "value": "tiktok" },
+      { "label": "X", "value": "x" }
+    ]
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "help": "Filter paid ad analytics rows to a specific Peal profile.",
+    "required": false,
+    "options": "rpc://rpcListProfiles"
+  },
+  {
+    "name": "adAccountId",
+    "type": "select",
+    "label": "Ad account",
+    "help": "Filter paid ad analytics rows to a specific connected ad account.",
+    "required": false,
+    "options": "rpc://rpcListAdAccounts"
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "validate": {
+      "min": 1
+    }
+  }
+]

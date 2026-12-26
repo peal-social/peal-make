@@ -1,0 +1,44 @@
+[
+  {
+    "name": "since",
+    "type": "text",
+    "label": "Since cursor",
+    "help": "Opaque integer delta cursor from a previous call or an `analytics.synced` webhook. Leave empty to start from the beginning.",
+    "required": false
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of incremental analytics rows to return in this page (1–200).",
+    "default": 100,
+    "required": false,
+    "validate": {
+      "min": 1,
+      "max": 200
+    }
+  },
+  {
+    "name": "profileId",
+    "type": "select",
+    "label": "Profile",
+    "help": "Filter delta rows to a specific Peal profile.",
+    "required": false,
+    "options": "rpc://rpcListProfiles"
+  },
+  {
+    "name": "connectionId",
+    "type": "select",
+    "label": "Social account",
+    "help": "Filter organic delta rows to a specific connected social account.",
+    "required": false,
+    "options": "rpc://rpcListSocialAccounts"
+  },
+  {
+    "name": "adAccountId",
+    "type": "text",
+    "label": "Ad account ID",
+    "help": "Filter paid ad delta rows to a specific ad account ID. Paid ad rows require the `ads:read` scope on your connection.",
+    "required": false
+  }
+]

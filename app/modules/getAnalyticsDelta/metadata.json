@@ -1,0 +1,9 @@
+{
+  "name": "getAnalyticsDelta",
+  "label": "Get analytics delta",
+  "description": "Returns incremental organic and paid analytics changes since a given integer delta cursor.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

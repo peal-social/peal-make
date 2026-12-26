@@ -1,0 +1,8 @@
+{
+  "name": "searchAdChangeSheets",
+  "label": "Search ad change sheets",
+  "description": "Returns a list of paid ad change sheet proposals filtered by ad account, network, kind, or status.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

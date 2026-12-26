@@ -1,0 +1,9 @@
+{
+  "name": "getAdChangeSheet",
+  "label": "Get an ad change sheet",
+  "description": "Returns information about a specific paid ad change sheet by its ID.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

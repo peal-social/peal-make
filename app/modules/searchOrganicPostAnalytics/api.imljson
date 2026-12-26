@@ -1,0 +1,26 @@
+{
+  "url": "/v1/analytics/posts",
+  "method": "GET",
+  "qs": {
+    "platform": "{{parameters.platform}}",
+    "profileId": "{{parameters.profileId}}",
+    "connectionId": "{{parameters.connectionId}}",
+    "limit": 100
+  },
+  "pagination": {
+    "qs": {
+      "cursor": "{{body.pagination.nextCursor}}"
+    },
+    "condition": "{{body.pagination.hasMore}}"
+  },
+  "response": {
+    "valid": {
+      "condition": "{{statusCode !== 202 && !body.backfillPending}}",
+      "type": "RateLimitError",
+      "message": "[202] Organic post analytics backfill is still running (job {{body.backfillJobId}}). Retry in approximately {{body.estimatedReadyInSeconds}} seconds."
+    },
+    "iterate": "{{body.data}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

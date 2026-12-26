@@ -1,0 +1,29 @@
+[
+  { "name": "id", "type": "text", "label": "Ad account ID" },
+  { "name": "displayName", "type": "text", "label": "Display name" },
+  { "name": "network", "type": "text", "label": "Ad network" },
+  { "name": "status", "type": "text", "label": "Status" },
+  { "name": "currency", "type": "text", "label": "Currency" },
+  { "name": "currentMonthSpendCents", "type": "uinteger", "label": "Current month spend (minor units)" },
+  { "name": "committedDailyBudgetCents", "type": "uinteger", "label": "Committed daily budget (minor units)" },
+  {
+    "name": "ceiling",
+    "type": "collection",
+    "label": "Spend ceiling",
+    "spec": [
+      { "name": "currency", "type": "text", "label": "Currency" },
+      { "name": "dailyBudgetCapCents", "type": "uinteger", "label": "Daily budget cap (minor units)" },
+      { "name": "monthlySpendCeilingCents", "type": "uinteger", "label": "Monthly spend ceiling (minor units)" }
+    ]
+  },
+  {
+    "name": "changeLimits",
+    "type": "collection",
+    "label": "Change limits",
+    "spec": [
+      { "name": "learningPhaseWarnDeltaPct", "type": "uinteger", "label": "Learning phase warning delta (%)" },
+      { "name": "max24hBudgetDeltaPct", "type": "uinteger", "label": "Max 24h budget delta (%)" },
+      { "name": "maxCampaignsCreatedPer24h", "type": "uinteger", "label": "Max campaigns created per 24h" }
+    ]
+  }
+]

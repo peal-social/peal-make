@@ -1,0 +1,66 @@
+[
+  {
+    "name": "adAccountId",
+    "type": "select",
+    "label": "Ad account",
+    "help": "Filter ad change sheet proposals to a specific connected ad account.",
+    "required": false,
+    "options": "rpc://rpcListAdAccounts"
+  },
+  {
+    "name": "network",
+    "type": "select",
+    "label": "Ad network",
+    "help": "Filter ad change sheet proposals to a single paid advertising network.",
+    "required": false,
+    "options": [
+      { "label": "Meta", "value": "meta" },
+      { "label": "Google", "value": "google" },
+      { "label": "TikTok", "value": "tiktok" },
+      { "label": "X", "value": "x" }
+    ]
+  },
+  {
+    "name": "kind",
+    "type": "select",
+    "label": "Change kind",
+    "help": "Filter ad change sheet proposals by change type.",
+    "required": false,
+    "options": [
+      { "label": "Pause campaign", "value": "pauseCampaign" },
+      { "label": "Resume campaign", "value": "resumeCampaign" },
+      { "label": "Update budget", "value": "updateBudget" },
+      { "label": "Create paused campaign", "value": "createPausedCampaign" },
+      { "label": "Boost organic post", "value": "boostOrganicPost" },
+      { "label": "Add negative keyword", "value": "addNegativeKeyword" }
+    ]
+  },
+  {
+    "name": "status",
+    "type": "select",
+    "label": "Status",
+    "help": "Filter ad change sheet proposals by lifecycle state.",
+    "required": false,
+    "options": [
+      { "label": "Pending approval", "value": "pendingApproval" },
+      { "label": "Approved", "value": "approved" },
+      { "label": "Executing", "value": "executing" },
+      { "label": "Verified", "value": "verified" },
+      { "label": "Failed", "value": "failed" },
+      { "label": "Rejected", "value": "rejected" },
+      { "label": "Rolled back", "value": "rolledBack" }
+    ]
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return and work with during one execution cycle. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": false,
+    "advanced": false,
+    "validate": {
+      "min": 1
+    }
+  }
+]

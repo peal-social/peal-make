@@ -1,0 +1,18 @@
+{
+  "organizationId": "ws_northstar",
+  "connectionId": "conn_northstar_li",
+  "profileId": "prof_northstar_brand",
+  "platform": "linkedin",
+  "scope": "organic",
+  "snapshotDate": "2026-04-15",
+  "syncedAt": "2026-04-16T06:00:00.000Z",
+  "isFinalized": true,
+  "deltaSeq": 1042,
+  "followersCount": 14820,
+  "followersDelta": 46,
+  "impressions": 38410,
+  "reach": 27900,
+  "views": null,
+  "profileViews": 612,
+  "websiteClicks": 184
+}
