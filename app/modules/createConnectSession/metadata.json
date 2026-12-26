@@ -1,0 +1,9 @@
+{
+  "name": "createConnectSession",
+  "label": "Create a connect session",
+  "description": "Creates a hosted OAuth connect session URL so a customer can connect a social account.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

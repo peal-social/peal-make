@@ -1,0 +1,16 @@
+{
+  "url": "/v1/profiles",
+  "method": "POST",
+  "headers": {
+    "idempotency-key": "{{parameters.idempotencyKey}}"
+  },
+  "body": {
+    "displayName": "{{parameters.displayName}}",
+    "externalId": "{{parameters.externalId}}",
+    "timeZone": "{{parameters.timeZone}}",
+    "metadata": "{{buildProfileMetadata(parameters.metadata)}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

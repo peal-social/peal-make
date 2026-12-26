@@ -1,0 +1,16 @@
+{
+  "url": "/v1/WorkspaceConnections/{{connection.workspaceId}}",
+  "method": "GET",
+  "temp": {
+    "filters": {
+      "platform": "{{parameters.platform}}",
+      "status": "{{parameters.status}}",
+      "profileId": "{{parameters.profileId}}"
+    }
+  },
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, body.connections, null), 'id', temp.filters, 'platform', 'asc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

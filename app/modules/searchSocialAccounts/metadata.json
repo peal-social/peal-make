@@ -1,0 +1,8 @@
+{
+  "name": "searchSocialAccounts",
+  "label": "Search social accounts",
+  "description": "Returns a list of connected social accounts filtered by platform, status, or profile.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

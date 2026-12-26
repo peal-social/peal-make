@@ -1,0 +1,11 @@
+[
+  {
+    "name": "profileId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Profile ID",
+    "options": "rpc://rpcListProfiles",
+    "required": true,
+    "help": "Select or map the ID of the profile to retrieve."
+  }
+]

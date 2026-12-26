@@ -1,0 +1,98 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Session ID"
+  },
+  {
+    "name": "profileId",
+    "type": "text",
+    "label": "Profile ID"
+  },
+  {
+    "name": "platform",
+    "type": "text",
+    "label": "Platform"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "connectUrl",
+    "type": "url",
+    "label": "Connect URL"
+  },
+  {
+    "name": "redirectUrl",
+    "type": "url",
+    "label": "Redirect URL"
+  },
+  {
+    "name": "credentialsMode",
+    "type": "text",
+    "label": "Credentials mode"
+  },
+  {
+    "name": "headless",
+    "type": "boolean",
+    "label": "Headless"
+  },
+  {
+    "name": "scopes",
+    "type": "array",
+    "label": "Scopes",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "candidates",
+    "type": "array",
+    "label": "Candidates",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "externalAccountId",
+          "type": "text",
+          "label": "External account ID"
+        },
+        {
+          "name": "displayName",
+          "type": "text",
+          "label": "Display name"
+        },
+        {
+          "name": "handle",
+          "type": "text",
+          "label": "Handle"
+        }
+      ]
+    }
+  },
+  {
+    "name": "selectedAccountIds",
+    "type": "array",
+    "label": "Selected account IDs",
+    "spec": {
+      "type": "text"
+    }
+  },
+  {
+    "name": "expiresAt",
+    "type": "date",
+    "label": "Expires at"
+  },
+  {
+    "name": "createdAt",
+    "type": "date",
+    "label": "Created at"
+  },
+  {
+    "name": "updatedAt",
+    "type": "date",
+    "label": "Updated at"
+  }
+]

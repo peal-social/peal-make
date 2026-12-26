@@ -1,0 +1,12 @@
+{
+  "id": "sa_li_northstar",
+  "platform": "linkedin",
+  "displayName": "Northstar Labs",
+  "handle": "@northstar",
+  "status": "active",
+  "profileId": "prof_northstar_eu",
+  "loginKind": "linkedinPage",
+  "paused": false,
+  "tokenExpiresAt": "2027-03-12T09:00:00.000Z",
+  "xAnalyticsOptIn": false
+}

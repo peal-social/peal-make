@@ -1,0 +1,10 @@
+{
+  "url": "/v1/connect-sessions/{{parameters.sessionId}}/finalize",
+  "method": "POST",
+  "body": {
+    "selectedAccountIds": "{{parameters.selectedAccountIds}}"
+  },
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

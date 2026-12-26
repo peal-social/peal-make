@@ -1,0 +1,42 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Social account ID"
+  },
+  {
+    "name": "platform",
+    "type": "text",
+    "label": "Platform"
+  },
+  {
+    "name": "handle",
+    "type": "text",
+    "label": "Handle"
+  },
+  {
+    "name": "externalAccountId",
+    "type": "text",
+    "label": "External account ID"
+  },
+  {
+    "name": "serviceUrl",
+    "type": "url",
+    "label": "PDS service URL"
+  },
+  {
+    "name": "profileId",
+    "type": "text",
+    "label": "Profile ID"
+  },
+  {
+    "name": "credentialsMode",
+    "type": "text",
+    "label": "Credentials mode"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  }
+]

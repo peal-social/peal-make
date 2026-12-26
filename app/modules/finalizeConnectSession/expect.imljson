@@ -1,0 +1,30 @@
+[
+  {
+    "name": "sessionId",
+    "type": "text",
+    "label": "Session ID",
+    "required": true,
+    "validate": {
+      "min": 1
+    },
+    "help": "The connect session ID in awaiting_selection status."
+  },
+  {
+    "name": "selectedAccountIds",
+    "type": "array",
+    "label": "Selected account IDs",
+    "required": true,
+    "validate": {
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "help": "One or more external account IDs from the connect session's candidates list to keep connected (1-500 items).",
+    "spec": {
+      "type": "text",
+      "validate": {
+        "min": 1,
+        "max": 256
+      }
+    }
+  }
+]

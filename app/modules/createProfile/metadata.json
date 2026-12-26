@@ -1,0 +1,9 @@
+{
+  "name": "createProfile",
+  "label": "Create a profile",
+  "description": "Creates a new customer profile to group social accounts.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

@@ -1,0 +1,15 @@
+{
+  "url": "/v1/profiles/by-external/{{parameters.externalId}}",
+  "method": "PUT",
+  "body": {
+    "displayName": "{{parameters.displayName}}",
+    "timeZone": "{{parameters.timeZone}}",
+    "metadata": "{{buildProfileMetadata(parameters.metadata)}}"
+  },
+  "response": {
+    "output": {
+      "{{...}}": "{{body.data}}",
+      "created": "{{body.created}}"
+    }
+  }
+}

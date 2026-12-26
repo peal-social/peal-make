@@ -1,0 +1,9 @@
+{
+  "name": "upsertProfile",
+  "label": "Create or update a profile",
+  "description": "Creates a new profile or updates an existing one if a matching external ID is found.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

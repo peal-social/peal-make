@@ -1,0 +1,8 @@
+{
+  "name": "searchProfiles",
+  "label": "Search profiles",
+  "description": "Returns a list of profiles in the workspace filtered by external ID.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

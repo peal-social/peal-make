@@ -1,0 +1,7 @@
+{
+  "url": "/v1/connect-sessions/{{parameters.sessionId}}",
+  "method": "GET",
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

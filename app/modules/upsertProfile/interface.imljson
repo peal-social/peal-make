@@ -1,0 +1,47 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Profile ID"
+  },
+  {
+    "name": "organizationId",
+    "type": "text",
+    "label": "Organization ID"
+  },
+  {
+    "name": "externalId",
+    "type": "text",
+    "label": "External ID"
+  },
+  {
+    "name": "displayName",
+    "type": "text",
+    "label": "Display name"
+  },
+  {
+    "name": "timeZone",
+    "type": "text",
+    "label": "Time zone"
+  },
+  {
+    "name": "metadata",
+    "type": "collection",
+    "label": "Metadata"
+  },
+  {
+    "name": "createdAt",
+    "type": "date",
+    "label": "Created at"
+  },
+  {
+    "name": "updatedAt",
+    "type": "date",
+    "label": "Updated at"
+  },
+  {
+    "name": "created",
+    "type": "boolean",
+    "label": "Created"
+  }
+]

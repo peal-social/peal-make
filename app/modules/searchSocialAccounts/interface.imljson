@@ -1,0 +1,52 @@
+[
+  {
+    "name": "id",
+    "type": "text",
+    "label": "Social account ID"
+  },
+  {
+    "name": "platform",
+    "type": "text",
+    "label": "Platform"
+  },
+  {
+    "name": "displayName",
+    "type": "text",
+    "label": "Display name"
+  },
+  {
+    "name": "handle",
+    "type": "text",
+    "label": "Handle"
+  },
+  {
+    "name": "status",
+    "type": "text",
+    "label": "Status"
+  },
+  {
+    "name": "profileId",
+    "type": "text",
+    "label": "Profile ID"
+  },
+  {
+    "name": "loginKind",
+    "type": "text",
+    "label": "Login kind"
+  },
+  {
+    "name": "paused",
+    "type": "boolean",
+    "label": "Paused"
+  },
+  {
+    "name": "tokenExpiresAt",
+    "type": "date",
+    "label": "Token expires at"
+  },
+  {
+    "name": "xAnalyticsOptIn",
+    "type": "boolean",
+    "label": "X analytics opt-in"
+  }
+]
