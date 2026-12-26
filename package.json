@@ -4,8 +4,20 @@
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "description": "Official Make.com Custom App for Peal v2",
-  "homepage": "https://peal.social/docs",
+  "description": "Official Peal app for Make. Schedule posts across 8 networks, upload media, track analytics, propose ad changes, and trigger scenarios from webhooks.",
+  "homepage": "https://peal.social/docs/developers/make",
+  "keywords": [
+    "automation",
+    "make",
+    "make-com",
+    "make-custom-app",
+    "paid-ads",
+    "peal",
+    "scheduling",
+    "social-media",
+    "social-media-api",
+    "webhooks"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/peal-social/peal-make.git"
