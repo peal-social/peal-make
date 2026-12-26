@@ -1,0 +1,89 @@
+[
+  {
+    "name": "webhookId",
+    "type": "text",
+    "label": "Webhook ID"
+  },
+  {
+    "name": "eventId",
+    "type": "text",
+    "label": "Event ID"
+  },
+  {
+    "name": "type",
+    "type": "text",
+    "label": "Event type"
+  },
+  {
+    "name": "timestamp",
+    "type": "uinteger",
+    "label": "Timestamp (Unix seconds)"
+  },
+  {
+    "name": "occurredAt",
+    "type": "date",
+    "label": "Occurred at"
+  },
+  {
+    "name": "workspaceId",
+    "type": "text",
+    "label": "Workspace ID"
+  },
+  {
+    "name": "synthetic",
+    "type": "boolean",
+    "label": "Synthetic"
+  },
+  {
+    "name": "data",
+    "type": "collection",
+    "label": "Social account event data",
+    "spec": [
+      {
+        "name": "workspaceId",
+        "type": "text",
+        "label": "Workspace ID"
+      },
+      {
+        "name": "socialAccountId",
+        "type": "text",
+        "label": "Social account ID"
+      },
+      {
+        "name": "platform",
+        "type": "text",
+        "label": "Platform"
+      },
+      {
+        "name": "reconnected",
+        "type": "boolean",
+        "label": "Reconnected"
+      },
+      {
+        "name": "expiresAt",
+        "type": "date",
+        "label": "Expires at"
+      },
+      {
+        "name": "organizationId",
+        "type": "text",
+        "label": "Organization ID"
+      },
+      {
+        "name": "profileId",
+        "type": "text",
+        "label": "Profile ID"
+      },
+      {
+        "name": "externalProfileId",
+        "type": "text",
+        "label": "External profile ID"
+      },
+      {
+        "name": "synthetic",
+        "type": "boolean",
+        "label": "Synthetic"
+      }
+    ]
+  }
+]

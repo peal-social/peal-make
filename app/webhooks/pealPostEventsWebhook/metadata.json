@@ -1,0 +1,5 @@
+{
+  "name": "pealPostEventsWebhook",
+  "label": "Peal post events webhook",
+  "type": "web"
+}

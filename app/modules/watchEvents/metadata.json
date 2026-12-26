@@ -1,0 +1,7 @@
+{
+  "name": "watchEvents",
+  "label": "Watch events",
+  "description": "Triggers when a selected Peal workspace event occurs.",
+  "typeId": 10,
+  "webhook": "pealEventsWebhook"
+}

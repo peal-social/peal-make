@@ -1,0 +1,17 @@
+{
+  "webhookId": "wh_ws_northstar_whe_northstar_01_rb_northstar_01_review_decision_recorded",
+  "eventId": "evt_whe_northstar_01_rb_northstar_01_review.decision_recorded_2",
+  "type": "review.decision_recorded",
+  "timestamp": 1799744400,
+  "occurredAt": "2027-01-12T09:00:00.000Z",
+  "workspaceId": "ws_northstar",
+  "synthetic": false,
+  "data": {
+    "workspaceId": "ws_northstar",
+    "reviewBatchId": "rb_northstar_01",
+    "postId": "post_northstar_launch_01",
+    "decision": "approved",
+    "decidedAt": "2027-01-12T09:00:00.000Z",
+    "revision": 2
+  }
+}

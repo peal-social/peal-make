@@ -1,0 +1,9 @@
+{
+  "url": "/v1/WorkspaceMembers/{{connection.workspaceId}}",
+  "method": "GET",
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, body.members, null), 'userId', null, 'role', 'asc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

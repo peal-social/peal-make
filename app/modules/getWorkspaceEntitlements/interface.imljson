@@ -1,0 +1,57 @@
+[
+  {
+    "name": "tier",
+    "type": "text",
+    "label": "Plan tier"
+  },
+  {
+    "name": "billingEnabled",
+    "type": "boolean",
+    "label": "Billing enabled"
+  },
+  {
+    "name": "hasPaymentMethod",
+    "type": "boolean",
+    "label": "Has payment method"
+  },
+  {
+    "name": "cancelAtPeriodEnd",
+    "type": "boolean",
+    "label": "Cancel at period end"
+  },
+  {
+    "name": "closed",
+    "type": "boolean",
+    "label": "Workspace closed"
+  },
+  {
+    "name": "usageMonth",
+    "type": "text",
+    "label": "Usage month"
+  },
+  {
+    "name": "byoXAppConfigured",
+    "type": "boolean",
+    "label": "BYO X app configured"
+  },
+  {
+    "name": "xBillingMode",
+    "type": "text",
+    "label": "X billing mode"
+  },
+  {
+    "name": "xStandardPostsUsed",
+    "type": "uinteger",
+    "label": "X standard posts used"
+  },
+  {
+    "name": "xMonthSpendCents",
+    "type": "uinteger",
+    "label": "X monthly spend (cents)"
+  },
+  {
+    "name": "xMonthlyCapCents",
+    "type": "uinteger",
+    "label": "X monthly cap (cents)"
+  }
+]

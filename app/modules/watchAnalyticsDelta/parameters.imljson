@@ -1,0 +1,35 @@
+[
+  {
+    "name": "profileId",
+    "type": "text",
+    "label": "Profile ID",
+    "required": false,
+    "help": "Filter analytics updates to a single profile ID. Leave empty to watch the entire workspace. Granting the ads:read scope also includes paid ad rows."
+  },
+  {
+    "name": "connectionId",
+    "type": "text",
+    "label": "Social account ID",
+    "required": false,
+    "help": "Filter organic analytics updates to a single connected social account ID."
+  },
+  {
+    "name": "adAccountId",
+    "type": "text",
+    "label": "Ad account ID",
+    "required": false,
+    "help": "Filter paid ad analytics updates to a single ad account ID. Requires granting the ads:read scope on your connection."
+  },
+  {
+    "name": "limit",
+    "type": "uinteger",
+    "label": "Limit",
+    "help": "Maximum number of results to return. For information about setting limits, see our Help Center.",
+    "default": 10,
+    "required": true,
+    "validate": {
+      "min": 1,
+      "max": 200
+    }
+  }
+]
