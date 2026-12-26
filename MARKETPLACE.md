@@ -66,7 +66,7 @@ Every authenticated module and RPC accepts both connection types: `Peal (API key
 ### Option A: `Peal (API key)` (`pealApiKey`)
 
 1. Sign in to your Peal workspace at `https://peal.social`.
-2. Open **Settings > API keys** and create a new API key.
+2. Open **Settings → API Keys → Create API key**.
 3. Grant the scopes needed for your test scenarios:
    - Minimum required to validate the connection (`GET /v1/usage`): `workspace:read`
    - Full test suite across all 48 modules: `workspace:read`, `workspace:write`, `workspace:publish`, `ads:read`, `ads:propose`
@@ -117,7 +117,7 @@ To respect that boundary, the app includes **5 dedicated manual webhooks** (one 
 1. Add any of the 5 Peal instant triggers to a Make scenario and click **Create a webhook**.
 2. Optionally restrict **Event types** and decide whether to turn on **Include synthetic test events** (leave it off in production; turn it on temporarily while testing with **Send a test webhook**).
 3. Click **Save** and copy the generated Make webhook URL (`https://hook.<zone>.make.com/...`).
-4. In Peal, go to **Settings > Webhooks > Add endpoint**.
+4. In Peal, open **Settings → Webhooks → Create webhook**.
 5. Paste the Make webhook URL, select the matching event types, and save.
 6. Test delivery by running Peal's **Send a test webhook** module (with **Include synthetic test events** enabled on the trigger while testing).
 
