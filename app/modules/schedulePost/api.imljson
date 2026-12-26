@@ -7,7 +7,7 @@
     "input": {
       "workspaceId": "{{connection.workspaceId}}",
       "postId": "{{parameters.postId}}",
-      "scheduledAt": "{{formatDate(parameters.scheduledAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
+      "scheduledAt": "{{formatDate(parameters.scheduledAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ', 'UTC')}}",
       "timeZone": "{{parameters.timeZone}}",
       "revision": "{{parameters.revision}}"
     }

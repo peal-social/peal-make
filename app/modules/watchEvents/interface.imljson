@@ -50,14 +50,115 @@
         "label": "Post ID"
       },
       {
+        "name": "round",
+        "type": "uinteger",
+        "label": "Round"
+      },
+      {
+        "name": "outcome",
+        "type": "text",
+        "label": "Outcome"
+      },
+      {
+        "name": "finishedAt",
+        "type": "date",
+        "label": "Finished at"
+      },
+      {
+        "name": "publishedCount",
+        "type": "uinteger",
+        "label": "Published count"
+      },
+      {
+        "name": "failedCount",
+        "type": "uinteger",
+        "label": "Failed count"
+      },
+      {
+        "name": "targets",
+        "type": "array",
+        "label": "Targets",
+        "spec": [
+          {
+            "name": "targetId",
+            "type": "text",
+            "label": "Target ID"
+          },
+          {
+            "name": "socialAccountId",
+            "type": "text",
+            "label": "Social account ID"
+          },
+          {
+            "name": "platform",
+            "type": "text",
+            "label": "Platform"
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "label": "Status"
+          },
+          {
+            "name": "permalink",
+            "type": "url",
+            "label": "Permalink"
+          },
+          {
+            "name": "failureReason",
+            "type": "text",
+            "label": "Failure reason"
+          },
+          {
+            "name": "liveVerification",
+            "type": "text",
+            "label": "Live verification"
+          }
+        ]
+      },
+      {
         "name": "reviewBatchId",
         "type": "text",
         "label": "Review batch ID"
       },
       {
+        "name": "postIds",
+        "type": "array",
+        "label": "Post IDs",
+        "spec": {
+          "type": "text",
+          "label": "Post ID"
+        }
+      },
+      {
+        "name": "expiresAt",
+        "type": "date",
+        "label": "Expires at"
+      },
+      {
+        "name": "decision",
+        "type": "text",
+        "label": "Decision"
+      },
+      {
+        "name": "decidedAt",
+        "type": "date",
+        "label": "Decided at"
+      },
+      {
+        "name": "revision",
+        "type": "uinteger",
+        "label": "Revision"
+      },
+      {
         "name": "socialAccountId",
         "type": "text",
         "label": "Social account ID"
+      },
+      {
+        "name": "reconnected",
+        "type": "boolean",
+        "label": "Reconnected"
       },
       {
         "name": "mediaId",
@@ -95,6 +196,21 @@
         "label": "Kind"
       },
       {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+      },
+      {
+        "name": "updatedAt",
+        "type": "date",
+        "label": "Updated at"
+      },
+      {
+        "name": "reason",
+        "type": "text",
+        "label": "Reason"
+      },
+      {
         "name": "scope",
         "type": "text",
         "label": "Scope"
@@ -121,12 +237,12 @@
         "spec": [
           {
             "name": "since",
-            "type": "date",
+            "type": "text",
             "label": "Since"
           },
           {
             "name": "until",
-            "type": "date",
+            "type": "text",
             "label": "Until"
           }
         ]
