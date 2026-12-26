@@ -5,18 +5,18 @@
     "": {
       "name": "@peal-social/make",
       "dependencies": {
-        "@makehq/sdk": "1.8.1",
+        "@makehq/sdk": "1.23.0",
         "ajv": "8.20.0",
       },
       "devDependencies": {
         "@types/bun": "1.5.0",
         "@types/node": "26.6.12",
-        "typescript": "5.8.3",
+        "typescript": "5.9.3",
       },
     },
   },
   "packages": {
-    "@makehq/sdk": ["@makehq/sdk@1.8.1", "", {}, "sha512-KWTrl8dxjRx3BdEiwnaNsRoGdchfplmJECdhiOpdE1GA4tzmMjEIjUBBMXyFIbX+N8/pdpPblz8cd1IljTJvng=="],
+    "@makehq/sdk": ["@makehq/sdk@1.23.0", "", {}, "sha512-30sDsz1AjUuWLHKqoWTAoudDkmGRcBi08oHgK3PaxmdzxREAzJECWFeU0hQIpNoUrY9o7thSQzn2MACL/afbSA=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 
@@ -34,7 +34,7 @@
 
     "require-from-string": ["require-from-string@2.0.2", "", {}, "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw=="],
 
-    "typescript": ["typescript@5.8.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ=="],
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }
