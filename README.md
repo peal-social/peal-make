@@ -56,7 +56,7 @@ Every authenticated module (43 modules) and all 8 dynamic pickers accept both co
 
 Use an API key for scheduled scenarios, back-office syncs, and automations that should stay locked to specific scopes.
 
-1. Sign in to Peal as a workspace owner and open **Settings → API keys → Create API key**.
+1. Sign in to Peal as a workspace owner and open **Settings → API Keys → Create API key**.
 2. Grant `workspace:read` so Make can verify the key and look up your workspace via `GET /v1/usage`, plus any write, publish, or ads scopes your modules need (`workspace:write`, `workspace:publish`, `ads:read`, `ads:propose`).
 3. Copy the `peal_sk_...` key.
 4. In Make, click **Add** next to **Connection**, pick **Peal (API key)**, paste the key into **API key**, and save.
@@ -228,7 +228,7 @@ Registering a webhook endpoint requires a signed-in workspace owner in Peal, so 
    - **Watch social account events** (`social_account.*` and `connection.*`)
    - **Watch ad change events** (`ad_change.*`)
 2. Click **Create a webhook**, optionally narrow **Event types**, and save. Copy the `https://hook.<zone>.make.com/...` URL Make generates.
-3. In Peal, open **Settings → Webhooks → Add endpoint**, paste the Make webhook URL, select the matching events, and save.
+3. In Peal, open **Settings → Webhooks → Create webhook**, paste the Make webhook URL, select the matching events, and save.
 
 By default, **Include synthetic test events** is turned off so test pings do not trigger production scenarios. Turn it on temporarily while testing with **Send a test webhook** or Peal's test button.
 
@@ -258,7 +258,7 @@ Use this flow when your team adds a new product photo to a shared folder or spre
 
 ## Troubleshooting
 
-- **Connection fails with `401` or `403`:** Check that the API key is active in Peal **Settings → API keys** and includes `workspace:read`. Make validates both connection types against `GET /v1/usage`, which requires `workspace:read`.
+- **Connection fails with `401` or `403`:** Check that the API key is active in Peal **Settings → API Keys** and includes `workspace:read`. Make validates both connection types against `GET /v1/usage`, which requires `workspace:read`.
 - **`403 HumanSessionRequired`:** Peal blocks API keys and OAuth tokens from running owner-only actions such as approving posts, approving or rolling back paid ad changes, or registering webhooks. Complete those actions in the Peal web app.
 - **`Upload a media file` rejects a large video:** Binary uploads through Make are capped at 90 MiB (50 MiB for images). Host the file at a public HTTPS URL and use **Upload media from a URL** instead.
 - **`Search organic post analytics` pauses with HTTP `202`:** Peal is still running a historical metrics backfill for those posts. The module raises a `RateLimitError` so Make retries once the backfill finishes.

@@ -25,7 +25,7 @@ body:
     attributes:
       label: Peal API endpoint or resource
       description: Which Peal v2 API endpoint or domain object does this map to (if known)?
-      placeholder: "e.g. POST /v2/workspaces/{workspaceId}/posts"
+      placeholder: "e.g. POST /v1/CreatePost or GET /v1/profiles"
   - type: textarea
     id: use-case
     attributes:

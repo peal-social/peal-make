@@ -16,7 +16,7 @@ body:
     attributes:
       label: Module, trigger, or RPC name
       description: Which Peal Make component is affected?
-      placeholder: "e.g. schedulePost, watchEvents, listProfiles, sync-make.ts"
+      placeholder: "e.g. schedulePost, watchEvents, searchProfiles, rpcListProfiles, sync-make.ts"
     validations:
       required: true
   - type: dropdown
@@ -25,8 +25,8 @@ body:
       label: Peal connection type
       description: Which connection type were you using in Make?
       options:
-        - Peal API Key (pealApiKey)
-        - Peal OAuth 2.0 (pealOAuth2)
+        - Peal (API key) (pealApiKey)
+        - Peal (OAuth 2.0) (pealOAuth2)
         - Both / Not applicable
     validations:
       required: true
