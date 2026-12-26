@@ -1,0 +1,8 @@
+{
+  "name": "listQueueSlots",
+  "label": "List queue slots",
+  "description": "Returns the configured weekly publishing queue slots for the workspace.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

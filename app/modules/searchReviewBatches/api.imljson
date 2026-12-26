@@ -1,0 +1,15 @@
+{
+  "url": "/v1/WorkspaceReviews/{{connection.workspaceId}}",
+  "method": "GET",
+  "temp": {
+    "filters": {
+      "status": "{{parameters.status}}",
+      "_query": "{{parameters.query}}"
+    }
+  },
+  "response": {
+    "iterate": "{{mapEntriesToList(if(body, get(body, 'batches'), null), 'id', temp.filters, 'expiresAt', 'desc')}}",
+    "output": "{{item}}",
+    "limit": "{{parameters.limit}}"
+  }
+}

@@ -1,0 +1,115 @@
+[
+  {
+    "name": "timeZone",
+    "type": "timezone",
+    "label": "Time zone",
+    "editable": true,
+    "required": true,
+    "help": "IANA time zone identifier for the weekly queue slots, for example America/New_York."
+  },
+  {
+    "name": "slots",
+    "type": "array",
+    "label": "Queue slots",
+    "required": true,
+    "help": "Full list of weekly publishing slots to configure. Replaces any previously saved slots.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "dayOfWeek",
+          "type": "select",
+          "label": "Day of week",
+          "required": true,
+          "options": [
+            {
+              "label": "Sunday",
+              "value": 0
+            },
+            {
+              "label": "Monday",
+              "value": 1
+            },
+            {
+              "label": "Tuesday",
+              "value": 2
+            },
+            {
+              "label": "Wednesday",
+              "value": 3
+            },
+            {
+              "label": "Thursday",
+              "value": 4
+            },
+            {
+              "label": "Friday",
+              "value": 5
+            },
+            {
+              "label": "Saturday",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "name": "time",
+          "type": "collection",
+          "label": "Time",
+          "required": true,
+          "help": "24-hour local publishing time in the selected time zone.",
+          "spec": [
+            {
+              "name": "hour",
+              "type": "uinteger",
+              "label": "Hour",
+              "required": true,
+              "validate": {
+                "min": 0,
+                "max": 23
+              },
+              "help": "Hour of the day in 24-hour format (0 to 23)."
+            },
+            {
+              "name": "minute",
+              "type": "uinteger",
+              "label": "Minute",
+              "required": true,
+              "validate": {
+                "min": 0,
+                "max": 59
+              },
+              "help": "Minute of the hour (0 to 59)."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "commandId",
+    "type": "text",
+    "label": "Command ID",
+    "required": false,
+    "advanced": true,
+    "help": "Optional idempotency identifier. Sending the same command ID with the same input applies the command once."
+  },
+  {
+    "name": "consistency",
+    "type": "select",
+    "label": "Consistency",
+    "required": false,
+    "advanced": true,
+    "options": [
+      {
+        "label": "Strong (wait for read views)",
+        "value": "strong"
+      },
+      {
+        "label": "Eventual (return immediately)",
+        "value": "eventual"
+      }
+    ],
+    "help": "Select Strong to wait until list views reflect this update, or Eventual to return immediately."
+  }
+]

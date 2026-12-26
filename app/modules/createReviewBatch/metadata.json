@@ -1,0 +1,9 @@
+{
+  "name": "createReviewBatch",
+  "label": "Create a review batch",
+  "description": "Creates a shareable review batch for one or more posts so clients can approve or request changes.",
+  "typeId": 4,
+  "crud": "create",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

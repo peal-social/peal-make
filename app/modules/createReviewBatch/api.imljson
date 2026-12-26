@@ -1,0 +1,18 @@
+{
+  "url": "/v1/CreateReviewBatch",
+  "method": "POST",
+  "body": {
+    "commandId": "{{parameters.commandId}}",
+    "consistency": "{{parameters.consistency}}",
+    "input": {
+      "workspaceId": "{{connection.workspaceId}}",
+      "reviewBatchId": "{{ifempty(parameters.reviewBatchId, 'rb_' + uuid)}}",
+      "title": "{{parameters.title}}",
+      "postIds": "{{parameters.postIds}}",
+      "expiresAt": "{{formatDate(parameters.expiresAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ', 'UTC')}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

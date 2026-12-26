@@ -1,0 +1,30 @@
+[
+  {
+    "name": "dayOfWeek",
+    "type": "uinteger",
+    "label": "Day of week",
+    "help": "Day of the week from 0 (Sunday) to 6 (Saturday)."
+  },
+  {
+    "name": "time",
+    "type": "collection",
+    "label": "Time",
+    "spec": [
+      {
+        "name": "hour",
+        "type": "uinteger",
+        "label": "Hour"
+      },
+      {
+        "name": "minute",
+        "type": "uinteger",
+        "label": "Minute"
+      }
+    ]
+  },
+  {
+    "name": "timeZone",
+    "type": "text",
+    "label": "Time zone"
+  }
+]

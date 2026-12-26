@@ -1,0 +1,47 @@
+[
+  {
+    "name": "stream",
+    "type": "text",
+    "label": "Stream"
+  },
+  {
+    "name": "version",
+    "type": "uinteger",
+    "label": "Version"
+  },
+  {
+    "name": "sig",
+    "type": "text",
+    "label": "Consistency signature"
+  },
+  {
+    "name": "reply",
+    "type": "any",
+    "label": "Reply"
+  },
+  {
+    "name": "commits",
+    "type": "array",
+    "label": "Commits",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "stream",
+          "type": "text",
+          "label": "Stream"
+        },
+        {
+          "name": "version",
+          "type": "uinteger",
+          "label": "Version"
+        },
+        {
+          "name": "sig",
+          "type": "text",
+          "label": "Consistency signature"
+        }
+      ]
+    }
+  }
+]

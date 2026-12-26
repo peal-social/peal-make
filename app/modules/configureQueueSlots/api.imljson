@@ -1,0 +1,16 @@
+{
+  "url": "/v1/ConfigureQueueSlots",
+  "method": "POST",
+  "body": {
+    "commandId": "{{parameters.commandId}}",
+    "consistency": "{{parameters.consistency}}",
+    "input": {
+      "workspaceId": "{{connection.workspaceId}}",
+      "timeZone": "{{parameters.timeZone}}",
+      "slots": "{{ifempty(parameters.slots, emptyarray)}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}
