@@ -1,0 +1,11 @@
+{
+  "condition": "{{!!prepareWebhookEvent(headers, body, split('social_account.connected,social_account.disconnected,social_account.reconnect_required,connection.connected,connection.revoked,connection.reauth_required', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}",
+  "respond": {
+    "status": 200,
+    "type": "json",
+    "body": {
+      "received": true
+    }
+  },
+  "output": "{{prepareWebhookEvent(headers, body, split('social_account.connected,social_account.disconnected,social_account.reconnect_required,connection.connected,connection.revoked,connection.reauth_required', ','), parameters.eventTypes, parameters.includeSynthetic, now)}}"
+}

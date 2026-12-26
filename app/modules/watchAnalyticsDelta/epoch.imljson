@@ -1,0 +1,9 @@
+{
+  "response": {
+    "limit": 200,
+    "output": {
+      "label": "#{{item.deltaSeq}} — {{item.kind}}",
+      "date": "{{item.syncedAt}}"
+    }
+  }
+}

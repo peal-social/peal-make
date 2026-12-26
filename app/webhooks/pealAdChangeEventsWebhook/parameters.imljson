@@ -1,0 +1,27 @@
+[
+  {
+    "name": "eventTypes",
+    "type": "select",
+    "label": "Event types",
+    "multiple": true,
+    "required": false,
+    "help": "Select specific ad change sheet event types to trigger on. Leave empty to accept all ad change events.",
+    "options": [
+      { "label": "Ad change proposed", "value": "ad_change.proposed" },
+      { "label": "Ad change updated", "value": "ad_change.updated" },
+      { "label": "Ad change approved", "value": "ad_change.approved" },
+      { "label": "Ad change verified", "value": "ad_change.verified" },
+      { "label": "Ad change failed", "value": "ad_change.failed" },
+      { "label": "Ad change rejected", "value": "ad_change.rejected" },
+      { "label": "Ad change rolled back", "value": "ad_change.rolled_back" }
+    ]
+  },
+  {
+    "name": "includeSynthetic",
+    "type": "boolean",
+    "label": "Include synthetic test events",
+    "default": false,
+    "advanced": true,
+    "help": "When enabled, synthetic test events sent from Peal Settings > Webhooks or the test webhook endpoint also trigger this scenario."
+  }
+]
