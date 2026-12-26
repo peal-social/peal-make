@@ -1,0 +1,8 @@
+{
+  "name": "searchPosts",
+  "label": "Search posts",
+  "description": "Returns a list of posts in the workspace filtered by status or search text.",
+  "typeId": 9,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

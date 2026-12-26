@@ -1,0 +1,13 @@
+{
+  "valid": true,
+  "issues": [],
+  "warnings": [
+    {
+      "code": "alt_text_recommended",
+      "message": "Adding alt text improves accessibility on LinkedIn image posts.",
+      "partIndex": 0,
+      "platform": "linkedin",
+      "targetId": "tgt_1"
+    }
+  ]
+}

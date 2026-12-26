@@ -1,0 +1,64 @@
+[
+  { "name": "id", "type": "text", "label": "Post ID" },
+  { "name": "title", "type": "text", "label": "Title" },
+  { "name": "status", "type": "text", "label": "Status" },
+  { "name": "previewText", "type": "text", "label": "Preview text" },
+  { "name": "partCount", "type": "uinteger", "label": "Part count" },
+  { "name": "targetCount", "type": "uinteger", "label": "Target count" },
+  { "name": "revision", "type": "uinteger", "label": "Revision" },
+  { "name": "scheduledAt", "type": "date", "label": "Scheduled at" },
+  { "name": "publishedAt", "type": "date", "label": "Published at" },
+  { "name": "timeZone", "type": "text", "label": "Time zone" },
+  {
+    "name": "parts",
+    "type": "array",
+    "label": "Parts",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "text", "type": "text", "label": "Text" },
+        {
+          "name": "mediaIds",
+          "type": "array",
+          "label": "Media IDs",
+          "spec": { "type": "text", "label": "Media ID" }
+        },
+        { "name": "altTextByMediaId", "type": "collection", "label": "Alt text by media ID" }
+      ]
+    }
+  },
+  {
+    "name": "targets",
+    "type": "array",
+    "label": "Targets",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        { "name": "targetId", "type": "text", "label": "Target ID" },
+        { "name": "socialAccountId", "type": "text", "label": "Social account ID" },
+        { "name": "platform", "type": "text", "label": "Platform" },
+        { "name": "status", "type": "text", "label": "Status" },
+        { "name": "firstComment", "type": "text", "label": "First comment" },
+        { "name": "options", "type": "collection", "label": "Platform options" },
+        {
+          "name": "overrideParts",
+          "type": "array",
+          "label": "Override parts",
+          "spec": {
+            "type": "collection",
+            "spec": [
+              { "name": "text", "type": "text", "label": "Text" },
+              {
+                "name": "mediaIds",
+                "type": "array",
+                "label": "Media IDs",
+                "spec": { "type": "text", "label": "Media ID" }
+              },
+              { "name": "altTextByMediaId", "type": "collection", "label": "Alt text by media ID" }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

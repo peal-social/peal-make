@@ -1,0 +1,18 @@
+{
+  "url": "/v1/SchedulePost",
+  "method": "POST",
+  "body": {
+    "commandId": "{{parameters.commandId}}",
+    "consistency": "{{parameters.consistency}}",
+    "input": {
+      "workspaceId": "{{connection.workspaceId}}",
+      "postId": "{{parameters.postId}}",
+      "scheduledAt": "{{formatDate(parameters.scheduledAt, 'YYYY-MM-DDTHH:mm:ss.SSSZ')}}",
+      "timeZone": "{{parameters.timeZone}}",
+      "revision": "{{parameters.revision}}"
+    }
+  },
+  "response": {
+    "output": "{{body}}"
+  }
+}

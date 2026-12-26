@@ -1,0 +1,11 @@
+[
+  {
+    "name": "postId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Post ID",
+    "options": "rpc://rpcListPosts",
+    "required": true,
+    "help": "Select or enter the ID of the post to retrieve."
+  }
+]

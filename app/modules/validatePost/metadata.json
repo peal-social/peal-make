@@ -1,0 +1,8 @@
+{
+  "name": "validatePost",
+  "label": "Validate a post",
+  "description": "Validates post content, media metadata, and platform targets before publishing.",
+  "typeId": 4,
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

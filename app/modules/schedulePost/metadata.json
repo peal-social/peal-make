@@ -1,0 +1,9 @@
+{
+  "name": "schedulePost",
+  "label": "Schedule a post",
+  "description": "Schedules a post for publication at a specific date and time. YouTube posts require prior human approval.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

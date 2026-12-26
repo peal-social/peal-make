@@ -1,0 +1,8 @@
+{
+  "url": "/v1/posts/{{parameters.postId}}/targets/{{parameters.targetId}}/retry",
+  "method": "POST",
+  "body": {},
+  "response": {
+    "output": "{{body.data}}"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "postId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Post ID",
+    "required": true,
+    "help": "Select or enter the ID of the post containing the failed target.",
+    "options": {
+      "store": "rpc://rpcListPosts",
+      "nested": [
+        {
+          "name": "targetId",
+          "type": "select",
+          "mode": "edit",
+          "label": "Target ID",
+          "options": "rpc://rpcListPostTargets",
+          "required": true,
+          "help": "Select or enter the ID of the failed target to retry."
+        }
+      ]
+    }
+  }
+]

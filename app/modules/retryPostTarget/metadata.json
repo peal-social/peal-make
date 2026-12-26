@@ -1,0 +1,9 @@
+{
+  "name": "retryPostTarget",
+  "label": "Retry a post target",
+  "description": "Retries publishing for a specific failed target on a post.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

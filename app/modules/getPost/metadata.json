@@ -1,0 +1,9 @@
+{
+  "name": "getPost",
+  "label": "Get a post",
+  "description": "Returns information about a specific post by its ID.",
+  "typeId": 4,
+  "crud": "read",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

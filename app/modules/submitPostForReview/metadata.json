@@ -1,0 +1,9 @@
+{
+  "name": "submitPostForReview",
+  "label": "Submit a post for review",
+  "description": "Submits a draft post for team or client review.",
+  "typeId": 4,
+  "crud": "update",
+  "connection": "pealApiKey",
+  "altConnection": "pealOAuth2"
+}

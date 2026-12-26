@@ -1,0 +1,15 @@
+{
+  "url": "/v1/CreatePost",
+  "method": "POST",
+  "body": "{{buildCreatePostBody(connection.workspaceId, parameters, uuid)}}",
+  "response": {
+    "output": {
+      "postId": "{{ifempty(parameters.postId, body.reply.postId)}}",
+      "stream": "{{body.stream}}",
+      "version": "{{body.version}}",
+      "sig": "{{body.sig}}",
+      "commits": "{{body.commits}}",
+      "reply": "{{body.reply}}"
+    }
+  }
+}

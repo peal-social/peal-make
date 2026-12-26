@@ -1,0 +1,156 @@
+[
+  {
+    "name": "postId",
+    "type": "select",
+    "mode": "edit",
+    "label": "Post ID",
+    "options": "rpc://rpcListPosts",
+    "required": true,
+    "help": "Select or enter the ID of the post to update."
+  },
+  {
+    "name": "title",
+    "type": "text",
+    "label": "Title",
+    "required": false,
+    "help": "Optional new internal title (up to 200 characters). Leave empty to keep the current title, or map Make's erase keyword to clear it."
+  },
+  {
+    "name": "parts",
+    "type": "array",
+    "label": "Parts",
+    "required": false,
+    "help": "Optional replacement post parts. Leave empty to keep the existing parts.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "text",
+          "type": "text",
+          "label": "Text",
+          "multiline": true,
+          "required": true,
+          "help": "Body text for this post part."
+        },
+        {
+          "name": "media",
+          "type": "array",
+          "label": "Media",
+          "required": false,
+          "help": "Optional uploaded media assets to attach with optional alt text.",
+          "spec": {
+            "type": "collection",
+            "spec": [
+              {
+                "name": "mediaId",
+                "type": "text",
+                "label": "Media ID",
+                "required": true,
+                "help": "ID of an uploaded media asset."
+              },
+              {
+                "name": "altText",
+                "type": "text",
+                "label": "Alt text",
+                "required": false,
+                "help": "Optional accessibility alt text for this media asset."
+              }
+            ]
+          }
+        },
+        {
+          "name": "mediaIds",
+          "type": "array",
+          "label": "Media IDs",
+          "required": false,
+          "advanced": true,
+          "help": "Optional flat list of uploaded media IDs without per-item alt text.",
+          "spec": {
+            "type": "text",
+            "label": "Media ID"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "targets",
+    "type": "array",
+    "label": "Targets",
+    "required": false,
+    "help": "Optional replacement social account targets. Leave empty to keep the existing targets.",
+    "spec": {
+      "type": "collection",
+      "spec": [
+        {
+          "name": "socialAccountId",
+          "type": "select",
+          "label": "Social account",
+          "options": "rpc://rpcListSocialAccounts",
+          "required": true,
+          "help": "Select the connected social account to publish to."
+        },
+        {
+          "name": "platform",
+          "type": "select",
+          "label": "Platform",
+          "required": true,
+          "help": "Social platform matching the selected social account.",
+          "options": [
+            { "label": "LinkedIn", "value": "linkedin" },
+            { "label": "X", "value": "x" },
+            { "label": "Instagram", "value": "instagram" },
+            { "label": "Facebook", "value": "facebook" },
+            { "label": "TikTok", "value": "tiktok" },
+            { "label": "YouTube", "value": "youtube" },
+            { "label": "Threads", "value": "threads" },
+            { "label": "Bluesky", "value": "bluesky" }
+          ]
+        },
+        {
+          "name": "targetId",
+          "type": "text",
+          "label": "Target ID",
+          "required": false,
+          "help": "Optional target identifier (auto-generated as tgt_1, tgt_2, ... if omitted)."
+        },
+        {
+          "name": "firstComment",
+          "type": "text",
+          "label": "First comment",
+          "multiline": true,
+          "required": false,
+          "help": "Optional first comment to publish immediately after the main post."
+        },
+        {
+          "name": "options",
+          "type": "json",
+          "label": "Platform options (JSON)",
+          "required": false,
+          "advanced": true,
+          "help": "Optional platform-specific publishing options as a JSON object."
+        }
+      ]
+    }
+  },
+  {
+    "name": "commandId",
+    "type": "text",
+    "label": "Command ID",
+    "required": false,
+    "advanced": true,
+    "help": "Optional client-assigned command ID for idempotent command delivery."
+  },
+  {
+    "name": "consistency",
+    "type": "select",
+    "label": "Consistency",
+    "required": false,
+    "advanced": true,
+    "help": "Optional read-after-write consistency mode.",
+    "options": [
+      { "label": "Strong", "value": "strong" },
+      { "label": "Eventual", "value": "eventual" }
+    ]
+  }
+]
