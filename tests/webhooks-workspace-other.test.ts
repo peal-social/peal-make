@@ -283,9 +283,9 @@ describe("Webhooks, Workspace & Universal Make an API call modules (PR #11)", ()
     ];
 
     for (const modName of readdirSync(MODULES_DIR)) {
-      const api = readModuleJson<ModuleApi>(modName, "api.imljson");
+      const apiRaw = readFileSync(path.join(MODULES_DIR, modName, "api.imljson"), "utf8");
       for (const forbidden of forbiddenPaths) {
-        expect(api.url).not.toContain(forbidden);
+        expect(apiRaw).not.toContain(forbidden);
       }
     }
   });
